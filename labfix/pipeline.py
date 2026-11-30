@@ -1,25 +1,82 @@
 import time
+import json
+from pathlib import Path
 from .documents import load_documents
 from .chunking import chunk_documents
-from .embeddings import Embeddings, cached_vectors
-from .generation import Generator, build_messages, validate_citations
+from .embeddings import Embeddings, cached_vectors, fingerprint, read_cached_vectors
+from .generation import Generator, INSUFFICIENT, build_messages, validate_citations
 from .retrieval import top_k
-from .config import ROOT, CHUNK_SIZE, CHUNK_OVERLAP
+from .storage import write_json
+from .config import ROOT, CHUNK_SIZE, CHUNK_OVERLAP, EMBEDDING_REVISION, EMBEDDING_DIMENSIONS
+
+CACHE_DIR = ROOT / '.cache'
+
+
+def index_statistics(documents, cache_dir=CACHE_DIR):
+    key = fingerprint(documents, EMBEDDING_REVISION, CHUNK_SIZE, CHUNK_OVERLAP)
+    path = Path(cache_dir)
+    try:
+        stats = json.loads((path / 'index.json').read_text(encoding='utf-8'))
+        if stats['fingerprint'] == key and stats['documents'] == len(documents) and read_cached_vectors(
+            path / f'{key}.npz', key, (stats['chunks'], EMBEDDING_DIMENSIONS),
+        ) is not None:
+            return stats
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+    return None
+
+
+class Index:
+    def __init__(self, device='cpu'):
+        started = time.perf_counter()
+        self.documents = load_documents()
+        self.embed = Embeddings(device)
+        self.chunks = chunk_documents(
+            self.documents, self.embed.tokenizer, CHUNK_SIZE, CHUNK_OVERLAP, max_length=self.embed.max_length,
+        )
+        self.vectors = cached_vectors(self.embed, self.documents, self.chunks, CHUNK_SIZE, CHUNK_OVERLAP, CACHE_DIR)
+        self.stats = {
+            'documents': len(self.documents), 'chunks': len(self.chunks), 'dimensions': self.embed.dimensions,
+            'fingerprint': fingerprint(self.documents, self.embed.revision, CHUNK_SIZE, CHUNK_OVERLAP),
+            'max_chunk_tokens': max(
+                len(self.embed.tokenizer.encode(chunk['text'].strip(), add_special_tokens=True)) for chunk in self.chunks
+            ),
+        }
+        write_json(CACHE_DIR / 'index.json', self.stats)
+        self.load_seconds = time.perf_counter() - started
+
+    def retrieve(self, question, k):
+        limit = self.embed.max_length
+        if len(self.embed.tokenizer.encode(question, add_special_tokens=True, verbose=False)) > limit:
+            raise ValueError(f'Question exceeds the embedding limit of {limit} tokens. Shorten it and try again.')
+        return top_k(self.embed.encode([question])[0], self.vectors, self.chunks, k)
+
 
 class Pipeline:
-    def __init__(self, device='cpu', revision=None):
-        self.docs = load_documents()
-        self.embed = Embeddings(device, revision)
-        self.chunks = chunk_documents(self.docs, self.embed.tokenizer, CHUNK_SIZE, CHUNK_OVERLAP)
-        if not self.chunks:
-            raise ValueError('Index is empty')
-        self.vectors = cached_vectors(self.embed, self.docs, self.chunks, CHUNK_SIZE, CHUNK_OVERLAP, ROOT / '.cache')
-        self.generator = Generator(device)
+    def __init__(self, embedding_device='cpu', generation_device='cpu', precision='float32'):
+        self.embedding_device = embedding_device
+        self.generation_device = generation_device
+        self.precision = precision
+        self.index = None
+        self.generator = None
+
     def answer(self, question, rag=True, k=5):
+        question = question.strip()
+        if not question:
+            raise ValueError('Enter a troubleshooting question.')
+        if rag and self.index is None:
+            self.index = Index(self.embedding_device)
+        if self.generator is None:
+            self.generator = Generator(self.generation_device, self.precision)
         start = time.perf_counter()
-        evidence = top_k(self.embed.encode([question])[0], self.vectors, self.chunks, k) if rag else []
+        evidence = self.index.retrieve(question, k) if rag else []
         retrieval = time.perf_counter() - start if rag else 0.0
         start = time.perf_counter()
         answer = self.generator.generate(build_messages(question, evidence if rag else None))
         generation = time.perf_counter() - start
-        return {'answer': answer, 'evidence': evidence, 'citations': validate_citations(answer, evidence) if rag else None, 'retrieval_seconds': retrieval, 'generation_seconds': generation}
+        return {
+            'answer': answer, 'evidence': evidence,
+            'citations': validate_citations(answer, evidence) if rag else None,
+            'insufficient': rag and answer.strip().casefold().startswith(INSUFFICIENT.casefold()),
+            'retrieval_seconds': retrieval, 'generation_seconds': generation,
+        }

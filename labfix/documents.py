@@ -2,6 +2,7 @@ import hashlib
 import json
 from pathlib import Path
 from .config import ROOT
+from .normalization import normalize
 
 def load_documents(root=ROOT):
     root = Path(root).resolve()
@@ -17,5 +18,5 @@ def load_documents(root=ROOT):
         data = path.read_bytes()
         if hashlib.sha256(data).hexdigest() != meta['sha256']:
             raise ValueError(f"Hash mismatch: {meta['id']}")
-        result.append((meta, data.decode('utf-8')))
+        result.append((meta, normalize(data.decode('utf-8'), meta['path'])))
     return result
