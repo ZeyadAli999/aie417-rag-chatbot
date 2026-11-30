@@ -141,6 +141,8 @@ def test_resume_keeps_raw_results_and_reviews(tmp_path):
     }
     with pytest.raises(ValueError, match='no saved response'):
         apply_reviews(result, {'one': review, 'unknown': review})
+    with pytest.raises(ValueError, match='reviewer'):
+        apply_reviews(result, {'one': {**review, 'reviewer': None}})
     assert result['results'][0]['human_review'] is None
     apply_reviews(result, {'one': review})
     assert result['results'][0]['rag']['answer'] == 'raw one'

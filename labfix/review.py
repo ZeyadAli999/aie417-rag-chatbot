@@ -9,7 +9,8 @@ REVIEW_TYPES = ('independent_human', 'ai_assisted', 'ai')
 
 
 def validate_review(review, answerable):
-    if review.get('reviewer_type') not in REVIEW_TYPES or not str(review.get('reviewer', '')).strip():
+    reviewer = review.get('reviewer')
+    if review.get('reviewer_type') not in REVIEW_TYPES or not isinstance(reviewer, str) or not reviewer.strip():
         raise ValueError('Set a reviewer type and reviewer name or pseudonym.')
     for mode in ('rag', 'baseline'):
         scores = review[mode]

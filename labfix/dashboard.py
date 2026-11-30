@@ -12,7 +12,8 @@ def answer_card(title, response):
         st.markdown(f'**{title}**')
         if response.get('insufficient'):
             st.info('The model reported insufficient evidence.')
-        elif (citations := response.get('citations')) and not citations['valid']:
+        citations = response.get('citations')
+        if citations and not citations['valid'] and (not response.get('insufficient') or citations.get('invalid')):
             st.warning('The response did not pass citation ID validation. Check the evidence before using it.')
         st.markdown(response['answer'] or '*The model returned an empty response.*')
         st.caption(
@@ -33,9 +34,13 @@ def _measured(rows, k):
     cols = st.columns(3)
     for column, label, key in zip(cols, (f'Hit@{k}', f'Recall@{k}'), ('hit', 'recall')):
         column.metric(label, f"{mean(item[key] for item in metrics):.1%}" if metrics else 'Pending')
-    valid = sum(bool((row['rag'].get('citations') or {}).get('valid')) for row in rows)
-    cols[2].metric('Valid RAG citation IDs', f'{valid}/{len(rows)}')
-    st.caption(f'{len(metrics)} completed answerable cases contribute to retrieval scores. Citation validity checks source IDs.')
+    citation_checks = [
+        row['rag']['citations'] for row in rows
+        if row['rag'].get('citations') and (not row['rag'].get('insufficient') or row['rag']['citations'].get('cited'))
+    ]
+    valid = sum(check['valid'] for check in citation_checks)
+    cols[2].metric('Valid RAG citation IDs', f'{valid}/{len(citation_checks)}' if citation_checks else 'No eligible answers')
+    st.caption(f'{len(metrics)} completed answerable cases contribute to retrieval scores. Uncited RAG abstentions are excluded from citation checks.')
     st.markdown('**Median latency**')
     st.table([
         {
