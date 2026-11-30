@@ -1,54 +1,116 @@
-import json
 import os
-import streamlit as st
-from labfix.config import ROOT
-from labfix.documents import load_documents
+from collections import Counter
 
-st.set_page_config(page_title='LabFix AI', layout='wide')
-st.title('LabFix AI')
-view = st.sidebar.radio('View', ['Assistant', 'Knowledge Library', 'Evaluation'])
+import streamlit as st
+
+from labfix.dashboard import evaluation_view, answer_card
+from labfix.documents import load_documents
+from labfix.pipeline import Pipeline, index_statistics
+
+EXAMPLES = (
+    'Why does pip install into a different Python?',
+    'Why was my Git push rejected?',
+    'How can I limit a Docker container’s memory?',
+)
+
 
 @st.cache_resource
-def get_pipeline(device, revision):
-    from labfix.pipeline import Pipeline
-    return Pipeline(device=device, revision=revision or None)
+def get_pipeline(embedding_device, generation_device, precision):
+    return Pipeline(embedding_device, generation_device, precision)
 
-if view == 'Assistant':
-    question = st.text_area('What development problem are you facing?')
-    compare = st.checkbox('Compare with baseline')
-    k = st.number_input('Evidence chunks', min_value=1, max_value=20, value=5)
-    if st.button('Ask') and question.strip():
+
+def show_turn(turn):
+    with st.chat_message('user'):
+        st.text(turn['question'])
+    with st.chat_message('assistant'):
+        if turn.get('rag') and turn.get('baseline'):
+            grounded, baseline = st.columns(2)
+            with grounded:
+                answer_card('RAG · with sources', turn['rag'])
+            with baseline:
+                answer_card('Baseline · no retrieval', turn['baseline'])
+        elif turn.get('rag'):
+            answer_card('RAG · with sources', turn['rag'])
+        if turn.get('error'):
+            st.error(turn['error'])
+
+
+def assistant():
+    st.header('Troubleshoot a development issue')
+    st.caption('Ask about Python, Git, PyTorch and CUDA, or Docker.')
+    compare = st.sidebar.toggle('Compare with baseline')
+    k = st.sidebar.slider('Evidence chunks', 1, 15, 5)
+    history = st.session_state.setdefault('labfix_history', [])
+    example = None
+    if not history:
+        st.subheader('Try an example')
+        for label, column in zip(EXAMPLES, st.columns(len(EXAMPLES))):
+            if column.button(label, width='stretch'):
+                example = label
+    for turn in history:
+        show_turn(turn)
+    question = st.chat_input('Describe an error or ask a question', max_chars=2000) or example
+    if not question or not question.strip():
+        return
+    turn = {'question': question.strip()}
+    history.append(turn)
+    pipeline = get_pipeline(
+        os.getenv('LABFIX_EMBEDDING_DEVICE', 'cpu'),
+        os.getenv('LABFIX_GENERATION_DEVICE', os.getenv('LABFIX_DEVICE', 'cpu')),
+        os.getenv('LABFIX_GENERATION_PRECISION', 'float32'),
+    )
+    with st.spinner('Preparing evidence and generating an answer…'):
         try:
-            pipe = get_pipeline(os.getenv('LABFIX_DEVICE', 'cpu'), os.getenv('LABFIX_EMBEDDING_REVISION', ''))
-            with st.spinner('Retrieving and generating...'):
-                result = pipe.answer(question, True, int(k))
-                baseline = pipe.answer(question, False, int(k)) if compare else None
-            st.subheader('Grounded answer')
-            st.write(result['answer'])
-            if not result['citations']['valid']:
-                st.warning('Citations are missing or contain IDs outside the retrieved evidence. Review the answer against the sources.')
-            if baseline:
-                st.subheader('Baseline answer (no retrieved context)')
-                st.write(baseline['answer'])
-            with st.expander('Evidence', expanded=True):
-                for chunk in result['evidence']:
-                    meta = chunk['metadata']
-                    st.markdown(f"**{chunk['rank']}. [{meta['title']}]({meta['url']})** · `{meta['id']}` · cosine {chunk['similarity']:.3f}")
-                    st.text(chunk['text'])
-        except (RuntimeError, ValueError, OSError) as exc:
-            st.error(str(exc))
-elif view == 'Knowledge Library':
+            turn['rag'] = pipeline.answer(turn['question'], k=k)
+            if compare:
+                turn['baseline'] = pipeline.answer(turn['question'], rag=False)
+        except (OSError, RuntimeError, ValueError) as error:
+            turn['error'] = str(error)
+    st.rerun()
+
+
+def library():
+    st.header('Knowledge Library')
     try:
         documents = load_documents()
-        st.write(f'{len(documents)} verified documents')
-        for meta, _ in documents:
-            st.markdown(f"- [{meta['title']}]({meta['url']}) — {meta['topic']} · `{meta['id']}` · {meta['license']}")
-    except (ValueError, OSError) as exc:
-        st.error(str(exc))
-else:
-    path = ROOT / 'evaluation/results.json'
-    if not path.exists():
-        st.info('No saved evaluation results yet. Run the evaluation after model setup.')
+    except (OSError, ValueError) as error:
+        st.error(str(error))
+        return
+    topic_counts = Counter(meta['topic'] for meta, _ in documents)
+    stats = index_statistics(documents)
+    columns = st.columns(3)
+    columns[0].metric('Verified source documents', len(documents))
+    columns[1].metric('Topics', len(topic_counts))
+    columns[2].metric('Indexed chunks', stats['chunks'] if stats else 'Pending')
+    if stats:
+        st.caption(f"{stats['dimensions']} embedding dimensions · Largest chunk {stats['max_chunk_tokens']} tokens")
     else:
-        results = json.loads(path.read_text(encoding='utf-8'))
-        st.json(results)
+        st.caption('Chunk statistics appear after the pinned model builds a valid index.')
+    search, filter_box = st.columns([2, 1])
+    query = search.text_input('Search titles, IDs, or document text').strip().casefold()
+    topic = filter_box.selectbox('Topic', ['All topics', *sorted(topic_counts)])
+    filtered = [
+        (meta, content) for meta, content in documents
+        if (topic == 'All topics' or meta['topic'] == topic)
+        and (not query or query in f"{meta['title']} {meta['id']} {content}".casefold())
+    ]
+    st.caption(f'{len(filtered)} matching documents')
+    for meta, content in filtered:
+        with st.container(border=True):
+            st.subheader(meta['title'])
+            st.caption(f"{meta['topic']} · {meta['id']} · {meta['license']}")
+            st.caption(f"Revision {meta['revision']}")
+            st.link_button('Open upstream source', meta['url'])
+            with st.expander('Preview'):
+                st.text(content[:950] + ('…' if len(content) > 950 else ''))
+
+
+def main():
+    st.set_page_config(page_title='LabFix AI', layout='wide')
+    st.sidebar.title('LabFix AI')
+    st.sidebar.caption('Development environment troubleshooting')
+    view = st.sidebar.radio('View', ['Assistant', 'Knowledge Library', 'Evaluation'])
+    {'Assistant': assistant, 'Knowledge Library': library, 'Evaluation': evaluation_view}[view]()
+
+
+main()
