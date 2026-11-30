@@ -4,9 +4,12 @@ const path = require('node:path');
 const { chromium } = require(process.env.LABFIX_PLAYWRIGHT_MODULE || 'playwright');
 
 const baseUrl = process.env.LABFIX_APP_URL || 'http://127.0.0.1:8501';
-const screenshotDir = path.join(__dirname, '..', 'docs', 'screenshots');
-const supported = 'How can I list my local branches?';
-const unsupported = "What exact NVIDIA Windows driver version is the minimum supported by PyTorch 2.4.1's official cu124 wheel on an RTX 3050?";
+const screenshotDir = process.env.LABFIX_SCREENSHOT_DIR || path.join(__dirname, '..', '.cache', 'ui-captures');
+const experiment = process.env.LABFIX_TEST_EXPERIMENT;
+const supported = process.env.LABFIX_TEST_QUESTION || 'How can I list my local branches?';
+const unsupported = process.env.LABFIX_TEST_UNSUPPORTED || "What exact NVIDIA Windows driver version is the minimum supported by PyTorch 2.4.1's official cu124 wheel on an RTX 3050?";
+const sourceTitle = process.env.LABFIX_TEST_SOURCE || 'Git branch';
+const sourcePath = process.env.LABFIX_TEST_SOURCE_PATH || '/Documentation/git-branch.adoc';
 
 async function submit(page, question) {
   const input = page.getByPlaceholder('Describe an error or ask a question');
@@ -39,6 +42,16 @@ async function checkEvaluation(page) {
   await screenshot(page, 'evaluation', 'Evaluation');
   await page.getByText('Challenge', { exact: true }).click();
   await expectText(page, '6/6 cases completed');
+  if (experiment) {
+    const experimentInput = page.getByRole('combobox', { name: 'Experiment' });
+    await experimentInput.click();
+    await page.getByRole('option', { name: 'TASK-007 initial', exact: true }).click();
+    await page.getByText(/Qwen\/Qwen2\.5-1\.5B-Instruct/).first().waitFor();
+    await expectText(page, '6/6 cases completed');
+    await experimentInput.click();
+    await page.getByRole('option', { name: experiment, exact: true }).click();
+    await page.getByText(/Qwen\/Qwen3-4B-GGUF/).first().waitFor();
+  }
   console.log('Both evaluation dashboards loaded complete saved results.');
 }
 
@@ -56,13 +69,16 @@ async function main() {
     await page.getByText('Compare with baseline', { exact: true }).click();
     await submit(page, supported);
     await expectText(page, 'Baseline · no retrieval');
-    await page.locator('[data-testid="stChatMessage"]').filter({ hasText: 'git branch' }).first().waitFor();
+    if (experiment) {
+      await expectText(page, 'Citation syntax and IDs verified against retrieved sources. Claim support requires review.');
+      await page.getByText(/Qwen\/Qwen3-4B-GGUF/).first().waitFor();
+    }
     const retrieved = page.getByText('Retrieved evidence (5 chunks)', { exact: true }).first();
     await retrieved.click();
-    const source = page.getByRole('link', { name: 'Git branch', exact: true }).first();
+    const source = page.getByRole('link', { name: sourceTitle, exact: true }).first();
     await source.waitFor();
-    if (!(await source.getAttribute('href')).includes('/Documentation/git-branch.adoc')) {
-      throw new Error('The evidence link did not resolve to the pinned Git source.');
+    if (!(await source.getAttribute('href')).includes(sourcePath)) {
+      throw new Error('The evidence link did not resolve to the expected pinned source.');
     }
     await screenshot(page, 'assistant', 'Troubleshoot a development issue');
     console.log('Real RAG and baseline response, evidence and pinned source link verified.');

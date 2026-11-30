@@ -10,6 +10,7 @@ def test_three_views_without_models(monkeypatch, tmp_path):
         raise RuntimeError('Pinned model unavailable')
 
     monkeypatch.setattr(pipeline.Pipeline, 'answer', missing_model)
+    monkeypatch.setattr(dashboard, 'completed_experiments', lambda: [])
     monkeypatch.setattr(dashboard, 'result_path', lambda name: tmp_path / f'{name}.json')
     app = app_test.from_file(str(ROOT / 'app.py')).run()
     assert not app.exception
@@ -48,6 +49,7 @@ def test_dashboard_reads_partial_checkpoint(monkeypatch, tmp_path):
         }],
     })
     monkeypatch.setattr(dashboard, 'result_path', lambda name: tmp_path / f'{name}.json')
+    monkeypatch.setattr(dashboard, 'completed_experiments', lambda: [])
     app = app_test.from_file(str(ROOT / 'app.py')).run()
     app.sidebar.radio[0].set_value('Evaluation').run()
     assert not app.exception

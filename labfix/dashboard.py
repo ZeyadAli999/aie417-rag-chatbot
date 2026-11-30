@@ -4,6 +4,7 @@ from statistics import mean, median
 import streamlit as st
 
 from .evaluation import result_path
+from .config import ROOT
 from .review import REVIEW_TYPES
 
 
@@ -13,8 +14,10 @@ def answer_card(title, response, generation_limit=None):
         if response.get('insufficient'):
             st.info('The model reported insufficient evidence.')
         citations = response.get('citations')
-        if citations and not citations['valid'] and (not response.get('insufficient') or citations.get('invalid')):
+        if citations and not citations['valid'] and (not response.get('insufficient') or citations.get('invalid') or citations.get('malformed')):
             st.warning('The response did not pass citation ID validation. Check the evidence before using it.')
+        elif citations and citations['valid']:
+            st.caption('Citation syntax and IDs verified against retrieved sources. Claim support requires review.')
         st.markdown(response['answer'] or '*The model returned an empty response.*')
         if generation_limit and response.get('generated_tokens', 0) >= generation_limit:
             st.caption(f'Output reached the {generation_limit}-token limit.')
@@ -38,7 +41,8 @@ def _measured(rows, k):
         column.metric(label, f"{mean(item[key] for item in metrics):.1%}" if metrics else 'Pending')
     citation_checks = [
         row['rag']['citations'] for row in rows
-        if row['rag'].get('citations') and (not row['rag'].get('insufficient') or row['rag']['citations'].get('cited'))
+        if row['rag'].get('citations') and (not row['rag'].get('insufficient')
+           or row['rag']['citations'].get('cited') or row['rag']['citations'].get('malformed'))
     ]
     valid = sum(check['valid'] for check in citation_checks)
     cols[2].metric('Valid RAG citation IDs', f'{valid}/{len(citation_checks)}' if citation_checks else 'No eligible answers')
@@ -83,10 +87,18 @@ def _reviewed(rows):
             st.caption(f"RAG evidence support · {supported.count('supported')} supported · {supported.count('partial')} partial · {supported.count('unsupported')} unsupported")
 
 
+def completed_experiments():
+    root = ROOT / 'evaluation' / 'experiments'
+    return sorted({path.parent.name for path in root.glob('*/results.json')})
+
+
 def evaluation_view():
     st.header('Evaluation')
+    historical = 'TASK-007 initial'
+    experiments = completed_experiments()
+    selected = st.selectbox('Experiment', [historical, *experiments], index=len(experiments))
     benchmark = st.segmented_control('Benchmark', ('Original', 'Challenge'), default='Original', required=True)
-    path = result_path(benchmark.lower())
+    path = result_path(benchmark.lower()) if selected == historical else result_path(benchmark.lower(), selected)
     if not path.exists():
         st.info(f'No saved results for the {benchmark.lower()} benchmark. Results appear here as real cases complete.')
         return
@@ -98,6 +110,12 @@ def evaluation_view():
         st.error(f'Could not read saved evaluation results. {error}')
         return
     st.caption(f"{len(rows)}/{data.get('total_cases', len(rows))} cases completed")
+    if model := data['settings'].get('generation_model'):
+        settings = data['settings']
+        runtime = settings.get('runtime', {})
+        st.caption(f"{model} · {settings.get('precision', '')} · {settings.get('generation_device', '')}"
+                   f" · {settings.get('max_new_tokens', '')} output tokens"
+                   + (f" · llama.cpp {runtime['release']}" if runtime else ''))
     if not rows:
         st.info('The runner has yet to save a completed case.')
         return

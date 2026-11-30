@@ -4,7 +4,7 @@ from pathlib import Path
 from .documents import load_documents
 from .chunking import chunk_documents
 from .embeddings import Embeddings, cached_vectors, fingerprint, read_cached_vectors
-from .generation import Generator, build_messages, reported_insufficient_evidence, validate_citations
+from .generation import Generator, build_messages, numbered_messages, reported_insufficient_evidence, validate_citations
 from .retrieval import top_k
 from .storage import write_json
 from .config import ROOT, CHUNK_SIZE, CHUNK_OVERLAP, EMBEDDING_REVISION, EMBEDDING_DIMENSIONS, MAX_NEW_TOKENS
@@ -57,11 +57,18 @@ class Index:
 
 
 class Pipeline:
-    def __init__(self, embedding_device='cpu', generation_device='cpu', precision='float32', max_new_tokens=MAX_NEW_TOKENS):
+    def __init__(self, embedding_device='cpu', generation_device='cpu', precision='float32',
+                 max_new_tokens=MAX_NEW_TOKENS, backend='qwen25', prompt_profile='historical'):
+        if backend not in {'qwen25', 'qwen3'} or prompt_profile not in {'historical', 'numbered-v1'}:
+            raise ValueError('Unknown generation backend or prompt profile.')
+        if backend == 'qwen3' and embedding_device != 'cpu':
+            raise ValueError('Qwen3 mode requires CPU embeddings.')
         self.embedding_device = embedding_device
         self.generation_device = generation_device
         self.precision = precision
         self.max_new_tokens = max_new_tokens
+        self.backend = backend
+        self.prompt_builder = numbered_messages if prompt_profile == 'numbered-v1' else build_messages
         self.index = None
         self.generator = None
 
@@ -71,13 +78,17 @@ class Pipeline:
             raise ValueError('Enter a troubleshooting question.')
         if rag and self.index is None:
             self.index = Index(self.embedding_device)
-        if self.generator is None:
-            self.generator = Generator(self.generation_device, self.precision)
         start = time.perf_counter()
         evidence = self.index.retrieve(question, k) if rag else []
         retrieval = time.perf_counter() - start if rag else 0.0
+        if self.generator is None:
+            if self.backend == 'qwen3':
+                from .llamacpp import LlamaGenerator
+                self.generator = LlamaGenerator()
+            else:
+                self.generator = Generator(self.generation_device, self.precision)
         start = time.perf_counter()
-        generated = self.generator.generate_result(build_messages(question, evidence if rag else None), self.max_new_tokens)
+        generated = self.generator.generate_result(self.prompt_builder(question, evidence if rag else None), self.max_new_tokens)
         generation = time.perf_counter() - start
         answer = generated['answer']
         return {

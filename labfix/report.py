@@ -16,7 +16,8 @@ def summarize(result):
     judged = [row['retrieval_metrics'] for row in rows if row['retrieval_metrics']['hit'] is not None]
     citation_checks = [
         row['rag']['citations'] for row in rows
-        if row['rag'].get('citations') and (not row['rag']['insufficient'] or row['rag']['citations']['cited'])
+        if row['rag'].get('citations') and (not row['rag']['insufficient']
+           or row['rag']['citations']['cited'] or row['rag']['citations'].get('malformed'))
     ]
     unsupported = [row for row in rows if not row['question']['answerable']]
     modes = {}
@@ -31,6 +32,12 @@ def summarize(result):
                 row[mode]['generated_tokens'] >= result['settings']['max_new_tokens'] for row in rows
             ),
         }
+        if all('truncated' in row[mode] for row in rows):
+            modes[mode].update(
+                truncated_count=sum(row[mode]['truncated'] for row in rows),
+                median_prompt_processing_seconds=median(row[mode]['prompt_processing_seconds'] for row in rows),
+                median_decode_tokens_per_second=median(row[mode]['tokens_per_second'] for row in rows),
+            )
     return {
         'cases': len(rows), 'responses': 2 * len(rows), 'answerable_cases': len(judged),
         'unsupported_cases': len(unsupported), 'k': result['settings']['k'],
@@ -39,6 +46,13 @@ def summarize(result):
         'valid_rag_citation_ids': sum(check['valid'] for check in citation_checks),
         'rag_citation_eligible_cases': len(citation_checks),
         'invalid_id_cases': sum(bool(check['invalid']) for check in citation_checks),
+        'rag_syntax_valid_cases': sum(check.get('syntax_valid', bool(check['cited'])) for check in citation_checks),
+        'rag_in_context_id_cases': sum(check.get('ids_in_context', bool(check['cited']) and not check['invalid'])
+                                       for check in citation_checks),
+        'answerable_nonabstaining_nonempty': sum(
+            row['question']['answerable'] and not row['rag']['insufficient'] and bool(row['rag']['answer'].strip())
+            for row in rows
+        ),
         'modes': modes,
         'independent_reviewed_cases': sum(
             (row.get('human_review') or {}).get('reviewer_type') == 'independent_human' for row in rows
@@ -114,9 +128,12 @@ def main():
     args = parser.parse_args()
     results = {name: load_completed(name, getattr(args, name)) for name in SETS}
     settings = [result['settings'] for result in results.values()]
+    if any(item.get('experiment') for item in settings) and args.output_dir.resolve() == (ROOT / 'evaluation').resolve():
+        parser.error('Use a separate --output-dir for an improved experiment.')
     comparison_keys = {'embedding_revision', 'generation_revision', 'embedding_device', 'generation_device',
                        'precision', 'k', 'max_new_tokens', 'do_sample', 'index_fingerprint', 'thread_limits'}
-    if any(settings[0][key] != settings[1][key] for key in comparison_keys):
+    comparison_keys.update(('runtime', 'prompt_profile', 'backend'))
+    if any(settings[0].get(key) != settings[1].get(key) for key in comparison_keys):
         raise ValueError('Benchmark runtime settings differ.')
     summary = {name: summarize(result) for name, result in results.items()}
     write_json(args.output_dir / 'automatic-metrics.json', summary)

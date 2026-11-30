@@ -3,7 +3,7 @@ from collections import Counter
 
 import streamlit as st
 
-from labfix.config import MAX_NEW_TOKENS
+from labfix.config import GENERATION_MODEL, MAX_NEW_TOKENS
 from labfix.dashboard import evaluation_view, answer_card
 from labfix.documents import load_documents
 from labfix.pipeline import Pipeline, index_statistics
@@ -16,8 +16,28 @@ EXAMPLES = (
 
 
 @st.cache_resource
-def get_pipeline(embedding_device, generation_device, precision, max_new_tokens):
-    return Pipeline(embedding_device, generation_device, precision, max_new_tokens)
+def get_pipeline(embedding_device, generation_device, precision, max_new_tokens, backend, profile):
+    return Pipeline(embedding_device, generation_device, precision, max_new_tokens, backend, profile)
+
+
+def configured_generation():
+    backend = os.getenv('LABFIX_BACKEND', 'qwen25')
+    profile = os.getenv('LABFIX_PROMPT', 'numbered-v1' if backend == 'qwen3' else 'historical')
+    if backend not in {'qwen25', 'qwen3'} or profile not in {'historical', 'numbered-v1'}:
+        raise ValueError('Unknown LABFIX_BACKEND or LABFIX_PROMPT.')
+    budget = int(os.getenv('LABFIX_MAX_NEW_TOKENS', str(MAX_NEW_TOKENS)))
+    if not 1 <= budget <= MAX_NEW_TOKENS:
+        raise ValueError(f'LABFIX_MAX_NEW_TOKENS must be between 1 and {MAX_NEW_TOKENS}.')
+    if backend == 'qwen3':
+        from labfix.llamacpp import settings
+        runtime = settings()
+        device = 'CPU' if not runtime['gpu_layers'] else f"{runtime['device']} · {runtime['gpu_layers']} GPU layers"
+        caption = (f"{runtime['model']} · llama.cpp {runtime['release']} · Q4_K_M · {device}"
+                   f" · non-thinking · seed {runtime['sampling']['seed']}")
+    else:
+        device = os.getenv('LABFIX_GENERATION_DEVICE', os.getenv('LABFIX_DEVICE', 'cpu'))
+        caption = f"{GENERATION_MODEL} · Transformers · {device} · {os.getenv('LABFIX_GENERATION_PRECISION', 'float32')}"
+    return backend, profile, budget, f'{caption} · {budget} output tokens'
 
 
 def show_turn(turn):
@@ -39,6 +59,12 @@ def show_turn(turn):
 def assistant():
     st.header('Troubleshoot a development issue')
     st.caption('Ask about Python, Git, PyTorch and CUDA, or Docker.')
+    try:
+        backend, profile, max_new_tokens, model_label = configured_generation()
+    except ValueError as error:
+        st.error(str(error))
+        return
+    st.caption(model_label)
     compare = st.sidebar.toggle('Compare with baseline')
     k = st.sidebar.slider('Evidence chunks', 1, 15, 5)
     history = st.session_state.setdefault('labfix_history', [])
@@ -57,15 +83,13 @@ def assistant():
     history.append(turn)
     with st.spinner('Preparing evidence and generating an answer…'):
         try:
-            max_new_tokens = int(os.getenv('LABFIX_MAX_NEW_TOKENS', str(MAX_NEW_TOKENS)))
-            if not 1 <= max_new_tokens <= MAX_NEW_TOKENS:
-                raise ValueError(f'LABFIX_MAX_NEW_TOKENS must be between 1 and {MAX_NEW_TOKENS}.')
             turn['generation_limit'] = max_new_tokens
             pipeline = get_pipeline(
                 os.getenv('LABFIX_EMBEDDING_DEVICE', 'cpu'),
                 os.getenv('LABFIX_GENERATION_DEVICE', os.getenv('LABFIX_DEVICE', 'cpu')),
                 os.getenv('LABFIX_GENERATION_PRECISION', 'float32'),
                 max_new_tokens,
+                backend, profile,
             )
             turn['rag'] = pipeline.answer(turn['question'], k=k)
             if compare:
