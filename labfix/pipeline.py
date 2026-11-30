@@ -1,6 +1,7 @@
 import time
 import json
 from pathlib import Path
+from threading import Lock
 from .documents import load_documents
 from .chunking import chunk_documents
 from .embeddings import Embeddings, cached_vectors, fingerprint, read_cached_vectors
@@ -71,22 +72,27 @@ class Pipeline:
         self.prompt_builder = numbered_messages if prompt_profile == 'numbered-v1' else build_messages
         self.index = None
         self.generator = None
+        self.initialization = Lock()
 
     def answer(self, question, rag=True, k=5):
         question = question.strip()
         if not question:
             raise ValueError('Enter a troubleshooting question.')
         if rag and self.index is None:
-            self.index = Index(self.embedding_device)
+            with self.initialization:
+                if self.index is None:
+                    self.index = Index(self.embedding_device)
         start = time.perf_counter()
         evidence = self.index.retrieve(question, k) if rag else []
         retrieval = time.perf_counter() - start if rag else 0.0
         if self.generator is None:
-            if self.backend == 'qwen3':
-                from .llamacpp import LlamaGenerator
-                self.generator = LlamaGenerator()
-            else:
-                self.generator = Generator(self.generation_device, self.precision)
+            with self.initialization:
+                if self.generator is None:
+                    if self.backend == 'qwen3':
+                        from .llamacpp import LlamaGenerator
+                        self.generator = LlamaGenerator()
+                    else:
+                        self.generator = Generator(self.generation_device, self.precision)
         start = time.perf_counter()
         generated = self.generator.generate_result(self.prompt_builder(question, evidence if rag else None), self.max_new_tokens)
         generation = time.perf_counter() - start

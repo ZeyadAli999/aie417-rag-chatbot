@@ -4,15 +4,52 @@ LabFix AI answers development troubleshooting questions using official Python, G
 
 For lightweight development on Python 3.12, install `requirements-dev.txt` and run `python -m pytest -q`. The suite needs no model weights or GPU. GitHub CI uses the same dependency file.
 
-Both frozen benchmarks are complete with 48 saved responses. Hit@5 was 100% on the answerable cases in each set. Qwen omitted source IDs and often reported insufficient evidence even when retrieval found a labeled source. The automatic results and unscored review worksheet are available in the [runtime report](docs/runtime.md#completed-benchmarks).
+The TASK-007 initial experiment saved 48 responses. Hit@5 was 100% on answerable cases, but the smaller model omitted citations and often abstained even when retrieval found a labeled source. TASK-011 evaluates a stronger local model and keeps its outputs separate. See the [recovery report](docs/recovery.md), [initial runtime report](docs/runtime.md#completed-benchmarks), and [AI assistance disclosure](docs/ai-assistance.md).
 
 ## How answers are produced
 
-LabFix normalizes the source markup and creates overlapping chunks with the MiniLM tokenizer. MiniLM embeds each chunk and the question into 384 dimensions. NumPy computes cosine similarity from the dot products and vector norms, then selects the highest-scoring chunks with stable tie ordering. The RAG mode sends the five highest-ranked chunks and the question to Qwen's chat template. Baseline mode sends the same question without the chunks, using the same Qwen revision, precision, device, and greedy decoding. The automatic checks measure retrieval and citation IDs. Correctness and claim support require review.
+LabFix normalizes the source markup and creates overlapping chunks with the MiniLM tokenizer. MiniLM embeds each chunk and question into 384 dimensions. NumPy computes cosine similarity from dot products and vector norms, then selects the highest-scoring chunks with stable tie ordering. RAG sends the five highest-ranked chunks and the question to Qwen's chat template. Baseline sends the same question without excerpts and uses the same model revision, runtime, sampling, and output budget. Citation syntax and source IDs are checked separately. Correctness and claim support require review.
 
-## Real model setup
+## Run the TASK-011 recovery app
 
-The reference run used Python 3.12, PyTorch `2.11.0+cu128`, Transformers `5.8.0` and Streamlit `1.56.0` on Windows with an i7-12700H and 16 GB RAM. System site packages allowed the project environment to reuse PyTorch. The pinned model files total approximately 3.18 GB. The bounded CPU smoke reached 8.88 GiB of sampled process memory, including model load. Leave memory headroom and run one model process at a time on comparable hardware.
+Use Python 3.12 with `requirements.txt` and `requirements-dev.txt`. Setup downloads an official llama.cpp binary archive and the exact 2.50 GB Qwen3 GGUF weight and verifies their SHA-256 hashes. The existing pinned MiniLM weights are also needed. Run only one generation process at a time.
+
+```powershell
+py -3.12 -m venv --system-site-packages .venv-labfix
+.\.venv-labfix\Scripts\Activate.ps1
+python -m pip install -r requirements.txt -r requirements-dev.txt
+python -m labfix.verify download --embedding-only
+python -m labfix.acquire --runtime vulkan
+```
+
+If you already have verified MiniLM weights, skip the embedding download.
+
+The measured RTX 3050 run used the verified `Vulkan0` device, 24 offloaded layers, 2,048 context tokens, 256 output tokens, and CPU embeddings. Use `llama-server.exe --list-devices` to confirm the NVIDIA device name on your system. For CPU-only operation, acquire the CPU archive and set `LABFIX_GPU_LAYERS=0` and `LABFIX_LLAMA_DEVICE=none`. CPU-only is a different runtime profile.
+
+```powershell
+$env:HF_HUB_OFFLINE='1'
+$env:OMP_NUM_THREADS='6'
+$env:MKL_NUM_THREADS='6'
+$env:LABFIX_BACKEND='qwen3'
+$env:LABFIX_PROMPT='numbered-v1'
+$env:LABFIX_GPU_LAYERS='24'
+$env:LABFIX_LLAMA_DEVICE='Vulkan0'
+$env:LABFIX_MAX_NEW_TOKENS='256'
+python -m streamlit run app.py --server.address 127.0.0.1 --server.fileWatcherType none
+```
+
+The Evaluation view has separate selectors for the experiment and question set. To reproduce both recovery sets without replacing the published results, use the same environment and a new experiment ID.
+
+```powershell
+$run='task011-reproduction'
+$out="evaluation/experiments/$run"
+python -m labfix.evaluation --set all --experiment $run --backend qwen3 --prompt-profile numbered-v1 --max-new-tokens 256 --runtime-report "$out/runtime.json"
+python -m labfix.report --original "$out/results.json" --challenge "$out/challenge-results.json" --output-dir $out
+```
+
+## Reproduce the TASK-007 initial experiment
+
+The initial reference used Python 3.12, PyTorch `2.11.0+cu128`, Transformers `5.8.0` and Streamlit `1.56.0` on Windows with an i7-12700H and 16 GB RAM. Its CPU smoke reached 8.88 GiB sampled process memory, including model load.
 
 ```powershell
 py -3.12 -m venv --system-site-packages .venv-labfix
@@ -46,6 +83,8 @@ To run the Streamlit demo with the same generation settings:
 
 ```powershell
 $env:LABFIX_EMBEDDING_DEVICE='cpu'
+$env:LABFIX_BACKEND='qwen25'
+$env:LABFIX_PROMPT='historical'
 $env:LABFIX_GENERATION_DEVICE='cpu'
 $env:LABFIX_GENERATION_PRECISION='float32'
 $env:LABFIX_MAX_NEW_TOKENS='128'

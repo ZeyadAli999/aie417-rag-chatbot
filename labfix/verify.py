@@ -26,14 +26,15 @@ def safetensor_files(files):
     raise ValueError('Pinned snapshot lacks standard PyTorch safetensors weights and shard metadata.')
 
 
-def download():
+def download(embedding_only=False):
     from huggingface_hub import list_repo_files, snapshot_download
-    for model, revision, files in (
+    models = (
         (EMBEDDING_MODEL, EMBEDDING_REVISION, [
             'modules.json', '1_Pooling/config.json', 'sentence_bert_config.json', 'config_sentence_transformers.json',
         ]),
         (GENERATION_MODEL, GENERATION_REVISION, ['generation_config.json']),
-    ):
+    )
+    for model, revision, files in models[:1] if embedding_only else models:
         weights = safetensor_files(list_repo_files(model, revision=revision))
         print(f"{model}@{revision}: {', '.join(weights)}", flush=True)
         snapshot_download(model, revision=revision, allow_patterns=[*TOKENIZER_FILES, *files, *weights], max_workers=2)
@@ -162,7 +163,8 @@ def smoke(args):
 def main():
     parser = argparse.ArgumentParser()
     commands = parser.add_subparsers(dest='command', required=True)
-    commands.add_parser('download', help='Download only the pinned PyTorch safetensors and required metadata')
+    downloader = commands.add_parser('download', help='Download only the pinned PyTorch safetensors and required metadata')
+    downloader.add_argument('--embedding-only', action='store_true', help='Skip the legacy Qwen2.5 model')
     index_parser = commands.add_parser('index')
     index_parser.add_argument('--embedding-device', default='cpu')
     index_parser.add_argument('--output', type=Path)
@@ -172,7 +174,7 @@ def main():
     smoke_parser.add_argument('--output', type=Path)
     args = parser.parse_args()
     if args.command == 'download':
-        download()
+        download(args.embedding_only)
         return
     result = verify_index(args.embedding_device) if args.command == 'index' else smoke(args)
     if args.output:

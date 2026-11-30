@@ -1,6 +1,7 @@
 import argparse
 import hashlib
 from importlib.metadata import version
+from inspect import getsource
 import json
 import os
 import platform
@@ -80,7 +81,13 @@ def runtime_settings(args, questions_bytes):
         'packages': {name: version(name) for name in ('torch', 'transformers', 'sentence-transformers', 'numpy')},
     }
     if args.experiment:
-        settings.update(experiment=args.experiment, prompt_profile=args.prompt_profile, backend=args.backend)
+        from .generation import build_messages, numbered_messages
+        messages = numbered_messages if args.prompt_profile == 'numbered-v1' else build_messages
+        settings.update(
+            experiment=args.experiment, prompt_profile=args.prompt_profile, backend=args.backend,
+            prompt_builder_sha256=hashlib.sha256(getsource(messages).encode()).hexdigest(),
+            rag_system_prompt=messages('', [])[0]['content'], baseline_system_prompt=messages('')[0]['content'],
+        )
     if args.backend == 'qwen3':
         from .llamacpp import settings as llama_settings
         runtime = llama_settings()

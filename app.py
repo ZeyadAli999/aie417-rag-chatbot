@@ -21,7 +21,7 @@ def get_pipeline(embedding_device, generation_device, precision, max_new_tokens,
 
 
 def configured_generation():
-    backend = os.getenv('LABFIX_BACKEND', 'qwen25')
+    backend = os.getenv('LABFIX_BACKEND', 'qwen3')
     profile = os.getenv('LABFIX_PROMPT', 'numbered-v1' if backend == 'qwen3' else 'historical')
     if backend not in {'qwen25', 'qwen3'} or profile not in {'historical', 'numbered-v1'}:
         raise ValueError('Unknown LABFIX_BACKEND or LABFIX_PROMPT.')
@@ -33,7 +33,7 @@ def configured_generation():
         runtime = settings()
         device = 'CPU' if not runtime['gpu_layers'] else f"{runtime['device']} · {runtime['gpu_layers']} GPU layers"
         caption = (f"{runtime['model']} · llama.cpp {runtime['release']} · Q4_K_M · {device}"
-                   f" · non-thinking · seed {runtime['sampling']['seed']}")
+                   f" · {runtime['context']} context · non-thinking · seed {runtime['sampling']['seed']}")
     else:
         device = os.getenv('LABFIX_GENERATION_DEVICE', os.getenv('LABFIX_DEVICE', 'cpu'))
         caption = f"{GENERATION_MODEL} · Transformers · {device} · {os.getenv('LABFIX_GENERATION_PRECISION', 'float32')}"

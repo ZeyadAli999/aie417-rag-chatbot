@@ -36,7 +36,7 @@ def settings():
             'release': RELEASE, 'release_commit': RUNTIME_COMMIT, 'device': device,
             'gpu_layers': layers, 'context': CONTEXT, 'threads': THREADS, 'slots': 1,
             'batch': 256, 'microbatch': 128, 'flash_attention': 'on',
-            'kv_type_k': 'f16', 'kv_type_v': 'f16', 'cache_prompt': False,
+            'kv_type_k': 'f16', 'kv_type_v': 'f16', 'cache_prompt': False, 'log_verbosity': 4,
             'thinking': False, 'sampling': dict(SAMPLING)}
 
 
@@ -81,6 +81,7 @@ class LlamaGenerator:
             '--parallel', '1', '--batch-size', '256', '--ubatch-size', '128', '--flash-attn', 'on',
             '--cache-type-k', 'f16', '--cache-type-v', 'f16', '--device', config['device'],
             '--gpu-layers', str(config['gpu_layers']), '--fit', 'off', '--no-context-shift', '--no-cache-prompt',
+            '--log-verbosity', str(config['log_verbosity']),
         ]
         started = time.perf_counter()
         with self.log_file.open('wb') as log:

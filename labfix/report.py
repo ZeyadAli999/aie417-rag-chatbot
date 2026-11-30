@@ -20,6 +20,7 @@ def summarize(result):
            or row['rag']['citations']['cited'] or row['rag']['citations'].get('malformed'))
     ]
     unsupported = [row for row in rows if not row['question']['answerable']]
+    substantive_proxy = [row for row in rows if not row['rag']['insufficient'] and row['rag']['answer'].strip()]
     modes = {}
     for mode in ('rag', 'baseline'):
         modes[mode] = {
@@ -49,9 +50,10 @@ def summarize(result):
         'rag_syntax_valid_cases': sum(check.get('syntax_valid', bool(check['cited'])) for check in citation_checks),
         'rag_in_context_id_cases': sum(check.get('ids_in_context', bool(check['cited']) and not check['invalid'])
                                        for check in citation_checks),
-        'answerable_nonabstaining_nonempty': sum(
-            row['question']['answerable'] and not row['rag']['insufficient'] and bool(row['rag']['answer'].strip())
-            for row in rows
+        'answerable_nonabstaining_nonempty': sum(row['question']['answerable'] for row in substantive_proxy),
+        'nonabstaining_nonempty_rag_cases': len(substantive_proxy),
+        'valid_id_nonabstaining_nonempty_rag_cases': sum(
+            row['rag']['citations']['valid'] for row in substantive_proxy
         ),
         'modes': modes,
         'independent_reviewed_cases': sum(
@@ -132,7 +134,7 @@ def main():
         parser.error('Use a separate --output-dir for an improved experiment.')
     comparison_keys = {'embedding_revision', 'generation_revision', 'embedding_device', 'generation_device',
                        'precision', 'k', 'max_new_tokens', 'do_sample', 'index_fingerprint', 'thread_limits'}
-    comparison_keys.update(('runtime', 'prompt_profile', 'backend'))
+    comparison_keys.update(('runtime', 'prompt_profile', 'backend', 'prompt_builder_sha256'))
     if any(settings[0].get(key) != settings[1].get(key) for key in comparison_keys):
         raise ValueError('Benchmark runtime settings differ.')
     summary = {name: summarize(result) for name, result in results.items()}

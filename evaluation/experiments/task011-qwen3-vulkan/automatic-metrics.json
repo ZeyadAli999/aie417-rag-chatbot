@@ -1,0 +1,86 @@
+{
+  "original": {
+    "cases": 18,
+    "responses": 36,
+    "answerable_cases": 15,
+    "unsupported_cases": 3,
+    "k": 5,
+    "hit_at_k": 1.0,
+    "recall_at_k": 0.9111111111111111,
+    "valid_rag_citation_ids": 14,
+    "rag_citation_eligible_cases": 14,
+    "invalid_id_cases": 0,
+    "rag_syntax_valid_cases": 14,
+    "rag_in_context_id_cases": 14,
+    "answerable_nonabstaining_nonempty": 13,
+    "nonabstaining_nonempty_rag_cases": 14,
+    "valid_id_nonabstaining_nonempty_rag_cases": 14,
+    "modes": {
+      "rag": {
+        "insufficient_marker_count": 4,
+        "unsupported_insufficient_marker_count": 2,
+        "median_retrieval_seconds": 0.026448049999089562,
+        "median_generation_seconds": 5.966347950001364,
+        "median_generated_tokens": 92.0,
+        "output_token_limit_count": 0,
+        "truncated_count": 0,
+        "median_prompt_processing_seconds": 1.7141785,
+        "median_decode_tokens_per_second": 21.812794934653336
+      },
+      "baseline": {
+        "insufficient_marker_count": 0,
+        "unsupported_insufficient_marker_count": 0,
+        "median_retrieval_seconds": 0.0,
+        "median_generation_seconds": 2.599840299997595,
+        "median_generated_tokens": 57.5,
+        "output_token_limit_count": 0,
+        "truncated_count": 0,
+        "median_prompt_processing_seconds": 0.190623,
+        "median_decode_tokens_per_second": 24.984480967837925
+      }
+    },
+    "independent_reviewed_cases": 0
+  },
+  "challenge": {
+    "cases": 6,
+    "responses": 12,
+    "answerable_cases": 4,
+    "unsupported_cases": 2,
+    "k": 5,
+    "hit_at_k": 1.0,
+    "recall_at_k": 0.875,
+    "valid_rag_citation_ids": 4,
+    "rag_citation_eligible_cases": 4,
+    "invalid_id_cases": 0,
+    "rag_syntax_valid_cases": 4,
+    "rag_in_context_id_cases": 4,
+    "answerable_nonabstaining_nonempty": 3,
+    "nonabstaining_nonempty_rag_cases": 3,
+    "valid_id_nonabstaining_nonempty_rag_cases": 3,
+    "modes": {
+      "rag": {
+        "insufficient_marker_count": 3,
+        "unsupported_insufficient_marker_count": 2,
+        "median_retrieval_seconds": 0.023335649999353336,
+        "median_generation_seconds": 4.964606499999718,
+        "median_generated_tokens": 71.5,
+        "output_token_limit_count": 0,
+        "truncated_count": 0,
+        "median_prompt_processing_seconds": 1.6869325000000002,
+        "median_decode_tokens_per_second": 21.971048071808355
+      },
+      "baseline": {
+        "insufficient_marker_count": 0,
+        "unsupported_insufficient_marker_count": 0,
+        "median_retrieval_seconds": 0.0,
+        "median_generation_seconds": 2.255861999999979,
+        "median_generated_tokens": 52.0,
+        "output_token_limit_count": 0,
+        "truncated_count": 0,
+        "median_prompt_processing_seconds": 0.22495500000000002,
+        "median_decode_tokens_per_second": 26.539992217845644
+      }
+    },
+    "independent_reviewed_cases": 0
+  }
+}
