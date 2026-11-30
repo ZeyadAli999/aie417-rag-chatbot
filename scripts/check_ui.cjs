@@ -5,8 +5,8 @@ const { chromium } = require(process.env.LABFIX_PLAYWRIGHT_MODULE || 'playwright
 
 const baseUrl = process.env.LABFIX_APP_URL || 'http://127.0.0.1:8501';
 const screenshotDir = path.join(__dirname, '..', 'docs', 'screenshots');
-const supported = 'How can I bootstrap pip if it is missing?';
-const unsupported = 'What exact NVIDIA Windows driver version is the minimum supported by PyTorch 2.4.1’s official cu124 wheel on an RTX 3050?';
+const supported = 'How can I list my local branches?';
+const unsupported = "What exact NVIDIA Windows driver version is the minimum supported by PyTorch 2.4.1's official cu124 wheel on an RTX 3050?";
 
 async function submit(page, question) {
   const input = page.getByPlaceholder('Describe an error or ask a question');
@@ -25,7 +25,21 @@ async function navigate(page, view, header) {
 
 async function screenshot(page, name, heading) {
   await page.getByRole('heading', { name: heading, exact: true }).scrollIntoViewIfNeeded();
+  await page.getByRole('button', { name: 'Stop', exact: true }).waitFor({ state: 'hidden' });
+  await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
   await page.screenshot({ path: path.join(screenshotDir, name + '.png'), animations: 'disabled' });
+}
+
+async function checkEvaluation(page) {
+  await navigate(page, 'Evaluation', 'Evaluation');
+  await expectText(page, '18/18 cases completed');
+  await expectText(page, 'Hit@5');
+  await expectText(page, 'Median generation (s)');
+  await expectText(page, 'Answer quality review');
+  await screenshot(page, 'evaluation', 'Evaluation');
+  await page.getByText('Challenge', { exact: true }).click();
+  await expectText(page, '6/6 cases completed');
+  console.log('Both evaluation dashboards loaded complete saved results.');
 }
 
 async function main() {
@@ -35,16 +49,20 @@ async function main() {
   try {
     const page = await browser.newPage({ viewport: { width: 1440, height: 1080 }, deviceScaleFactor: 1 });
     await page.goto(baseUrl);
+    if (process.argv.includes('--evaluation-only')) {
+      await checkEvaluation(page);
+      return;
+    }
     await page.getByText('Compare with baseline', { exact: true }).click();
     await submit(page, supported);
     await expectText(page, 'Baseline · no retrieval');
-    await page.locator('[data-testid="stChatMessage"]').filter({ hasText: 'ensurepip' }).first().waitFor();
+    await page.locator('[data-testid="stChatMessage"]').filter({ hasText: 'git branch' }).first().waitFor();
     const retrieved = page.getByText('Retrieved evidence (5 chunks)', { exact: true }).first();
     await retrieved.click();
-    const source = page.getByRole('link', { name: 'Bootstrapping pip', exact: true }).first();
+    const source = page.getByRole('link', { name: 'Git branch', exact: true }).first();
     await source.waitFor();
-    if (!(await source.getAttribute('href')).includes('/Doc/library/ensurepip.rst')) {
-      throw new Error('The evidence link did not resolve to the pinned Python source.');
+    if (!(await source.getAttribute('href')).includes('/Documentation/git-branch.adoc')) {
+      throw new Error('The evidence link did not resolve to the pinned Git source.');
     }
     await screenshot(page, 'assistant', 'Troubleshoot a development issue');
     console.log('Real RAG and baseline response, evidence and pinned source link verified.');
@@ -62,14 +80,7 @@ async function main() {
     await screenshot(page, 'knowledge-library', 'Knowledge Library');
     console.log('Verified corpus totals, real index statistics and document search.');
 
-    await navigate(page, 'Evaluation', 'Evaluation');
-    await expectText(page, '18/18 cases completed');
-    await expectText(page, 'Hit@5');
-    await expectText(page, 'Answer quality review');
-    await screenshot(page, 'evaluation', 'Evaluation');
-    await page.getByRole('button', { name: 'Challenge', exact: true }).click();
-    await expectText(page, '6/6 cases completed');
-    console.log('Both evaluation dashboards loaded complete saved results.');
+    await checkEvaluation(page);
 
     await navigate(page, 'Assistant', 'Troubleshoot a development issue');
     await expectText(page, supported);
@@ -79,6 +90,7 @@ async function main() {
       if ((await toggle.getAttribute('aria-checked')) === 'true') await toggle.click();
     }
     await submit(page, unsupported);
+    await expectText(page, unsupported);
     const turns = page.locator('[data-testid="stChatMessage"]');
     await turns.last().getByText('RAG · with sources', { exact: true }).waitFor({ timeout: 300_000 });
     const insufficiency = await turns.last().getByText('The model reported insufficient evidence.', { exact: true }).count();

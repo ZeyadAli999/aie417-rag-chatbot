@@ -3,6 +3,7 @@ from collections import Counter
 
 import streamlit as st
 
+from labfix.config import MAX_NEW_TOKENS
 from labfix.dashboard import evaluation_view, answer_card
 from labfix.documents import load_documents
 from labfix.pipeline import Pipeline, index_statistics
@@ -15,8 +16,8 @@ EXAMPLES = (
 
 
 @st.cache_resource
-def get_pipeline(embedding_device, generation_device, precision):
-    return Pipeline(embedding_device, generation_device, precision)
+def get_pipeline(embedding_device, generation_device, precision, max_new_tokens):
+    return Pipeline(embedding_device, generation_device, precision, max_new_tokens)
 
 
 def show_turn(turn):
@@ -26,11 +27,11 @@ def show_turn(turn):
         if turn.get('rag') and turn.get('baseline'):
             grounded, baseline = st.columns(2)
             with grounded:
-                answer_card('RAG · with sources', turn['rag'])
+                answer_card('RAG · with sources', turn['rag'], turn.get('generation_limit'))
             with baseline:
-                answer_card('Baseline · no retrieval', turn['baseline'])
+                answer_card('Baseline · no retrieval', turn['baseline'], turn.get('generation_limit'))
         elif turn.get('rag'):
-            answer_card('RAG · with sources', turn['rag'])
+            answer_card('RAG · with sources', turn['rag'], turn.get('generation_limit'))
         if turn.get('error'):
             st.error(turn['error'])
 
@@ -54,13 +55,18 @@ def assistant():
         return
     turn = {'question': question.strip()}
     history.append(turn)
-    pipeline = get_pipeline(
-        os.getenv('LABFIX_EMBEDDING_DEVICE', 'cpu'),
-        os.getenv('LABFIX_GENERATION_DEVICE', os.getenv('LABFIX_DEVICE', 'cpu')),
-        os.getenv('LABFIX_GENERATION_PRECISION', 'float32'),
-    )
     with st.spinner('Preparing evidence and generating an answer…'):
         try:
+            max_new_tokens = int(os.getenv('LABFIX_MAX_NEW_TOKENS', str(MAX_NEW_TOKENS)))
+            if not 1 <= max_new_tokens <= MAX_NEW_TOKENS:
+                raise ValueError(f'LABFIX_MAX_NEW_TOKENS must be between 1 and {MAX_NEW_TOKENS}.')
+            turn['generation_limit'] = max_new_tokens
+            pipeline = get_pipeline(
+                os.getenv('LABFIX_EMBEDDING_DEVICE', 'cpu'),
+                os.getenv('LABFIX_GENERATION_DEVICE', os.getenv('LABFIX_DEVICE', 'cpu')),
+                os.getenv('LABFIX_GENERATION_PRECISION', 'float32'),
+                max_new_tokens,
+            )
             turn['rag'] = pipeline.answer(turn['question'], k=k)
             if compare:
                 turn['baseline'] = pipeline.answer(turn['question'], rag=False)

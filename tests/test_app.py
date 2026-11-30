@@ -38,11 +38,11 @@ def test_dashboard_reads_partial_checkpoint(monkeypatch, tmp_path):
         'metadata': {'url': 'https://git-scm.com/docs/git-status', 'title': 'Git status', 'id': 'git-status'},
     }]
     write_json(tmp_path / 'original.json', {
-        'total_cases': 18, 'settings': {'k': 5},
+        'total_cases': 18, 'settings': {'k': 5, 'max_new_tokens': 128},
         'results': [{
             'question': {'id': 'Q05', 'question': 'What is staged?', 'answerable': True, 'required_facts': 'Use git status.'},
             'rag': {'answer': 'Run git status.', 'evidence': evidence, 'citations': {'valid': True},
-                    'generation_seconds': 2, 'retrieval_seconds': 0.01},
+                    'generation_seconds': 2, 'retrieval_seconds': 0.01, 'generated_tokens': 128},
             'baseline': {'answer': 'Check the index.', 'generation_seconds': 3, 'retrieval_seconds': 0},
             'retrieval_metrics': {'hit': 1, 'recall': 1}, 'human_review': None,
         }],
@@ -52,6 +52,7 @@ def test_dashboard_reads_partial_checkpoint(monkeypatch, tmp_path):
     app.sidebar.radio[0].set_value('Evaluation').run()
     assert not app.exception
     assert [metric.value for metric in app.metric] == ['100.0%', '100.0%', '1/1']
+    assert any('Output reached the 128-token limit' in message.value for message in app.caption)
     assert any('pending review' in message.value for message in app.info)
     app.button_group[0].set_value('Challenge').run()
     assert 'challenge benchmark' in app.info[0].value

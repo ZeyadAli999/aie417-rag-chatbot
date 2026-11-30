@@ -49,7 +49,8 @@ def summarize(result):
 def _text_block(text):
     longest = max((len(run) for run in re.findall(r'`+', text)), default=0)
     fence = '`' * max(3, longest + 1)
-    return f'{fence}text\n{text}\n{fence}'
+    display = '\n'.join(line.rstrip() for line in text.split('\n'))
+    return f'{fence}text\n{display}\n{fence}'
 
 
 def worksheet(results):
@@ -92,11 +93,13 @@ def worksheet(results):
 
 def load_completed(set_name, path):
     frozen = (ROOT / 'evaluation' / SETS[set_name]).read_bytes()
+    lf = frozen.replace(b'\r\n', b'\n')
+    checkout_hashes = {sha256(lf).hexdigest(), sha256(lf.replace(b'\n', b'\r\n')).hexdigest()}
     result = json.loads(path.read_text(encoding='utf-8'))
     settings = result['settings']
     if (
         settings['set'] != set_name
-        or settings['benchmark_sha256'] != sha256(frozen).hexdigest()
+        or settings['benchmark_sha256'] not in checkout_hashes
         or [row['question'] for row in result['results']] != json.loads(frozen)
     ):
         raise ValueError(f'The {set_name} results do not match the complete frozen benchmark.')
@@ -112,7 +115,7 @@ def main():
     results = {name: load_completed(name, getattr(args, name)) for name in SETS}
     settings = [result['settings'] for result in results.values()]
     comparison_keys = {'embedding_revision', 'generation_revision', 'embedding_device', 'generation_device',
-                       'precision', 'k', 'max_new_tokens', 'do_sample', 'index_fingerprint'}
+                       'precision', 'k', 'max_new_tokens', 'do_sample', 'index_fingerprint', 'thread_limits'}
     if any(settings[0][key] != settings[1][key] for key in comparison_keys):
         raise ValueError('Benchmark runtime settings differ.')
     summary = {name: summarize(result) for name, result in results.items()}

@@ -1,0 +1,290 @@
+{
+  "documents": 24,
+  "chunks": 903,
+  "dimensions": 384,
+  "fingerprint": "720b5c6c5b0f2bba40946b8137a9a2685f77c9638268173ba1c76d4f12108cd3",
+  "max_chunk_tokens": 183,
+  "embedding_device": "cpu",
+  "initial_cache_hit": false,
+  "index_build_or_load_seconds": 24.71999980000146,
+  "cache_reload_seconds": 0.03059209999992163,
+  "cache_reload_equal": true,
+  "finite_nonzero_embeddings": 903,
+  "min_vector_norm": 0.9999998211860657,
+  "max_vector_norm": 1.0000001192092896,
+  "queries": [
+    {
+      "question": "How can I bootstrap pip if it is missing?",
+      "retrieval_seconds": 0.013686000000234344,
+      "evidence": [
+        {
+          "id": "python-ensurepip:300",
+          "text": "the components\n   needed to bootstrap ``pip`` are included as internal parts of the\n   package.\n\n\n   `installing-index`\n      The end user guide for installing Python packages\n\n   `453`: Explicit bootstrapping of pip in Python installations\n      The original rationale and specification for this module.\n\nCommand line interface\n----------------------\n\nensurepip\n\nThe command line interface is invoked using the interpreter's ``-m`` switch.\n\nThe simplest possible invocation is::\n\n    python -m ensurepip\n\nThis invocation will install ``pip`` if it is not already installed,\nbut otherwise does nothing. To ensure the installed version of ``pip``\nis at least as recent as the one available in ``ensurepip``, pass the\n``--upgrade`` option",
+          "metadata": {
+            "id": "python-ensurepip",
+            "title": "Bootstrapping pip",
+            "topic": "python",
+            "url": "https://github.com/python/cpython/blob/40533a46d2dcef742cd56d6e4098da23c813a518/Doc/library/ensurepip.rst",
+            "revision": "40533a46d2dcef742cd56d6e4098da23c813a518",
+            "license": "PSF-2.0",
+            "license_path": "knowledge/LICENSES/python.txt",
+            "path": "knowledge/documents/python-ensurepip.rst",
+            "sha256": "ad15d15f05be21588e9095ea17feb5b81aadd796b8de604c43e03915eaa45e89"
+          },
+          "rank": 1,
+          "similarity": 0.6600964592649181
+        },
+        {
+          "id": "python-ensurepip:900",
+          "text": "upgrade an existing installation\n   of an earlier version of ``pip`` to the available version.\n\n   *user* indicates whether to use the user scheme rather than installing\n   globally.\n\n   By default, the scripts ``pipX`` and ``pipX.Y`` will be installed (where\n   X.Y stands for the current version of Python).\n\n   If *altinstall* is set, then ``pipX`` will *not* be installed.\n\n   If *default_pip* is set, then ``pip`` will be installed in addition to\n   the two regular scripts.\n\n   Setting both *altinstall* and *default_pip* will trigger\n   `ValueError`.\n\n   *verbosity* controls the level of output to `sys.stdout` from the\n   bootstrapping operation.\n\n   Note:\n\n      The bootstrapping process has side effects on both",
+          "metadata": {
+            "id": "python-ensurepip",
+            "title": "Bootstrapping pip",
+            "topic": "python",
+            "url": "https://github.com/python/cpython/blob/40533a46d2dcef742cd56d6e4098da23c813a518/Doc/library/ensurepip.rst",
+            "revision": "40533a46d2dcef742cd56d6e4098da23c813a518",
+            "license": "PSF-2.0",
+            "license_path": "knowledge/LICENSES/python.txt",
+            "path": "knowledge/documents/python-ensurepip.rst",
+            "sha256": "ad15d15f05be21588e9095ea17feb5b81aadd796b8de604c43e03915eaa45e89"
+          },
+          "rank": 2,
+          "similarity": 0.6410700595467275
+        },
+        {
+          "id": "python-ensurepip:750",
+          "text": "will trigger an exception.\n\nModule API\n----------\n\n`ensurepip` exposes two functions for programmatic use:\n\nversion()\n\n   Returns a string specifying the available version of pip that will be\n   installed when bootstrapping an environment.\n\nbootstrap(root=None, upgrade=False, user=False, \\\n                        altinstall=False, default_pip=False, \\\n                        verbosity=0)\n\n   Bootstraps ``pip`` into the current or designated environment.\n\n   *root* specifies an alternative root directory to install relative to.\n   If *root* is ``None``, then installation uses the default install location\n   for the current environment.\n\n   *upgrade* indicates whether or not to upgrade an existing installation\n   of an earlier version of ``pip`` to the available version.\n\n   *user* indicates whether to use the user scheme rather",
+          "metadata": {
+            "id": "python-ensurepip",
+            "title": "Bootstrapping pip",
+            "topic": "python",
+            "url": "https://github.com/python/cpython/blob/40533a46d2dcef742cd56d6e4098da23c813a518/Doc/library/ensurepip.rst",
+            "revision": "40533a46d2dcef742cd56d6e4098da23c813a518",
+            "license": "PSF-2.0",
+            "license_path": "knowledge/LICENSES/python.txt",
+            "path": "knowledge/documents/python-ensurepip.rst",
+            "sha256": "ad15d15f05be21588e9095ea17feb5b81aadd796b8de604c43e03915eaa45e89"
+          },
+          "rank": 3,
+          "similarity": 0.633473120261621
+        },
+        {
+          "id": "python-ensurepip:150",
+          "text": "pping the ``pip``\ninstaller into an existing Python installation or virtual environment. This\nbootstrapping approach reflects the fact that ``pip`` is an independent\nproject with its own release cycle, and the latest available stable version\nis bundled with maintenance and feature releases of the CPython reference\ninterpreter.\n\nIn most cases, end users of Python shouldn't need to invoke this module\ndirectly (as ``pip`` should be bootstrapped by default), but it may be\nneeded if installing ``pip`` was skipped when installing Python (or\nwhen creating a virtual environment) or after explicitly uninstalling\n``pip``.\n\nNote:\n\n   This module *does not* access the internet. All of the components\n   needed to bootstrap ``pip`` are included as internal parts of the\n   package.\n\n\n   `installing-index`\n      The end user guide",
+          "metadata": {
+            "id": "python-ensurepip",
+            "title": "Bootstrapping pip",
+            "topic": "python",
+            "url": "https://github.com/python/cpython/blob/40533a46d2dcef742cd56d6e4098da23c813a518/Doc/library/ensurepip.rst",
+            "revision": "40533a46d2dcef742cd56d6e4098da23c813a518",
+            "license": "PSF-2.0",
+            "license_path": "knowledge/LICENSES/python.txt",
+            "path": "knowledge/documents/python-ensurepip.rst",
+            "sha256": "ad15d15f05be21588e9095ea17feb5b81aadd796b8de604c43e03915eaa45e89"
+          },
+          "rank": 4,
+          "similarity": 0.6196473290625482
+        },
+        {
+          "id": "python-ensurepip:0",
+          "text": "`!ensurepip` --- Bootstrapping the ``pip`` installer\n=========================================================\n\nensurepip\n   :synopsis: Bootstrapping the \"pip\" installer into an existing Python\n              installation or virtual environment.\n\nversionadded: 3.4\n\n**Source code:** `Lib/ensurepip`\n\n--------------\n\nThe `ensurepip` package provides support for bootstrapping the ``pip``\ninstaller into an existing Python installation or virtual environment. This\nbootstrapping approach reflects the fact that ``pip",
+          "metadata": {
+            "id": "python-ensurepip",
+            "title": "Bootstrapping pip",
+            "topic": "python",
+            "url": "https://github.com/python/cpython/blob/40533a46d2dcef742cd56d6e4098da23c813a518/Doc/library/ensurepip.rst",
+            "revision": "40533a46d2dcef742cd56d6e4098da23c813a518",
+            "license": "PSF-2.0",
+            "license_path": "knowledge/LICENSES/python.txt",
+            "path": "knowledge/documents/python-ensurepip.rst",
+            "sha256": "ad15d15f05be21588e9095ea17feb5b81aadd796b8de604c43e03915eaa45e89"
+          },
+          "rank": 5,
+          "similarity": 0.602975888957628
+        }
+      ]
+    },
+    {
+      "question": "Which changes will git commit record after I edit a staged file again?",
+      "retrieval_seconds": 0.014091699998971308,
+      "evidence": [
+        {
+          "id": "git-commit:4500",
+          "text": "but not in the working tree,\nto that of the last commit with `git restore --staged <file>`,\nwhich effectively reverts `git add` and prevents the changes to\nthis file from participating in the next commit.  After building\nthe state to be committed incrementally with these commands,\n`git commit` (without any pathname parameter) is used to record what\nhas been staged so far.  This is the most basic form of the\ncommand.  An example:\n\n------------\n$ edit hello.c\n$ git rm goodbye.c\n$ git add hello.c\n$ git commit\n------------\n\nInstead of staging files after each individual change, you can\ntell `git commit` to notice the changes to the files whose\ncontents are tracked in\nyour working tree",
+          "metadata": {
+            "id": "git-commit",
+            "title": "Git commit",
+            "topic": "git",
+            "url": "https://github.com/git/git/blob/566b6997dd4710b625c0882cf10a7443bf52d183/Documentation/git-commit.adoc",
+            "revision": "566b6997dd4710b625c0882cf10a7443bf52d183",
+            "license": "GPL-2.0-only",
+            "license_path": "knowledge/LICENSES/git.txt",
+            "path": "knowledge/documents/git-commit.adoc",
+            "sha256": "ec670cfacaf3df8745e9cfe2fa68b74247cb111e4208e1a0095036732cb5e717"
+          },
+          "rank": 1,
+          "similarity": 0.7644022782394271
+        },
+        {
+          "id": "git-add:300",
+          "text": "staged changes. For example, if you've edited `file.c` and want\nto commit your changes to that file, you can run:\n\n   git add file.c\n   git commit\n\nYou can also add only part of your changes to a file with `git add -p`.\n\nThis command can be performed multiple times before a commit.  It only\nadds the content of the specified file(s) at the time the add command is\nrun; if you want subsequent changes included in the next commit, then\nyou must run `git add` again to add the new content to the index.\n\nThe `git status` command can be used to obtain a summary of which\nfiles have changes that are staged for the next commit.\n\nThe `git add` command will not add ignored files by default. You can\nuse the `--force` option to add ignored files. If",
+          "metadata": {
+            "id": "git-add",
+            "title": "Git add",
+            "topic": "git",
+            "url": "https://github.com/git/git/blob/566b6997dd4710b625c0882cf10a7443bf52d183/Documentation/git-add.adoc",
+            "revision": "566b6997dd4710b625c0882cf10a7443bf52d183",
+            "license": "GPL-2.0-only",
+            "license_path": "knowledge/LICENSES/git.txt",
+            "path": "knowledge/documents/git-add.adoc",
+            "sha256": "bc6e6f123f2f9f78974a78880f06dea5f3287460bf6f0478ed0c7470dc55409d"
+          },
+          "rank": 2,
+          "similarity": 0.7450166075181404
+        },
+        {
+          "id": "git-commit:4800",
+          "text": "add` and `git rm` for you.\n\nAfter staging changes to many files, you can alter the order the\nchanges are recorded in, by giving pathnames to `git commit`.\nWhen pathnames are given, the command makes a commit that\nonly records the changes made to the named paths:\n\n------------\n$ edit hello.c hello.h\n$ git add hello.c hello.h\n$ edit Makefile\n$ git commit Makefile\n------------\n\nThis makes a commit that records the modification to `Makefile`.\nThe changes staged for `hello.c` and `hello.h` are not included\nin the resulting commit.  However, their changes are not lost --\nthey are still staged and merely held back.  After the above\nsequence, if",
+          "metadata": {
+            "id": "git-commit",
+            "title": "Git commit",
+            "topic": "git",
+            "url": "https://github.com/git/git/blob/566b6997dd4710b625c0882cf10a7443bf52d183/Documentation/git-commit.adoc",
+            "revision": "566b6997dd4710b625c0882cf10a7443bf52d183",
+            "license": "GPL-2.0-only",
+            "license_path": "knowledge/LICENSES/git.txt",
+            "path": "knowledge/documents/git-commit.adoc",
+            "sha256": "ec670cfacaf3df8745e9cfe2fa68b74247cb111e4208e1a0095036732cb5e717"
+          },
+          "rank": 3,
+          "similarity": 0.6929583285042659
+        },
+        {
+          "id": "git-commit:4650",
+          "text": "staging files after each individual change, you can\ntell `git commit` to notice the changes to the files whose\ncontents are tracked in\nyour working tree and do corresponding `git add` and `git rm`\nfor you.  That is, this example does the same as the earlier\nexample if there is no other change in your working tree:\n\n------------\n$ edit hello.c\n$ rm goodbye.c\n$ git commit -a\n------------\n\nThe command `git commit -a` first looks at your working tree,\nnotices that you have modified `hello.c` and removed `goodbye.c`,\nand performs necessary `git add` and `git rm` for you.\n\nAfter staging changes to many files, you can alter the order the\nchanges are recorded in, by",
+          "metadata": {
+            "id": "git-commit",
+            "title": "Git commit",
+            "topic": "git",
+            "url": "https://github.com/git/git/blob/566b6997dd4710b625c0882cf10a7443bf52d183/Documentation/git-commit.adoc",
+            "revision": "566b6997dd4710b625c0882cf10a7443bf52d183",
+            "license": "GPL-2.0-only",
+            "license_path": "knowledge/LICENSES/git.txt",
+            "path": "knowledge/documents/git-commit.adoc",
+            "sha256": "ec670cfacaf3df8745e9cfe2fa68b74247cb111e4208e1a0095036732cb5e717"
+          },
+          "rank": 4,
+          "similarity": 0.6852621536690541
+        },
+        {
+          "id": "git-commit:4350",
+          "text": "arguments as options.\n\n`<pathspec>...`::\n\tWhen _<pathspec>_ is given on the command line, commit the contents of\n\tthe files that match the pathspec without recording the changes\n\talready added to the index. The contents of these files are also\n\tstaged for the next commit on top of what have been staged before.\nFor more details, see the 'pathspec' entry in gitglossary(7).\n\nEXAMPLES\n--------\nWhen recording your own work, the contents of modified files in\nyour working tree are temporarily stored to a staging area\ncalled the \"index\" with `git add`.  A file can be\nreverted back, only in the index but not in the working tree,\nto that of the last commit with `git restore --staged <file>`,\nwhich effectively revert",
+          "metadata": {
+            "id": "git-commit",
+            "title": "Git commit",
+            "topic": "git",
+            "url": "https://github.com/git/git/blob/566b6997dd4710b625c0882cf10a7443bf52d183/Documentation/git-commit.adoc",
+            "revision": "566b6997dd4710b625c0882cf10a7443bf52d183",
+            "license": "GPL-2.0-only",
+            "license_path": "knowledge/LICENSES/git.txt",
+            "path": "knowledge/documents/git-commit.adoc",
+            "sha256": "ec670cfacaf3df8745e9cfe2fa68b74247cb111e4208e1a0095036732cb5e717"
+          },
+          "rank": 5,
+          "similarity": 0.678185256733625
+        }
+      ]
+    },
+    {
+      "question": "Which Docker restart policy respects a manual stop after the daemon restarts?",
+      "retrieval_seconds": 0.011037300000680261,
+      "evidence": [
+        {
+          "id": "docker-restart:600",
+          "text": "daemon attempts to restart the container using the `:max-retries` option. The `on-failure` policy only prompts a restart if the container exits with a failure. It doesn't restart the container if the daemon restarts. |\n| `always`                   | Always restart the container if it stops. If it's manually stopped, it's restarted only when Docker daemon restarts or the container itself is manually restarted. (See the second bullet listed in restart policy details)                                                                                                                |\n| `unless-stopped`           | Similar to `always`, except that when the container is stopped (manually or otherwise), it isn't restarted even after Docker daemon restarts.                                                                                                                                                                                                                         |\n\nThe following command starts a Redis container with the `unless-stopped`\nrestart policy. Docker restarts the container if it exits or if the daemon\nrestarts, but not if you",
+          "metadata": {
+            "id": "docker-restart",
+            "title": "Start containers automatically",
+            "topic": "docker",
+            "url": "https://github.com/docker/docs/blob/5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8/content/manuals/engine/containers/start-containers-automatically.md",
+            "revision": "5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8",
+            "license": "Apache-2.0",
+            "license_path": "knowledge/LICENSES/docker.txt",
+            "path": "knowledge/documents/docker-restart.md",
+            "sha256": "51c7adf0856eb5ecc91a9d9f9b9567c75fbefa02d02abdfd5c3ec50c535a1881"
+          },
+          "rank": 1,
+          "similarity": 0.7441969270323836
+        },
+        {
+          "id": "docker-restart:450",
+          "text": "------------------------------------------------------------------------------------- |\n| `no`                       | Don't automatically restart the container. (Default)                                                                                                                                                                                                                                                                                                                  |\n| `on-failure[:max-retries]` | Restart the container if it exits due to an error, which manifests as a non-zero exit code. Optionally, limit the number of times the Docker daemon attempts to restart the container using the `:max-retries` option. The `on-failure` policy only prompts a restart if",
+          "metadata": {
+            "id": "docker-restart",
+            "title": "Start containers automatically",
+            "topic": "docker",
+            "url": "https://github.com/docker/docs/blob/5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8/content/manuals/engine/containers/start-containers-automatically.md",
+            "revision": "5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8",
+            "license": "Apache-2.0",
+            "license_path": "knowledge/LICENSES/docker.txt",
+            "path": "knowledge/documents/docker-restart.md",
+            "sha256": "51c7adf0856eb5ecc91a9d9f9b9567c75fbefa02d02abdfd5c3ec50c535a1881"
+          },
+          "rank": 2,
+          "similarity": 0.6947278131411472
+        },
+        {
+          "id": "docker-restart:0",
+          "text": "Docker provides restart policies\nto control whether your containers start automatically when they exit, or when\nDocker restarts.\nDocker recommends that you use restart policies, and avoid using process\nmanagers to start containers.\n\nRestart policies are different from the `--live-restore` flag of the `dockerd`\ncommand. Using `--live-restore` lets you keep your containers running during\na Docker upgrade, though networking and user input are interrupted.\n\n## Use a restart policy\n\nTo configure the restart policy for a container, use the `--restart` flag\nwhen using the `docker run` command. The value of the `--restart` flag can be\nany of the following:\n\n| Flag                       | Description                                                                                                                                                                                                                                                                                                                                                           |\n| :------------------------- | :-",
+          "metadata": {
+            "id": "docker-restart",
+            "title": "Start containers automatically",
+            "topic": "docker",
+            "url": "https://github.com/docker/docs/blob/5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8/content/manuals/engine/containers/start-containers-automatically.md",
+            "revision": "5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8",
+            "license": "Apache-2.0",
+            "license_path": "knowledge/LICENSES/docker.txt",
+            "path": "knowledge/documents/docker-restart.md",
+            "sha256": "51c7adf0856eb5ecc91a9d9f9b9567c75fbefa02d02abdfd5c3ec50c535a1881"
+          },
+          "rank": 3,
+          "similarity": 0.6835459969867307
+        },
+        {
+          "id": "docker-restart:750",
+          "text": "with the `unless-stopped`\nrestart policy. Docker restarts the container if it exits or if the daemon\nrestarts, but not if you stopped the container yourself.\n\n```console\n$ docker run -d --name redis --restart unless-stopped redis\n```\n\nThe following command changes the restart policy for an already running\ncontainer named `redis`.\n\n```console\n$ docker update --restart unless-stopped redis\n```\n\nThe following command ensures all running containers restart.\n\n```console\n$ docker update --restart unless-stopped $(docker ps -q)\n```\n\n### Restart policy details\n\nKeep the following in mind when using restart policies:\n\n- A restart policy only takes effect after a container starts successfully. In\n  this case, starting successfully means that the container is up for at least\n  10 seconds and Dock",
+          "metadata": {
+            "id": "docker-restart",
+            "title": "Start containers automatically",
+            "topic": "docker",
+            "url": "https://github.com/docker/docs/blob/5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8/content/manuals/engine/containers/start-containers-automatically.md",
+            "revision": "5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8",
+            "license": "Apache-2.0",
+            "license_path": "knowledge/LICENSES/docker.txt",
+            "path": "knowledge/documents/docker-restart.md",
+            "sha256": "51c7adf0856eb5ecc91a9d9f9b9567c75fbefa02d02abdfd5c3ec50c535a1881"
+          },
+          "rank": 4,
+          "similarity": 0.6794184028595546
+        },
+        {
+          "id": "docker-restart:900",
+          "text": "restart policy only takes effect after a container starts successfully. In\n  this case, starting successfully means that the container is up for at least\n  10 seconds and Docker has started monitoring it. This prevents a container\n  which doesn't start at all from going into a restart loop.\n\n- If you manually stop a container, the restart policy is ignored until the\n  Docker daemon restarts or the container is manually restarted. This prevents\n  a restart loop.\n\n- Restart policies only apply to containers. To configure restart policies for\n  Swarm services, see\n  flags related to service restart.\n\n### Restarting foreground containers\n\nWhen you run a container in the foreground, stopping a container causes the\nattached CLI to exit as well, regardless of the restart policy of the\ncontainer. This behavior is illustrated in the following example.\n\n1. Create a Dockerfile that prints the numbers 1 to 5 and then exits",
+          "metadata": {
+            "id": "docker-restart",
+            "title": "Start containers automatically",
+            "topic": "docker",
+            "url": "https://github.com/docker/docs/blob/5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8/content/manuals/engine/containers/start-containers-automatically.md",
+            "revision": "5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8",
+            "license": "Apache-2.0",
+            "license_path": "knowledge/LICENSES/docker.txt",
+            "path": "knowledge/documents/docker-restart.md",
+            "sha256": "51c7adf0856eb5ecc91a9d9f9b9567c75fbefa02d02abdfd5c3ec50c535a1881"
+          },
+          "rank": 5,
+          "similarity": 0.6673800612014145
+        }
+      ]
+    }
+  ]
+}

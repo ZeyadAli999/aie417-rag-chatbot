@@ -1,3 +1,6 @@
+from hashlib import sha256
+import json
+
 import pytest
 
 from labfix.report import summarize, worksheet
@@ -36,3 +39,23 @@ def test_report_denominators_and_raw_worksheet():
     rendered = worksheet({'original': result})
     assert f"````text\n{answer['answer']}\n````" in rendered
     assert 'Evidence snippet' in rendered and 'Show staged changes.' in rendered
+
+
+def test_completed_benchmark_allows_git_checkout_line_endings(tmp_path, monkeypatch):
+    from labfix import report
+
+    monkeypatch.setattr(report, 'ROOT', tmp_path)
+    folder = tmp_path / 'evaluation'
+    folder.mkdir()
+    frozen = b'[\n  {"id": "Q1"}\n]\n'
+    (folder / 'questions.json').write_bytes(frozen)
+    path = folder / 'results.json'
+    hash_windows = sha256(frozen.replace(b'\n', b'\r\n')).hexdigest()
+    saved = {'settings': {'set': 'original', 'benchmark_sha256': hash_windows},
+             'results': [{'question': {'id': 'Q1'}}]}
+    path.write_text(json.dumps(saved), encoding='utf-8')
+    assert report.load_completed('original', path) == saved
+    saved['results'][0]['question']['id'] = 'Q2'
+    path.write_text(json.dumps(saved), encoding='utf-8')
+    with pytest.raises(ValueError, match='frozen benchmark'):
+        report.load_completed('original', path)

@@ -7,7 +7,7 @@ from .evaluation import result_path
 from .review import REVIEW_TYPES
 
 
-def answer_card(title, response):
+def answer_card(title, response, generation_limit=None):
     with st.container(border=True):
         st.markdown(f'**{title}**')
         if response.get('insufficient'):
@@ -16,6 +16,8 @@ def answer_card(title, response):
         if citations and not citations['valid'] and (not response.get('insufficient') or citations.get('invalid')):
             st.warning('The response did not pass citation ID validation. Check the evidence before using it.')
         st.markdown(response['answer'] or '*The model returned an empty response.*')
+        if generation_limit and response.get('generated_tokens', 0) >= generation_limit:
+            st.caption(f'Output reached the {generation_limit}-token limit.')
         st.caption(
             f"Retrieval {response['retrieval_seconds']:.3f} s · Generation {response['generation_seconds']:.3f} s"
         )
@@ -122,4 +124,4 @@ def evaluation_view():
                         st.caption(f"Correctness {scores['correctness']}/2 · Relevance {scores['relevance']}/2")
                         if scores['unsupported_handled'] is not None:
                             st.caption('Unsupported question recognized' if scores['unsupported_handled'] else 'Unsupported question missed')
-                    answer_card(label, row[mode])
+                    answer_card(label, row[mode], data['settings'].get('max_new_tokens'))

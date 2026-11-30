@@ -7,7 +7,7 @@ from .embeddings import Embeddings, cached_vectors, fingerprint, read_cached_vec
 from .generation import Generator, build_messages, reported_insufficient_evidence, validate_citations
 from .retrieval import top_k
 from .storage import write_json
-from .config import ROOT, CHUNK_SIZE, CHUNK_OVERLAP, EMBEDDING_REVISION, EMBEDDING_DIMENSIONS
+from .config import ROOT, CHUNK_SIZE, CHUNK_OVERLAP, EMBEDDING_REVISION, EMBEDDING_DIMENSIONS, MAX_NEW_TOKENS
 
 CACHE_DIR = ROOT / '.cache'
 
@@ -57,10 +57,11 @@ class Index:
 
 
 class Pipeline:
-    def __init__(self, embedding_device='cpu', generation_device='cpu', precision='float32'):
+    def __init__(self, embedding_device='cpu', generation_device='cpu', precision='float32', max_new_tokens=MAX_NEW_TOKENS):
         self.embedding_device = embedding_device
         self.generation_device = generation_device
         self.precision = precision
+        self.max_new_tokens = max_new_tokens
         self.index = None
         self.generator = None
 
@@ -76,7 +77,7 @@ class Pipeline:
         evidence = self.index.retrieve(question, k) if rag else []
         retrieval = time.perf_counter() - start if rag else 0.0
         start = time.perf_counter()
-        generated = self.generator.generate_result(build_messages(question, evidence if rag else None))
+        generated = self.generator.generate_result(build_messages(question, evidence if rag else None), self.max_new_tokens)
         generation = time.perf_counter() - start
         answer = generated['answer']
         return {

@@ -2,6 +2,7 @@ import argparse
 import hashlib
 from importlib.metadata import version
 import json
+import os
 import platform
 from pathlib import Path
 
@@ -67,8 +68,9 @@ def runtime_settings(args, questions_bytes):
         'generation_model': GENERATION_MODEL, 'generation_revision': GENERATION_REVISION,
         'embedding_device': args.embedding_device, 'generation_device': args.generation_device,
         'precision': args.precision, 'k': args.k, 'context_budget': CONTEXT_BUDGET,
-        'max_new_tokens': MAX_NEW_TOKENS, 'do_sample': False,
+        'max_new_tokens': args.max_new_tokens, 'do_sample': False,
         'python': platform.python_version(),
+        'thread_limits': {name: os.getenv(name) for name in ('OMP_NUM_THREADS', 'MKL_NUM_THREADS')},
         'packages': {name: version(name) for name in ('torch', 'transformers', 'sentence-transformers', 'numpy')},
     }
 
@@ -84,13 +86,14 @@ def main():
     add_device_arguments(parser)
     parser.add_argument('--set', choices=SETS, default='original')
     parser.add_argument('--k', type=int, default=5)
+    parser.add_argument('--max-new-tokens', type=int, choices=range(1, MAX_NEW_TOKENS + 1), default=MAX_NEW_TOKENS, metavar='1–256')
     parser.add_argument('--output', type=Path)
     args = parser.parse_args()
     if args.k < 1:
         parser.error('--k must be positive.')
     from .pipeline import Pipeline
     questions_bytes = (ROOT / 'evaluation' / SETS[args.set]).read_bytes()
-    pipe = Pipeline(args.embedding_device, args.generation_device, args.precision)
+    pipe = Pipeline(args.embedding_device, args.generation_device, args.precision, args.max_new_tokens)
     run_evaluation(
         json.loads(questions_bytes), pipe, runtime_settings(args, questions_bytes), args.output or result_path(args.set),
     )
