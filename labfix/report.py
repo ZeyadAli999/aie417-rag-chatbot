@@ -7,7 +7,8 @@ import re
 from statistics import mean, median
 
 from .config import ROOT
-from .evaluation import SETS, result_path
+from .evaluation import BENCHMARK_FILES, SETS, result_path
+from .review import apply_reviews
 from .storage import atomic_write, write_json
 
 
@@ -39,6 +40,13 @@ def summarize(result):
                 median_prompt_processing_seconds=median(row[mode]['prompt_processing_seconds'] for row in rows),
                 median_decode_tokens_per_second=median(row[mode]['tokens_per_second'] for row in rows),
             )
+        if all('verification' in row[mode] for row in rows):
+            modes[mode].update(
+                median_verification_seconds=median(row[mode]['verification_seconds'] for row in rows),
+                median_total_seconds=median(row[mode]['total_seconds'] for row in rows),
+                verification_withheld_count=sum(row[mode]['verification']['action'] == 'withheld' for row in rows),
+                raw_insufficient_marker_count=sum(row[mode]['raw_insufficient'] for row in rows),
+            )
     return {
         'cases': len(rows), 'responses': 2 * len(rows), 'answerable_cases': len(judged),
         'unsupported_cases': len(unsupported), 'k': result['settings']['k'],
@@ -58,6 +66,9 @@ def summarize(result):
         'modes': modes,
         'independent_reviewed_cases': sum(
             (row.get('human_review') or {}).get('reviewer_type') == 'independent_human' for row in rows
+        ),
+        'ai_reviewed_cases': sum(
+            (row.get('human_review') or {}).get('reviewer_type') in {'ai', 'ai_assisted'} for row in rows
         ),
     }
 
@@ -87,10 +98,21 @@ def worksheet(results):
                 f"**Reference facts** · {question['required_facts']}",
                 f"**Scoring criteria** · {question['scoring_criteria']}",
                 "**Relevant source IDs** · " + (', '.join(question['relevant_source_ids']) or 'None'),
-                '#### RAG answer', _text_block(row['rag']['answer']),
-                '#### Baseline answer', _text_block(row['baseline']['answer']),
-                '#### Retrieved evidence',
             ])
+            for mode, heading in (('rag', 'RAG'), ('baseline', 'Baseline')):
+                answer = row[mode]
+                parts.extend([f'#### {heading} answer', _text_block(answer['answer'])])
+                if answer.get('verification', {}).get('action') == 'withheld':
+                    parts.extend([f"Check · {answer['verification']['reason']}",
+                                  'Original model output', _text_block(answer['raw_answer'])])
+            if review := row.get('human_review'):
+                parts.extend([
+                    f"**Recorded reviewer** · {review['reviewer']} ({review['reviewer_type']})",
+                    f"**Correctness / relevance** · RAG {review['rag']['correctness']}/{review['rag']['relevance']}; "
+                    f"baseline {review['baseline']['correctness']}/{review['baseline']['relevance']}.",
+                    f"**Evidence support** · {review['evidence_support']}. {review['evidence_notes']}",
+                ])
+            parts.append('#### Retrieved evidence')
             for chunk in row['rag']['evidence']:
                 meta = chunk['metadata']
                 parts.extend([
@@ -108,7 +130,7 @@ def worksheet(results):
 
 
 def load_completed(set_name, path):
-    frozen = (ROOT / 'evaluation' / SETS[set_name]).read_bytes()
+    frozen = (ROOT / 'evaluation' / BENCHMARK_FILES[set_name]).read_bytes()
     lf = frozen.replace(b'\r\n', b'\n')
     checkout_hashes = {sha256(lf).hexdigest(), sha256(lf.replace(b'\n', b'\r\n')).hexdigest()}
     result = json.loads(path.read_text(encoding='utf-8'))
@@ -126,16 +148,24 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--original', type=Path, default=result_path('original'))
     parser.add_argument('--challenge', type=Path, default=result_path('challenge'))
+    parser.add_argument('--regression', type=Path)
     parser.add_argument('--output-dir', type=Path, default=ROOT / 'evaluation')
     args = parser.parse_args()
     results = {name: load_completed(name, getattr(args, name)) for name in SETS}
+    if args.regression:
+        results['regression'] = load_completed('regression', args.regression)
+    for name, result in results.items():
+        path = getattr(args, name)
+        reviews = path.with_name(f'{path.stem}-reviews.json')
+        if reviews.exists():
+            apply_reviews(result, json.loads(reviews.read_text(encoding='utf-8')))
     settings = [result['settings'] for result in results.values()]
     if any(item.get('experiment') for item in settings) and args.output_dir.resolve() == (ROOT / 'evaluation').resolve():
         parser.error('Use a separate --output-dir for an improved experiment.')
     comparison_keys = {'embedding_revision', 'generation_revision', 'embedding_device', 'generation_device',
                        'precision', 'k', 'max_new_tokens', 'do_sample', 'index_fingerprint', 'thread_limits'}
-    comparison_keys.update(('runtime', 'prompt_profile', 'backend', 'prompt_builder_sha256'))
-    if any(settings[0].get(key) != settings[1].get(key) for key in comparison_keys):
+    comparison_keys.update(('runtime', 'prompt_profile', 'backend', 'prompt_builder_sha256', 'verifier_sha256'))
+    if any(settings[0].get(key) != other.get(key) for other in settings[1:] for key in comparison_keys):
         raise ValueError('Benchmark runtime settings differ.')
     summary = {name: summarize(result) for name, result in results.items()}
     write_json(args.output_dir / 'automatic-metrics.json', summary)

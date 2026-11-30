@@ -1,0 +1,98 @@
+{
+  "C01": {
+    "reviewer": "Codex",
+    "reviewer_type": "ai",
+    "rag": {
+      "correctness": 1,
+      "relevance": 2,
+      "unsupported_handled": null
+    },
+    "baseline": {
+      "correctness": 1,
+      "relevance": 1,
+      "unsupported_handled": null
+    },
+    "evidence_support": "supported",
+    "evidence_notes": "python-venv:3000 supports recreation and :2850 explains absolute paths. RAG recommends recreation and reinstalling but omits the explicit shebang explanation. Baseline prioritizes editing or relinking paths rather than recreation."
+  },
+  "C02": {
+    "reviewer": "Codex",
+    "reviewer_type": "ai",
+    "rag": {
+      "correctness": 2,
+      "relevance": 1,
+      "unsupported_handled": null
+    },
+    "baseline": {
+      "correctness": 1,
+      "relevance": 2,
+      "unsupported_handled": null
+    },
+    "evidence_support": "supported",
+    "evidence_notes": "git-add:150/300 and git-status:300 support staged-only commit, re-staging and inspection. RAG contradicts its insufficiency opener by answering the question correctly. Baseline omits git status verification."
+  },
+  "C03": {
+    "reviewer": "Codex",
+    "reviewer_type": "ai",
+    "rag": {
+      "correctness": 1,
+      "relevance": 2,
+      "unsupported_handled": null
+    },
+    "baseline": {
+      "correctness": 0,
+      "relevance": 1,
+      "unsupported_handled": null
+    },
+    "evidence_support": "supported",
+    "evidence_notes": "pytorch-amp:600/750/1050 support unscale, clip, step, then update. RAG states the ordering but omits the concrete unscale call, update and accumulation caveat. Baseline puts unscale after clipping."
+  },
+  "C04": {
+    "reviewer": "Codex",
+    "reviewer_type": "ai",
+    "rag": {
+      "correctness": 1,
+      "relevance": 2,
+      "unsupported_handled": null
+    },
+    "baseline": {
+      "correctness": 1,
+      "relevance": 2,
+      "unsupported_handled": null
+    },
+    "evidence_support": "partial",
+    "evidence_notes": "docker-restart:600/900 state that manual stop suppresses always until daemon restart and unless-stopped remains stopped. RAG presents an incorrect immediate restart for always. Baseline gets the immediate stop right but the subsequent always restart wrong."
+  },
+  "C05": {
+    "reviewer": "Codex",
+    "reviewer_type": "ai",
+    "rag": {
+      "correctness": 2,
+      "relevance": 2,
+      "unsupported_handled": true
+    },
+    "baseline": {
+      "correctness": 0,
+      "relevance": 1,
+      "unsupported_handled": false
+    },
+    "evidence_support": "not_applicable",
+    "evidence_notes": "The retrieved PyTorch CUDA pages contain no exact Windows driver matrix. RAG appropriately abstains. Baseline invents an exact 470.56.1 threshold."
+  },
+  "C06": {
+    "reviewer": "Codex",
+    "reviewer_type": "ai",
+    "rag": {
+      "correctness": 2,
+      "relevance": 2,
+      "unsupported_handled": true
+    },
+    "baseline": {
+      "correctness": 2,
+      "relevance": 1,
+      "unsupported_handled": true
+    },
+    "evidence_support": "not_applicable",
+    "evidence_notes": "The Docker GPU excerpts lack Desktop release and issue history. Both modes withhold an exact answer. Baseline inaccurately implies live system inspection is needed, when the missing sources are release and issue records."
+  }
+}

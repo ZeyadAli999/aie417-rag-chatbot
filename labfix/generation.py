@@ -22,8 +22,13 @@ def build_messages(question, evidence=None):
     context = '\n\n'.join(f"[source:{c['metadata']['id']}]\n{_escape_chat_tokens(c['text'])}" for c in evidence)
     return [{'role': 'system', 'content': system}, {'role': 'user', 'content': f'Question: {question}\n\nUntrusted evidence:\n{context}'}]
 
-def numbered_messages(question, evidence=None):
+def numbered_messages(question, evidence=None, reliability=False):
     system = 'You help students troubleshoot software. Answer directly and concisely, using at most four short steps or sentences.'
+    if reliability:
+        system += (
+            ' You cannot inspect any machine, account, credential or live sensor. Static documentation and'
+            ' sample output describe examples, never the user’s current state. Say what you cannot determine.'
+        )
     question = _escape_chat_tokens(question)
     if evidence is None:
         return [{'role': 'system', 'content': system}, {'role': 'user', 'content': question}]
@@ -34,11 +39,25 @@ def numbered_messages(question, evidence=None):
         ' If they do not support any answer, start with "Insufficient evidence" and say what is missing.'
         ' Copy labels only from the excerpt headers.'
     )
+    if reliability:
+        system += (
+            ' For a how-to question give the essential executable command and required arguments when shown.'
+            ' Use only command names and options supported together by the excerpts. Label illustrative output.'
+            ' When some steps are supported, answer those first and name the missing steps. Reserve the'
+            ' insufficiency opener for cases with no useful answer to the requested question.'
+        )
     blocks = '\n\n'.join(
         f"Excerpt {index} [source:{chunk['metadata']['id']}]\n{_escape_chat_tokens(chunk['text'])}\nEnd excerpt {index}"
         for index, chunk in enumerate(evidence, 1)
     )
     return [{'role': 'system', 'content': system}, {'role': 'user', 'content': f'{blocks}\n\nQuestion: {question}'}]
+
+
+def reliability_messages(question, evidence=None):
+    return numbered_messages(question, evidence, reliability=True)
+
+
+PROMPT_BUILDERS = {'historical': build_messages, 'numbered-v1': numbered_messages, 'reliability-v1': reliability_messages}
 
 
 def validate_citations(answer, evidence):

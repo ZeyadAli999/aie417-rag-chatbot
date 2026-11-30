@@ -4,13 +4,21 @@ LabFix AI answers development troubleshooting questions using official Python, G
 
 For lightweight development on Python 3.12, install `requirements-dev.txt` and run `python -m pytest -q`. The suite needs no model weights or GPU. GitHub CI uses the same dependency file.
 
-The TASK-007 initial experiment saved 48 responses. Hit@5 was 100% on answerable cases, but the smaller model omitted citations and often abstained even when retrieval found a labeled source. TASK-011 evaluates a stronger local model and keeps its outputs separate. See the [recovery report](docs/recovery.md), [initial runtime report](docs/runtime.md#completed-benchmarks), and [AI assistance disclosure](docs/ai-assistance.md).
+TASK-012 keeps the TASK-011 Qwen3 runtime and adds a bounded grounding check. The final archive contains 48 benchmark answers and 14 separate regression answers, with raw text, displayed text, and verification decisions. See the [final reliability report](docs/final-reliability.md), [instructor discussion guide](docs/instructor-guide.md), and [AI assistance disclosure](docs/ai-assistance.md). The [TASK-011 recovery report](docs/recovery.md) and [TASK-007 runtime report](docs/runtime.md#completed-benchmarks) preserve the earlier evidence.
 
 ## How answers are produced
 
 LabFix normalizes the source markup and creates overlapping chunks with the MiniLM tokenizer. MiniLM embeds each chunk and question into 384 dimensions. NumPy computes cosine similarity from dot products and vector norms, then selects the highest-scoring chunks with stable tie ordering. RAG sends the five highest-ranked chunks and the question to Qwen's chat template. Baseline sends the same question without excerpts and uses the same model revision, runtime, sampling, and output budget. Citation syntax and source IDs are checked separately. Correctness and claim support require review.
 
-## Run the TASK-011 recovery app
+## Run the final app
+
+From the repository root, use this command if the environment and pinned models are already prepared:
+
+```powershell
+pwsh -NoProfile -File ./Launch-LabFix.ps1
+```
+
+Open [the local app](http://127.0.0.1:8501). Add `-CheckOnly` to check the environment without loading a model. Pass `-Runtime CPU` to use the separately installed CPU runtime, or `-Python C:\path\to\python.exe` to reuse a prepared compatible interpreter.
 
 Use Python 3.12 with `requirements.txt` and `requirements-dev.txt`. Setup downloads an official llama.cpp binary archive and the exact 2.50 GB Qwen3 GGUF weight and verifies their SHA-256 hashes. The existing pinned MiniLM weights are also needed. Run only one generation process at a time.
 
@@ -31,20 +39,20 @@ $env:HF_HUB_OFFLINE='1'
 $env:OMP_NUM_THREADS='6'
 $env:MKL_NUM_THREADS='6'
 $env:LABFIX_BACKEND='qwen3'
-$env:LABFIX_PROMPT='numbered-v1'
+$env:LABFIX_PROMPT='reliability-v1'
 $env:LABFIX_GPU_LAYERS='24'
 $env:LABFIX_LLAMA_DEVICE='Vulkan0'
 $env:LABFIX_MAX_NEW_TOKENS='256'
 python -m streamlit run app.py --server.address 127.0.0.1 --server.fileWatcherType none
 ```
 
-The Evaluation view has separate selectors for the experiment and question set. To reproduce both recovery sets without replacing the published results, use the same environment and a new experiment ID.
+The Evaluation view lets you choose historical or final results and shows the regression set separately. To reproduce all three sets without replacing published results, stop the app first, then use the same environment and a new experiment ID.
 
 ```powershell
-$run='task011-reproduction'
+$run='task012-reproduction'
 $out="evaluation/experiments/$run"
-python -m labfix.evaluation --set all --experiment $run --backend qwen3 --prompt-profile numbered-v1 --max-new-tokens 256 --runtime-report "$out/runtime.json"
-python -m labfix.report --original "$out/results.json" --challenge "$out/challenge-results.json" --output-dir $out
+python -m labfix.evaluation --set all --include-regression --experiment $run --backend qwen3 --prompt-profile reliability-v1 --max-new-tokens 256 --runtime-report "$out/runtime.json"
+python -m labfix.report --original "$out/results.json" --challenge "$out/challenge-results.json" --regression "$out/regression-results.json" --output-dir $out
 ```
 
 ## Reproduce the TASK-007 initial experiment

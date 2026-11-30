@@ -4,6 +4,8 @@ from collections import Counter
 import streamlit as st
 
 from labfix.config import GENERATION_MODEL, MAX_NEW_TOKENS
+from labfix.generation import PROMPT_BUILDERS
+from labfix.grounding import CAPABILITY
 from labfix.dashboard import evaluation_view, answer_card
 from labfix.documents import load_documents
 from labfix.pipeline import Pipeline, index_statistics
@@ -22,8 +24,8 @@ def get_pipeline(embedding_device, generation_device, precision, max_new_tokens,
 
 def configured_generation():
     backend = os.getenv('LABFIX_BACKEND', 'qwen3')
-    profile = os.getenv('LABFIX_PROMPT', 'numbered-v1' if backend == 'qwen3' else 'historical')
-    if backend not in {'qwen25', 'qwen3'} or profile not in {'historical', 'numbered-v1'}:
+    profile = os.getenv('LABFIX_PROMPT', 'reliability-v1' if backend == 'qwen3' else 'historical')
+    if backend not in {'qwen25', 'qwen3'} or profile not in PROMPT_BUILDERS:
         raise ValueError('Unknown LABFIX_BACKEND or LABFIX_PROMPT.')
     budget = int(os.getenv('LABFIX_MAX_NEW_TOKENS', str(MAX_NEW_TOKENS)))
     if not 1 <= budget <= MAX_NEW_TOKENS:
@@ -49,7 +51,7 @@ def show_turn(turn):
             with grounded:
                 answer_card('RAG · with sources', turn['rag'], turn.get('generation_limit'))
             with baseline:
-                answer_card('Baseline · no retrieval', turn['baseline'], turn.get('generation_limit'))
+                answer_card('Baseline · without retrieved documentation', turn['baseline'], turn.get('generation_limit'))
         elif turn.get('rag'):
             answer_card('RAG · with sources', turn['rag'], turn.get('generation_limit'))
         if turn.get('error'):
@@ -58,7 +60,7 @@ def show_turn(turn):
 
 def assistant():
     st.header('Troubleshoot a development issue')
-    st.caption('Ask about Python, Git, PyTorch and CUDA, or Docker.')
+    st.caption(CAPABILITY)
     try:
         backend, profile, max_new_tokens, model_label = configured_generation()
     except ValueError as error:

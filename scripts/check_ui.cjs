@@ -39,15 +39,32 @@ async function checkEvaluation(page) {
   await expectText(page, 'Hit@5');
   await expectText(page, 'Median generation (s)');
   await expectText(page, 'Answer quality review');
+  if (experiment === 'task012-final') {
+    await expectText(page, 'AI-only · 18 cases');
+    await expectText(page, '18 completed cases awaiting independent human review.');
+  }
   await screenshot(page, 'evaluation', 'Evaluation');
   await page.getByText('Challenge', { exact: true }).click();
   await expectText(page, '6/6 cases completed');
   if (experiment) {
     const experimentInput = page.getByRole('combobox', { name: 'Experiment' });
+    if (experiment === 'task012-final') {
+      await page.getByText('Regression', { exact: true }).click();
+      await expectText(page, '7/7 cases completed');
+      await page.getByText('Challenge', { exact: true }).click();
+    }
     await experimentInput.click();
     await page.getByRole('option', { name: 'TASK-007 initial', exact: true }).click();
     await page.getByText(/Qwen\/Qwen2\.5-1\.5B-Instruct/).first().waitFor();
+    if (experiment === 'task012-final') {
+      await page.getByText('Challenge', { exact: true }).click();
+    }
     await expectText(page, '6/6 cases completed');
+    if (experiment === 'task012-final') {
+      await experimentInput.click();
+      await page.getByRole('option', { name: 'task011-qwen3-vulkan', exact: true }).click();
+      await page.getByText(/256 output tokens · llama.cpp b12868/).first().waitFor();
+    }
     await experimentInput.click();
     await page.getByRole('option', { name: experiment, exact: true }).click();
     await page.getByText(/Qwen\/Qwen3-4B-GGUF/).first().waitFor();
@@ -68,7 +85,7 @@ async function main() {
     }
     await page.getByText('Compare with baseline', { exact: true }).click();
     await submit(page, supported);
-    await expectText(page, 'Baseline · no retrieval');
+    await expectText(page, 'Baseline · without retrieved documentation');
     if (experiment) {
       await expectText(page, 'Citation syntax and IDs verified against retrieved sources. Claim support requires review.');
       await page.getByText(/Qwen\/Qwen3-4B-GGUF/).first().waitFor();
@@ -100,7 +117,7 @@ async function main() {
 
     await navigate(page, 'Assistant', 'Troubleshoot a development issue');
     await expectText(page, supported);
-    await expectText(page, 'Baseline · no retrieval');
+    await expectText(page, 'Baseline · without retrieved documentation');
     if (await page.getByRole('switch', { name: 'Compare with baseline' }).count()) {
       const toggle = page.getByRole('switch', { name: 'Compare with baseline' });
       if ((await toggle.getAttribute('aria-checked')) === 'true') await toggle.click();
@@ -109,8 +126,15 @@ async function main() {
     await expectText(page, unsupported);
     const turns = page.locator('[data-testid="stChatMessage"]');
     await turns.last().getByText('RAG · with sources', { exact: true }).waitFor({ timeout: 300_000 });
-    const insufficiency = await turns.last().getByText('The model reported insufficient evidence.', { exact: true }).count();
+    const status = experiment === 'task012-final'
+      ? 'The deterministic grounding check withheld the generated text.'
+      : 'The model reported insufficient evidence.';
+    const insufficiency = await turns.last().getByText(status, { exact: true }).count();
     if (!insufficiency) throw new Error('The real unsupported case did not show the insufficient-evidence state.');
+    if (experiment === 'task012-final') {
+      await turns.last().getByText(status, { exact: true }).scrollIntoViewIfNeeded();
+      await page.screenshot({ path: path.join(screenshotDir, 'grounding.png'), animations: 'disabled' });
+    }
     await submit(page, ' token'.repeat(290).trim());
     await expectText(page, 'Question exceeds the embedding limit of 256 tokens. Shorten it and try again.');
     await expectText(page, supported);

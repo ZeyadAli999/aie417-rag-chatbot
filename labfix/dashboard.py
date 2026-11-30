@@ -5,13 +5,16 @@ import streamlit as st
 
 from .evaluation import result_path
 from .config import ROOT
-from .review import REVIEW_TYPES
+from .review import REVIEW_TYPES, apply_reviews
+
+REVIEW_LABELS = {'independent_human': 'Independent human', 'ai_assisted': 'AI-assisted', 'ai': 'AI-only'}
 
 
 def answer_card(title, response, generation_limit=None):
     with st.container(border=True):
         st.markdown(f'**{title}**')
-        if response.get('insufficient'):
+        withheld = response.get('verification', {}).get('action') == 'withheld'
+        if response.get('insufficient') and not withheld:
             st.info('The model reported insufficient evidence.')
         citations = response.get('citations')
         if citations and not citations['valid'] and (not response.get('insufficient') or citations.get('invalid') or citations.get('malformed')):
@@ -19,11 +22,14 @@ def answer_card(title, response, generation_limit=None):
         elif citations and citations['valid']:
             st.caption('Citation syntax and IDs verified against retrieved sources. Claim support requires review.')
         st.markdown(response['answer'] or '*The model returned an empty response.*')
+        if withheld:
+            st.caption('The deterministic grounding check withheld the generated text.')
         if generation_limit and response.get('generated_tokens', 0) >= generation_limit:
             st.caption(f'Output reached the {generation_limit}-token limit.')
-        st.caption(
-            f"Retrieval {response['retrieval_seconds']:.3f} s · Generation {response['generation_seconds']:.3f} s"
-        )
+        timing = f"Retrieval {response['retrieval_seconds']:.3f} s · Generation {response['generation_seconds']:.3f} s"
+        if 'verification_seconds' in response:
+            timing += f" · Verification {response['verification_seconds']:.4f} s · Total {response['total_seconds']:.3f} s"
+        st.caption(timing)
         evidence = response.get('evidence', [])
         if evidence:
             with st.expander(f'Retrieved evidence ({len(evidence)} chunks)'):
@@ -48,22 +54,27 @@ def _measured(rows, k):
     cols[2].metric('Valid RAG citation IDs', f'{valid}/{len(citation_checks)}' if citation_checks else 'No eligible answers')
     st.caption(f'{len(metrics)} completed answerable cases contribute to retrieval scores. Uncited RAG abstentions are excluded from citation checks.')
     st.markdown('**Latency and reported insufficiency**')
-    st.table([
-        {
+    timing = []
+    for mode, label in (('rag', 'RAG'), ('baseline', 'Baseline')):
+        entry = {
             'Mode': label,
             'Median retrieval (s)': round(median(row[mode]['retrieval_seconds'] for row in rows), 3),
             'Median generation (s)': round(median(row[mode]['generation_seconds'] for row in rows), 3),
             'Insufficient-evidence marker': f"{sum(bool(row[mode].get('insufficient')) for row in rows)}/{len(rows)}",
         }
-        for mode, label in (('rag', 'RAG'), ('baseline', 'Baseline'))
-    ])
-    st.caption('The marker counts explicit model reports. Reviewers judge whether the model handled each unsupported case appropriately.')
+        if all('verification_seconds' in row[mode] for row in rows):
+            entry['Median verify (ms)'] = round(1000 * median(row[mode]['verification_seconds'] for row in rows), 3)
+            entry['Median total (s)'] = round(median(row[mode]['total_seconds'] for row in rows), 3)
+        timing.append(entry)
+    st.table(timing)
+    st.caption('The marker counts displayed responses with an explicit insufficiency opener. Reviewers judge whether the handling was appropriate.')
 
 
 def _reviewed(rows):
     st.subheader('Answer quality review')
     reviews = [row['human_review'] for row in rows if row.get('human_review')]
-    st.caption(f'{len(rows) - len(reviews)} completed cases awaiting review.')
+    independent = sum(review['reviewer_type'] == 'independent_human' for review in reviews)
+    st.caption(f'{len(rows) - independent} completed cases awaiting independent human review.')
     if not reviews:
         st.info('Correctness, relevance, evidence support, and unsupported-question handling are pending review.')
         return
@@ -71,7 +82,7 @@ def _reviewed(rows):
         group = [review for review in reviews if review.get('reviewer_type') == kind]
         if not group:
             continue
-        st.markdown(f"**{kind.replace('_', ' ').capitalize()} · {len(group)} cases**")
+        st.markdown(f"**{REVIEW_LABELS[kind]} · {len(group)} cases**")
         summary = []
         for mode in ('rag', 'baseline'):
             unsupported = [review[mode]['unsupported_handled'] for review in group if review[mode]['unsupported_handled'] is not None]
@@ -97,7 +108,10 @@ def evaluation_view():
     historical = 'TASK-007 initial'
     experiments = completed_experiments()
     selected = st.selectbox('Experiment', [historical, *experiments], index=len(experiments))
-    benchmark = st.segmented_control('Benchmark', ('Original', 'Challenge'), default='Original', required=True)
+    sets = ['Original', 'Challenge']
+    if selected != historical and result_path('regression', selected).exists():
+        sets.append('Regression')
+    benchmark = st.segmented_control('Benchmark', sets, default='Original', required=True)
     path = result_path(benchmark.lower()) if selected == historical else result_path(benchmark.lower(), selected)
     if not path.exists():
         st.info(f'No saved results for the {benchmark.lower()} benchmark. Results appear here as real cases complete.')
@@ -106,6 +120,9 @@ def evaluation_view():
         data = json.loads(path.read_text(encoding='utf-8'))
         rows = data['results']
         k = data['settings']['k']
+        reviews = path.with_name(f'{path.stem}-reviews.json')
+        if reviews.exists():
+            apply_reviews(data, json.loads(reviews.read_text(encoding='utf-8')))
     except (OSError, ValueError, TypeError, KeyError) as error:
         st.error(f'Could not read saved evaluation results. {error}')
         return
@@ -120,6 +137,7 @@ def evaluation_view():
         st.info('The runner has yet to save a completed case.')
         return
     _measured(rows, k)
+    st.caption('Automatic citation counts describe syntax and membership only. The scores below come from labeled reviewers.')
     _reviewed(rows)
     st.subheader('Per-question results')
     for row in rows:
@@ -129,7 +147,7 @@ def evaluation_view():
             st.markdown(f"**Required facts** · {question['required_facts']}")
             review = row.get('human_review')
             if review:
-                st.caption(f"{review['reviewer_type'].replace('_', ' ').capitalize()} · {review['reviewer']}")
+                st.caption(f"{REVIEW_LABELS[review['reviewer_type']]} · {review['reviewer']}")
                 st.write(f"Evidence support · {review['evidence_support']}")
                 st.text(review['evidence_notes'])
             else:
