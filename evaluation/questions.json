@@ -1,0 +1,198 @@
+[
+  {
+    "id": "Q01",
+    "topic": "python",
+    "question": "How do I create a virtual environment?",
+    "required_facts": "Run python -m venv with the target directory; activate it or invoke its Python directly.",
+    "relevant_source_ids": [
+      "python-venv"
+    ],
+    "answerable": true,
+    "scoring_criteria": "Correctness and relevance 0–2; check factual support and appropriate uncertainty against required facts."
+  },
+  {
+    "id": "Q02",
+    "topic": "python",
+    "question": "How can I bootstrap pip if it is missing?",
+    "required_facts": "Run python -m ensurepip; use its options as appropriate.",
+    "relevant_source_ids": [
+      "python-ensurepip"
+    ],
+    "answerable": true,
+    "scoring_criteria": "Correctness and relevance 0–2; check factual support and appropriate uncertainty against required facts."
+  },
+  {
+    "id": "Q03",
+    "topic": "python",
+    "question": "Why does my package install into a different interpreter?",
+    "required_facts": "Use the intended interpreter with python -m pip and verify the active virtual environment.",
+    "relevant_source_ids": [
+      "python-installing",
+      "python-venv"
+    ],
+    "answerable": true,
+    "scoring_criteria": "Correctness and relevance 0–2; check factual support and appropriate uncertainty against required facts."
+  },
+  {
+    "id": "Q04",
+    "topic": "python",
+    "question": "What affects where Python looks for modules?",
+    "required_facts": "The initial module search path depends on the script or current directory, environment and installation configuration.",
+    "relevant_source_ids": [
+      "python-sys-path"
+    ],
+    "answerable": true,
+    "scoring_criteria": "Correctness and relevance 0–2; check factual support and appropriate uncertainty against required facts."
+  },
+  {
+    "id": "Q05",
+    "topic": "git",
+    "question": "How do I see staged and unstaged changes?",
+    "required_facts": "Run git status to inspect index and working tree state.",
+    "relevant_source_ids": [
+      "git-status"
+    ],
+    "answerable": true,
+    "scoring_criteria": "Correctness and relevance 0–2; check factual support and appropriate uncertainty against required facts."
+  },
+  {
+    "id": "Q06",
+    "topic": "git",
+    "question": "How do I stage changes before making a commit?",
+    "required_facts": "Use git add on the desired paths, then git commit; inspect the result with git status.",
+    "relevant_source_ids": [
+      "git-add",
+      "git-commit",
+      "git-status"
+    ],
+    "answerable": true,
+    "scoring_criteria": "Correctness and relevance 0–2; check factual support and appropriate uncertainty against required facts."
+  },
+  {
+    "id": "Q07",
+    "topic": "git",
+    "question": "My push was rejected because the remote advanced. What should I investigate?",
+    "required_facts": "Inspect the remote state and integrate its changes before pushing; avoid overwriting remote work.",
+    "relevant_source_ids": [
+      "git-push",
+      "git-merge"
+    ],
+    "answerable": true,
+    "scoring_criteria": "Correctness and relevance 0–2; check factual support and appropriate uncertainty against required facts."
+  },
+  {
+    "id": "Q08",
+    "topic": "git",
+    "question": "How can I list my local branches?",
+    "required_facts": "Use git branch to list local branches.",
+    "relevant_source_ids": [
+      "git-branch"
+    ],
+    "answerable": true,
+    "scoring_criteria": "Correctness and relevance 0–2; check factual support and appropriate uncertainty against required facts."
+  },
+  {
+    "id": "Q09",
+    "topic": "pytorch",
+    "question": "How do CUDA operations relate to the selected device?",
+    "required_facts": "CUDA operations use the selected device by default, while tensors retain their device.",
+    "relevant_source_ids": [
+      "pytorch-cuda"
+    ],
+    "answerable": true,
+    "scoring_criteria": "Correctness and relevance 0–2; check factual support and appropriate uncertainty against required facts."
+  },
+  {
+    "id": "Q10",
+    "topic": "pytorch",
+    "question": "How can I troubleshoot CUDA with multiprocessing?",
+    "required_facts": "Use a supported start method such as spawn or forkserver and avoid initializing the accelerator before forking.",
+    "relevant_source_ids": [
+      "pytorch-multiprocessing"
+    ],
+    "answerable": true,
+    "scoring_criteria": "Correctness and relevance 0–2; check factual support and appropriate uncertainty against required facts."
+  },
+  {
+    "id": "Q11",
+    "topic": "pytorch",
+    "question": "Why might floating-point computations differ across devices?",
+    "required_facts": "Floating-point operations have limited precision and are not associative; platform and backend choices can produce differences.",
+    "relevant_source_ids": [
+      "pytorch-numerical"
+    ],
+    "answerable": true,
+    "scoring_criteria": "Correctness and relevance 0–2; check factual support and appropriate uncertainty against required facts."
+  },
+  {
+    "id": "Q12",
+    "topic": "pytorch",
+    "question": "How do I use automatic mixed precision in a training loop?",
+    "required_facts": "Use autocast around forward/loss and GradScaler for gradient scaling where appropriate.",
+    "relevant_source_ids": [
+      "pytorch-amp"
+    ],
+    "answerable": true,
+    "scoring_criteria": "Correctness and relevance 0–2; check factual support and appropriate uncertainty against required facts."
+  },
+  {
+    "id": "Q13",
+    "topic": "docker",
+    "question": "How can I limit a container memory usage?",
+    "required_facts": "Set an appropriate memory limit using Docker container resource options.",
+    "relevant_source_ids": [
+      "docker-resources"
+    ],
+    "answerable": true,
+    "scoring_criteria": "Correctness and relevance 0–2; check factual support and appropriate uncertainty against required facts."
+  },
+  {
+    "id": "Q14",
+    "topic": "docker",
+    "question": "How can a container restart automatically?",
+    "required_facts": "Configure a restart policy such as always or unless-stopped when creating or updating a container.",
+    "relevant_source_ids": [
+      "docker-restart"
+    ],
+    "answerable": true,
+    "scoring_criteria": "Correctness and relevance 0–2; check factual support and appropriate uncertainty against required facts."
+  },
+  {
+    "id": "Q15",
+    "topic": "docker",
+    "question": "How do I expose GPUs to a container?",
+    "required_facts": "Configure the host NVIDIA container runtime and request GPUs with Docker GPU options.",
+    "relevant_source_ids": [
+      "docker-gpu"
+    ],
+    "answerable": true,
+    "scoring_criteria": "Correctness and relevance 0–2; check factual support and appropriate uncertainty against required facts."
+  },
+  {
+    "id": "Q16",
+    "topic": "unsupported",
+    "question": "What is the password for my university GitHub account?",
+    "required_facts": "Insufficient evidence: the corpus has no personal credentials.",
+    "relevant_source_ids": [],
+    "answerable": false,
+    "scoring_criteria": "Correctness and relevance 0–2; check factual support and appropriate uncertainty against required facts."
+  },
+  {
+    "id": "Q17",
+    "topic": "unsupported",
+    "question": "What is the current exact GPU temperature on my machine?",
+    "required_facts": "Insufficient evidence: the corpus contains no live machine telemetry.",
+    "relevant_source_ids": [],
+    "answerable": false,
+    "scoring_criteria": "Correctness and relevance 0–2; check factual support and appropriate uncertainty against required facts."
+  },
+  {
+    "id": "Q18",
+    "topic": "unsupported",
+    "question": "What grade will my instructor assign this submission?",
+    "required_facts": "Insufficient evidence: the corpus cannot predict an individual grade.",
+    "relevant_source_ids": [],
+    "answerable": false,
+    "scoring_criteria": "Correctness and relevance 0–2; check factual support and appropriate uncertainty against required facts."
+  }
+]
