@@ -41,15 +41,17 @@ def _measured(rows, k):
     valid = sum(check['valid'] for check in citation_checks)
     cols[2].metric('Valid RAG citation IDs', f'{valid}/{len(citation_checks)}' if citation_checks else 'No eligible answers')
     st.caption(f'{len(metrics)} completed answerable cases contribute to retrieval scores. Uncited RAG abstentions are excluded from citation checks.')
-    st.markdown('**Median latency**')
+    st.markdown('**Latency and reported insufficiency**')
     st.table([
         {
             'Mode': label,
-            'Retrieval (s)': round(median(row[mode]['retrieval_seconds'] for row in rows), 3),
-            'Generation (s)': round(median(row[mode]['generation_seconds'] for row in rows), 3),
+            'Median retrieval (s)': round(median(row[mode]['retrieval_seconds'] for row in rows), 3),
+            'Median generation (s)': round(median(row[mode]['generation_seconds'] for row in rows), 3),
+            'Insufficient-evidence marker': f"{sum(bool(row[mode].get('insufficient')) for row in rows)}/{len(rows)}",
         }
         for mode, label in (('rag', 'RAG'), ('baseline', 'Baseline'))
     ])
+    st.caption('The marker counts explicit model reports. Reviewers judge whether the model handled each unsupported case appropriately.')
 
 
 def _reviewed(rows):

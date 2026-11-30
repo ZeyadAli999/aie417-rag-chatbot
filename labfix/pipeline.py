@@ -4,7 +4,7 @@ from pathlib import Path
 from .documents import load_documents
 from .chunking import chunk_documents
 from .embeddings import Embeddings, cached_vectors, fingerprint, read_cached_vectors
-from .generation import Generator, INSUFFICIENT, build_messages, validate_citations
+from .generation import Generator, build_messages, reported_insufficient_evidence, validate_citations
 from .retrieval import top_k
 from .storage import write_json
 from .config import ROOT, CHUNK_SIZE, CHUNK_OVERLAP, EMBEDDING_REVISION, EMBEDDING_DIMENSIONS
@@ -34,10 +34,14 @@ class Index:
         self.chunks = chunk_documents(
             self.documents, self.embed.tokenizer, CHUNK_SIZE, CHUNK_OVERLAP, max_length=self.embed.max_length,
         )
-        self.vectors = cached_vectors(self.embed, self.documents, self.chunks, CHUNK_SIZE, CHUNK_OVERLAP, CACHE_DIR)
+        key = fingerprint(self.documents, self.embed.revision, CHUNK_SIZE, CHUNK_OVERLAP)
+        self.vectors = read_cached_vectors(CACHE_DIR / f'{key}.npz', key, (len(self.chunks), self.embed.dimensions))
+        self.cache_hit = self.vectors is not None
+        if not self.cache_hit:
+            self.vectors = cached_vectors(self.embed, self.documents, self.chunks, CHUNK_SIZE, CHUNK_OVERLAP, CACHE_DIR)
         self.stats = {
             'documents': len(self.documents), 'chunks': len(self.chunks), 'dimensions': self.embed.dimensions,
-            'fingerprint': fingerprint(self.documents, self.embed.revision, CHUNK_SIZE, CHUNK_OVERLAP),
+            'fingerprint': key,
             'max_chunk_tokens': max(
                 len(self.embed.tokenizer.encode(chunk['text'].strip(), add_special_tokens=True)) for chunk in self.chunks
             ),
@@ -72,11 +76,12 @@ class Pipeline:
         evidence = self.index.retrieve(question, k) if rag else []
         retrieval = time.perf_counter() - start if rag else 0.0
         start = time.perf_counter()
-        answer = self.generator.generate(build_messages(question, evidence if rag else None))
+        generated = self.generator.generate_result(build_messages(question, evidence if rag else None))
         generation = time.perf_counter() - start
+        answer = generated['answer']
         return {
-            'answer': answer, 'evidence': evidence,
+            **generated, 'evidence': evidence,
             'citations': validate_citations(answer, evidence) if rag else None,
-            'insufficient': rag and answer.strip().casefold().startswith(INSUFFICIENT.casefold()),
+            'insufficient': reported_insufficient_evidence(answer),
             'retrieval_seconds': retrieval, 'generation_seconds': generation,
         }

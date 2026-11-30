@@ -27,6 +27,10 @@ def validate_citations(answer, evidence):
     invalid = sorted(set(cited) - allowed)
     return {'cited': cited, 'invalid': invalid, 'valid': bool(cited) and not invalid}
 
+
+def reported_insufficient_evidence(answer):
+    return answer.lstrip(' \t\r\n*#_').casefold().startswith(INSUFFICIENT.casefold())
+
 class Generator:
     def __init__(self, device='cpu', precision='float32'):
         if precision not in {'float32', 'float16', 'bfloat16'}:
@@ -51,6 +55,9 @@ class Generator:
             ) from exc
 
     def generate(self, messages, max_new_tokens=MAX_NEW_TOKENS):
+        return self.generate_result(messages, max_new_tokens)['answer']
+
+    def generate_result(self, messages, max_new_tokens=MAX_NEW_TOKENS):
         import torch
         inputs = chat_inputs(self.tokenizer, messages)
         prompt_length = inputs['input_ids'].shape[-1]
@@ -66,7 +73,12 @@ class Generator:
                 **inputs, max_new_tokens=max_new_tokens, do_sample=False,
                 pad_token_id=self.tokenizer.pad_token_id,
             )
-        return self.tokenizer.decode(out[0, prompt_length:], skip_special_tokens=True)
+        tokens = out[0, prompt_length:]
+        return {
+            'answer': self.tokenizer.decode(tokens, skip_special_tokens=True),
+            'prompt_tokens': prompt_length,
+            'generated_tokens': tokens.shape[-1],
+        }
 
 
 def chat_inputs(tokenizer, messages):

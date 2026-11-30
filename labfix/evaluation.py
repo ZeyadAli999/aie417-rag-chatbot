@@ -14,7 +14,7 @@ from .config import CHUNK_SIZE, CHUNK_OVERLAP
 from .storage import write_json
 
 SETS = {'original': 'questions.json', 'challenge': 'challenge.json'}
-EVALUATION_VERSION = 2
+EVALUATION_VERSION = 3
 
 
 def result_path(set_name):

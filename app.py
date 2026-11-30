@@ -94,7 +94,8 @@ def library():
         if (topic == 'All topics' or meta['topic'] == topic)
         and (not query or query in f"{meta['title']} {meta['id']} {content}".casefold())
     ]
-    st.caption(f'{len(filtered)} matching documents')
+    document_label = 'document' if len(filtered) == 1 else 'documents'
+    st.caption(f'{len(filtered)} matching {document_label}')
     for meta, content in filtered:
         with st.container(border=True):
             st.subheader(meta['title'])

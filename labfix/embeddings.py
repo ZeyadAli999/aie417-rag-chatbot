@@ -35,7 +35,7 @@ class Embeddings:
                 f"'python -m labfix.verify download' after MTP completes. {type(exc).__name__}: {exc}"
             ) from exc
         self.tokenizer = self.model.tokenizer
-        self.dimensions = self.model.get_sentence_embedding_dimension()
+        self.dimensions = self.model.get_embedding_dimension()
         self.max_length = self.model.max_seq_length
         if (self.dimensions, self.max_length) != (EMBEDDING_DIMENSIONS, EMBEDDING_LIMIT):
             raise RuntimeError('Unexpected pinned embedding model dimensions or context limit.')
