@@ -1,8 +1,19 @@
 # LabFix AI
 
-LabFix AI answers development troubleshooting questions using official Python, Git, PyTorch, and Docker documentation. The Streamlit app shows the retrieved evidence alongside the answer and can compare it with a response from the same model without retrieval.
+LabFix AI answers development troubleshooting questions using official Python, Git, PyTorch, and Docker documentation. LabFix AI 2.0 is a local conversational app with saved chats, on-demand sources, and a browser view of the original evaluations.
 
 For lightweight development on Python 3.12, install `requirements-dev.txt` and run `python -m pytest -q`. The suite needs no model weights or GPU. GitHub CI uses the same dependency file.
+
+## Launch LabFix AI 2.0 on Windows
+
+With the pinned models and the existing `.venv-labfix` environment prepared, install the web API dependencies once. Node.js 22.12 or later is required to build the web UI on the first launch.
+
+```powershell
+.\.venv-labfix\Scripts\python.exe -m pip install -r requirements-web-api.txt
+powershell.exe -NoProfile -File .\Launch-LabFix-Web.ps1
+```
+
+The launcher opens [LabFix AI](http://127.0.0.1:8502/) and the status pill shows whether the model is ready. Use Ctrl+C to stop the API and model together. The launcher accepts `-CheckOnly`, `-Build`, `-NoBrowser`, and `-Port`. The [2.0 implementation report](docs/conversational-ui.md) documents the API, browser measurements, and verification.
 
 TASK-012 keeps the TASK-011 Qwen3 runtime and adds a bounded grounding check. The final archive contains 48 benchmark answers and 14 separate regression answers, with raw text, displayed text, and verification decisions. See the [final reliability report](docs/final-reliability.md), [instructor discussion guide](docs/instructor-guide.md), and [AI assistance disclosure](docs/ai-assistance.md). The [TASK-011 recovery report](docs/recovery.md) and [TASK-007 runtime report](docs/runtime.md#completed-benchmarks) preserve the earlier evidence.
 
@@ -10,7 +21,7 @@ TASK-012 keeps the TASK-011 Qwen3 runtime and adds a bounded grounding check. Th
 
 LabFix normalizes the source markup and creates overlapping chunks with the MiniLM tokenizer. MiniLM embeds each chunk and question into 384 dimensions. NumPy computes cosine similarity from dot products and vector norms, then selects the highest-scoring chunks with stable tie ordering. RAG sends the five highest-ranked chunks and the question to Qwen's chat template. Baseline sends the same question without excerpts and uses the same model revision, runtime, sampling, and output budget. Citation syntax and source IDs are checked separately. Correctness and claim support require review.
 
-## Run the final app
+## Run the Streamlit fallback
 
 From the repository root, use this command if the environment and pinned models are already prepared:
 

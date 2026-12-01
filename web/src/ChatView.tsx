@@ -1,0 +1,173 @@
+import { Children, isValidElement, useEffect, useRef, useState } from 'react'
+import type { FormEvent, KeyboardEvent, ReactNode } from 'react'
+import { ArrowUp, BookOpen, Check, ChevronRight, CircleHelp, Code2, Copy, ExternalLink, GitBranch, Package, RotateCcw, Square, X } from 'lucide-react'
+import { motion, useReducedMotion } from 'motion/react'
+import Markdown from 'react-markdown'
+import remarkGfm from 'remark-gfm'
+import hljs from 'highlight.js/lib/core'
+import python from 'highlight.js/lib/languages/python'
+import bash from 'highlight.js/lib/languages/bash'
+import powershell from 'highlight.js/lib/languages/powershell'
+import jsonLang from 'highlight.js/lib/languages/json'
+import javascript from 'highlight.js/lib/languages/javascript'
+import type { Evidence, Message, Mode, Stage } from './api'
+
+Object.entries({python,bash,sh:bash,powershell,ps1:powershell,json:jsonLang,javascript,js:javascript})
+  .forEach(([name, syntax]) => hljs.registerLanguage(name, syntax))
+
+const labels: Record<Stage, string> = {
+  sending: 'Sending', prewarming: 'Warming up the local model', queued: 'Waiting for the local model',
+  retrieving: 'Finding relevant sources', generating: 'Writing the response', verifying: 'Checking commands and citations',
+}
+const examples = [
+  {icon: Package, label: 'Bootstrap pip', detail: 'Python environments', prompt: 'How can I bootstrap pip if it is missing?'},
+  {icon: GitBranch, label: 'Sort out a rejected push', detail: 'Git workflows', prompt: 'My push was rejected because the remote advanced. What should I investigate?'},
+  {icon: Code2, label: 'Limit container memory', detail: 'Docker setup', prompt: 'How can I limit a Docker container’s memory?'},
+]
+
+export function Orb({small = false, busy = false}: {small?: boolean; busy?: boolean}) {
+  return <span className={`orb-shell ${small ? 'orb-small' : ''} ${busy ? 'orb-working' : ''}`} aria-hidden="true">
+    <span className="orb-halo" /><span className="orb-shadow" />
+    <span className="orb-sphere"><span className="orb-light" /><span className="orb-surface" /></span>
+  </span>
+}
+
+export function Welcome({onExample, disabled}: {onExample: (value: string) => void; disabled: boolean}) {
+  const reduced = useReducedMotion()
+  return <motion.section className="welcome" initial={reduced ? false : {opacity: 0, y: 9}}
+    animate={{opacity: 1, y: 0}} transition={{duration: .32}}>
+    <Orb />
+    <h1>What are we <em>debugging</em> today?</h1>
+    <p>Ask about Python, Git, Docker, or PyTorch and CUDA.</p>
+    <div className="suggestions">
+      {examples.map(({icon: Icon, label, detail, prompt}) => <button className="suggestion" key={label}
+        type="button" disabled={disabled} onClick={() => onExample(prompt)}>
+        <Icon size={19} /><span><strong>{label}</strong><small>{detail}</small></span><ChevronRight size={15} className="suggestion-arrow" />
+      </button>)}
+    </div>
+  </motion.section>
+}
+
+function CopyButton({text, label}: {text: string; label: string}) {
+  const [state, setState] = useState<'idle' | 'copied' | 'failed'>('idle')
+  const reset = useRef<number | undefined>(undefined)
+  useEffect(() => () => window.clearTimeout(reset.current), [])
+  async function copy() {
+    try { await navigator.clipboard.writeText(text); setState('copied') } catch { setState('failed') }
+    window.clearTimeout(reset.current)
+    reset.current = window.setTimeout(() => setState('idle'), 1800)
+  }
+  return <button type="button" className="icon-button" title={state === 'copied' ? 'Copied' : state === 'failed' ? 'Copy unavailable' : label}
+    aria-label={label} onClick={copy}>{state === 'copied' ? <Check size={16} /> : <Copy size={16} />}</button>
+}
+
+function CodeBlock({children}: {children?: ReactNode}) {
+  const child = Children.toArray(children)[0]
+  const props = isValidElement<{className?: string; children?: ReactNode}>(child) ? child.props : {}
+  const code = String(props.children ?? '').replace(/\n$/, '')
+  const language = props.className?.replace('language-', '') ?? ''
+  const colored = language && hljs.getLanguage(language) ? hljs.highlight(code, {language}).value : null
+  return <div className="code-frame">
+    <div className="code-header"><span>{language || 'Code'}</span><CopyButton text={code} label="Copy code" /></div>
+    <pre>{colored ? <code dangerouslySetInnerHTML={{__html: colored}} /> : <code>{code}</code>}</pre>
+  </div>
+}
+
+export function Answer({message, regenerate, onSource}: {
+  message: Message; regenerate?: () => void; onSource: (sources: Evidence[], sourceId?: string) => void
+}) {
+  const {metadata} = message
+  const sources = metadata.sources ?? []
+  const cited = new Set(metadata.citations?.cited ?? [])
+  const titleFor = (id: string) => sources.find(source => source.metadata.id === id)?.metadata.title
+  const markdown = message.content.replace(/\[source:([\w-]+)\]/g, (original, id: string) => (
+    cited.has(id) && titleFor(id) ? `[${titleFor(id)!.replace(/[\[\]]/g, '')}](#source:${id})` : original
+  ))
+  return <article className="message assistant-message" data-testid="assistant-message">
+    <div className="message-name"><Orb small /><strong>LabFix</strong>
+      {metadata.mode === 'baseline' && <span className="soft-tag">Without retrieved documentation</span>}</div>
+    <div className="answer-content">
+      <Markdown remarkPlugins={[remarkGfm]} components={{
+        pre: ({children}) => <CodeBlock>{children}</CodeBlock>,
+        a: ({href, children}) => href?.startsWith('#source:')
+          ? <button className="citation" onClick={() => onSource(sources, href.slice(8))} type="button"><BookOpen size={13} />{children}</button>
+          : <a href={href} target="_blank" rel="noreferrer">{children}</a>,
+      }}>{markdown}</Markdown>
+    </div>
+    {metadata.check?.action === 'withheld' && <p className="quiet-notice"><CircleHelp size={15} /> The grounding check withheld an unsupported answer.</p>}
+    <div className="answer-actions">
+      {sources.length > 0 && <button type="button" className="source-control" onClick={() => onSource(sources)}><BookOpen size={15} /> Sources</button>}
+      <CopyButton text={message.content} label="Copy response" />
+      {regenerate && <button type="button" className="icon-button" title="Regenerate response" aria-label="Regenerate response"
+        onClick={regenerate}><RotateCcw size={16} /></button>}
+      {metadata.timings && <details className="message-details"><summary>Details</summary>
+        <dl>{Object.entries(metadata.timings).map(([key,value]) => value == null ? null
+          : <div key={key}><dt>{key.replaceAll('_', ' ')}</dt><dd>{typeof value === 'number' ? value.toFixed(key.includes('tokens') ? 0 : 3) : String(value)}</dd></div>)}</dl>
+        {metadata.query && <p>Search: {metadata.query}</p>}
+      </details>}
+    </div>
+  </article>
+}
+
+export function UserMessage({content}: {content: string}) {
+  return <article className="message user-message" data-testid="user-message"><p>{content}</p></article>
+}
+
+export function Working({stage}: {stage: Stage}) {
+  return <div className="working" role="status" data-testid="working-status"><Orb small busy /><span>{labels[stage]}<i>…</i></span></div>
+}
+
+export function Composer({onSend, onStop, disabled, stage, mode}: {
+  onSend: (text: string) => void; onStop: () => void; disabled: boolean; stage?: Stage; mode: Mode
+}) {
+  const [draft, setDraft] = useState('')
+  const input = useRef<HTMLTextAreaElement>(null)
+  useEffect(() => {
+    if (input.current) {
+      input.current.style.height = 'auto'
+      input.current.style.height = `${Math.min(140, input.current.scrollHeight)}px`
+    }
+  }, [draft])
+  function submit(event?: FormEvent) {
+    event?.preventDefault()
+    if (!disabled && !stage && draft.trim()) { onSend(draft.trim()); setDraft('') }
+  }
+  function key(event: KeyboardEvent<HTMLTextAreaElement>) {
+    if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) {
+      event.preventDefault(); submit()
+    }
+  }
+  return <div className="composer-wrap">
+    <form className="composer" onSubmit={submit}>
+      <textarea ref={input} aria-label="Message LabFix" placeholder="Describe what’s going wrong…" value={draft}
+        onChange={event => setDraft(event.target.value)} onKeyDown={key} rows={1} maxLength={2000} />
+      {stage ? <button className="send-button stop-button" type="button" aria-label="Stop response" onClick={onStop}><Square size={16} fill="currentColor" /></button>
+        : <button className="send-button" type="submit" aria-label="Send message" disabled={disabled || !draft.trim()}><ArrowUp size={22} /></button>}
+    </form>
+    <div className="composer-footer"><span>{mode === 'baseline' ? 'Without retrieved documentation' : 'Local AI · Verify important commands'}</span><span>Shift + Enter for a new line</span></div>
+  </div>
+}
+
+export function Sources({sources, selected, onClose}: {sources: Evidence[]; selected?: string; onClose: () => void}) {
+  const dialog = useRef<HTMLDialogElement>(null)
+  useEffect(() => {
+    const element = dialog.current
+    element?.showModal()
+    if (selected) element?.querySelector(`[data-source="${CSS.escape(selected)}"]`)?.scrollIntoView({block: 'start'})
+    return () => element?.close()
+  }, [selected])
+  return <dialog ref={dialog} className="source-dialog" aria-label="Retrieved evidence" onCancel={onClose}
+    onClick={event => {if (event.target === event.currentTarget) onClose()}}>
+    <section className="source-panel">
+      <header><div><span className="eyebrow">RETRIEVAL</span><h2>Sources</h2></div><button onClick={onClose} className="icon-button" aria-label="Close sources"><X size={22} /></button></header>
+      <p>These passages were retrieved for this reply. A matching citation ID does not verify a factual claim.</p>
+      {sources.map(source => <article className={`source-item ${selected === source.metadata.id ? 'selected-source' : ''}`}
+        data-source={source.metadata.id} key={source.id}>
+        <div><span className="eyebrow">{source.metadata.topic}</span><h3>{source.metadata.title}</h3></div>
+        <blockquote>{source.text}</blockquote>
+        <a href={source.metadata.url} target="_blank" rel="noreferrer">Official source <ExternalLink size={14} /></a>
+        <details><summary>Retrieval details</summary><p>Rank {source.rank} · Cosine {source.similarity.toFixed(3)} · {source.metadata.license}</p></details>
+      </article>)}
+    </section>
+  </dialog>
+}
