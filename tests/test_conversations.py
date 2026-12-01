@@ -54,11 +54,17 @@ def test_followup_without_prior_topic_and_context_excerpt_limit():
     assert previous.query.endswith('Windows')
 
 
-def test_buffer_withholds_citation_failures_and_indented_unsupported_options():
+def test_buffer_withholds_citation_failures():
     evidence = [{'id': 'pip:0', 'metadata': {'id': 'pip'}, 'text': 'Install with pip.'}]
     _, check, _ = checked_answer('Install a package', 'A technical claim with no citation.', evidence)
     assert check['reason'] == 'missing_or_invalid_citations'
-    answer, check, _ = checked_answer('Install a package', 'Run this:\n\n    pip install --made-up\n\n[source:pip]', evidence)
+
+
+@pytest.mark.parametrize('block', ['    {}\n', '```shell\n    {}\n```', '~~~shell\n{}\n~~~'])
+def test_buffer_checks_options_in_markdown_code_blocks(block):
+    evidence = [{'id': 'pip:0', 'metadata': {'id': 'pip'}, 'text': 'Install with pip.'}]
+    response = f'Run this:\n\n{block.format("pip install --made-up")}\n\n[source:pip]'
+    answer, check, _ = checked_answer('Install a package', response, evidence)
     assert check['reason'] == 'unmatched_command_option'
     assert '--made-up' not in answer
 

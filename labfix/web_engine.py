@@ -13,13 +13,20 @@ from .pipeline import Index
 from .routing import route_request
 
 OUTPUT_TOKENS = 256
+MARKDOWN_CODE = re.compile(
+    r'(?ms)(^`{3,}[^\n]*\n.*?^`{3,}[ \t]*$)|'
+    r'^~{3,}[^\n]*\n(.*?)^~{3,}[ \t]*$|'
+    r'((?:^(?: {4}|\t)[^\n]+\n?)+)'
+)
 
 
 def checked_answer(question, raw, evidence):
-    # The retained benchmark verifier inspects fenced blocks. Check Markdown's
-    # indented code blocks here as well, without changing any historical run.
-    check_input = re.sub(r'(?m)(?:^(?: {4}|\t)[^\n]+\n?)+',
-                         lambda match: '\n```\n' + match[0].rstrip('\n') + '\n```\n', raw)
+    # Preserve code already in backtick fences. Normalize the other Markdown
+    # code block forms for the retained verifier without altering display text.
+    check_input = MARKDOWN_CODE.sub(
+        lambda match: match[1] or '\n```\n' + (match[2] or match[3] or '').rstrip('\n') + '\n```\n',
+        raw,
+    )
     verified, check = verify_answer(question, check_input, evidence or [], rag=evidence is not None)
     displayed = verified if check['action'] == 'withheld' else raw
     citations = validate_citations(displayed, evidence) if evidence is not None else None

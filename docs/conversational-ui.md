@@ -58,7 +58,7 @@ Sampled device-wide GPU usage was 523 MiB before startup, 2,379 MiB after the fi
 
 For a controlled real comparison, the Windows follow-up was regenerated in baseline mode from the exact same prior messages, user prompt and model settings. The RAG path reported 7.20 s generation with the `python-venv` citation. The baseline path reported 3.05 s with no retrieved source. That single pair provides a timing and behavior check. It does not provide a correctness score. The separate Evaluation page continues to display the original saved single-turn metrics.
 
-The local suite ran 38 tests, covering routing, unsupported requests, conversation isolation, token budgeting, citation and command withholding, API contracts, regeneration, cancellation, and SQLite persistence. Playwright exercised live chat and progress, browser reload, renaming, filtering, source selection, regeneration, deleting, the saved experiments, and restart persistence. The Windows launcher passed `-CheckOnly` and was used for both browser-tested server runs. The checked-in corpus, historical evaluation artifacts, and Streamlit fallback files are unchanged.
+All 41 local tests passed, covering routing, unsupported requests, conversation isolation, token budgeting, citation and command withholding, API contracts, regeneration, cancellation, and SQLite persistence. Playwright exercised live chat and progress, browser reload, renaming, filtering, source selection, regeneration, deleting, the saved experiments, and restart persistence. The Windows launcher passed `-CheckOnly` and was used for both browser-tested server runs. The checked-in corpus, historical evaluation artifacts, and Streamlit fallback files are unchanged.
 
 ## Browser captures
 
