@@ -17,6 +17,12 @@ FOLLOW = re.compile(
 )
 REFERENCE = re.compile(r'\b(?:that (?:command|code|flag|option|example)|previous (?:answer|command|code)|same (?:thing|command))\b', re.I)
 PLATFORM = re.compile(r'\b(?:windows|powershell|linux|macos|ubuntu|bash|fish|zsh|cmd\.exe)\b', re.I)
+EXTERNAL_LOOKUP = re.compile(
+    r'^(?:please\s+)?(?:(?:can|could|would) you\s+)?(?:'
+    r'(?:browse|search|look up on) (?:the )?(?:web|internet)\b|'
+    r'(?:open|read|scan|inspect|access) (?:my |this |the )?(?:local )?(?:files?|folders?|directories)\b)',
+    re.I,
+)
 
 
 @dataclass(frozen=True)
@@ -29,6 +35,11 @@ class Route:
 
 def route_request(text, history):
     text = text.strip()
+    if EXTERNAL_LOOKUP.search(text):
+        return Route('unsupported', response=(
+            'I can’t browse the internet or open files on your machine. I can help using the indexed '
+            'documentation and any relevant, non-sensitive details you share here.'
+        ))
     if live_lookup(text):
         return Route('unsupported')
     if GREETING.fullmatch(text):
@@ -46,7 +57,7 @@ def route_request(text, history):
         and not (GREETING.fullmatch(message['content']) or ACK.fullmatch(message['content'])
                  or VERIFY.search(message['content']) or CLARIFY.search(message['content'])
                  or FOLLOW.search(message['content']) or REFERENCE.search(message['content'])
-                 or live_lookup(message['content']))
+                 or live_lookup(message['content']) or EXTERNAL_LOOKUP.search(message['content']))
     ), None)
     if anchor_index is None:
         return Route('clarification-needed', response='Which command or issue should I look at? Give me a little context.')

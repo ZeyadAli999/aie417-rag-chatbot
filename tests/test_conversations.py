@@ -24,6 +24,9 @@ def user(content):
     ('How do I list Git branches?', 'What does git status show?', 'technical', 'git status'),
     ('Explain Docker port mapping.', 'How do I install PyTorch?', 'technical', 'install PyTorch'),
     ('How can I verify my GPU setup?', 'What is my current GPU temperature?', 'unsupported', ''),
+    ('How can I use pip?', 'Can you search the web for newer documentation?', 'unsupported', ''),
+    ('How can I use pip?', 'Read my local file and tell me what failed.', 'unsupported', ''),
+    ('How can I use pip?', 'How do I read a file in Python?', 'technical', 'read a file'),
     ('How can I install pip?', 'Hello.', 'casual', ''),
     ('How can I install pip?', 'Thanks!', 'casual', ''),
 ])
