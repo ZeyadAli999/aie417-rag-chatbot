@@ -13,7 +13,7 @@ With the pinned models and the existing `.venv-labfix` environment prepared, ins
 powershell.exe -NoProfile -File .\Launch-LabFix-Web.ps1
 ```
 
-The launcher opens [LabFix AI](http://127.0.0.1:8502/) and the status pill shows whether the model is ready. Use Ctrl+C to stop the API and model together. The launcher accepts `-CheckOnly`, `-Build`, `-NoBrowser`, and `-Port`. The [2.0 implementation report](docs/conversational-ui.md) documents the API, browser measurements, and verification.
+The launcher opens [LabFix AI](http://127.0.0.1:8502/) and shows whether the model is ready. Use Ctrl+C to stop the API and model together. The launcher accepts `-CheckOnly`, `-Build`, `-NoBrowser`, and `-Port`. See the [2.0 implementation report](docs/conversational-ui.md) and the [TASK-014 interaction and design refinement](docs/task014-refinement.md).
 
 TASK-012 keeps the TASK-011 Qwen3 runtime and adds a bounded grounding check. The final archive contains 48 benchmark answers and 14 separate regression answers, with raw text, displayed text, and verification decisions. See the [final reliability report](docs/final-reliability.md), [instructor discussion guide](docs/instructor-guide.md), and [AI assistance disclosure](docs/ai-assistance.md). The [TASK-011 recovery report](docs/recovery.md) and [TASK-007 runtime report](docs/runtime.md#completed-benchmarks) preserve the earlier evidence.
 
