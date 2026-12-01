@@ -2,7 +2,8 @@ import numpy as np
 import pytest
 
 from labfix.intent import EXAMPLES, ConversationalRouter, current_topic, explicit_kind, normalized
-from labfix.web_engine import checked_answer, earlier_command, usable_code
+from labfix.routing import Route
+from labfix.web_engine import build_prompt, checked_answer, earlier_command, simpler_candidate, usable_code
 
 
 def user(content):
@@ -84,3 +85,16 @@ def test_read_only_venv_example_normalization_requires_the_retrieved_shell():
     assert usable_code(command, evidence) == r'`.\.venv\Scripts\Activate.ps1`'
     assert usable_code(r'`C:\\> {<venv>}\\Scripts\\activate.bat`', evidence) == r'`C:\\> {<venv>}\\Scripts\\activate.bat`'
     assert usable_code(r'`python -m venv C:\path\to\new\virtual\environment`', evidence) == '`python -m venv .venv`'
+
+
+def test_long_followup_is_present_once_in_the_model_prompt():
+    question = 'How about the same flags? ' + 'log 01 ' * 140
+    prompt = build_prompt(question, Route('follow-up', anchor='Git branches'), [], [])
+    assert prompt[1]['content'].count(question) == 1
+
+
+def test_simple_format_can_omit_independently_cited_optional_steps():
+    evidence = [{'metadata': {'id': 'doc'}}]
+    answer = '1. First [source:doc]\n2. Second [source:doc]\n3. Optional [source:doc]'
+    assert simpler_candidate(answer, evidence) == 'First [source:doc]\n\nSecond [source:doc]'
+    assert simpler_candidate(answer.replace('Second [source:doc]', 'Uncited'), evidence).endswith('Optional [source:doc]')

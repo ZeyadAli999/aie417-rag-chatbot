@@ -92,6 +92,15 @@ def independently_supported(question, answer, evidence):
     return kept
 
 
+def simpler_candidate(answer, evidence):
+    steps = re.findall(r'(?m)^\d+\.\s+([^\n]+)$', answer)
+    if len(steps) > 2 and all(validate_citations(step, evidence)['valid'] for step in steps[:2]):
+        # Each surviving step carries its own citation. The normal verifier
+        # still runs on the shortened reply before anything is delivered.
+        return '\n\n'.join(steps[:2])
+    return answer
+
+
 def checked_answer(question, raw, evidence):
     # Preserve code already in backtick fences. Normalize the other Markdown
     # code block forms for the retained verifier without altering display text.
@@ -119,7 +128,8 @@ def checked_answer(question, raw, evidence):
 
 
 def build_prompt(question, route, history, evidence):
-    messages = reliability_messages(question, evidence)
+    prompt_question = '' if route.kind != 'technical' and len(question) > 600 else question
+    messages = reliability_messages(prompt_question, evidence)
     if ARABIC.search(question):
         messages[0]['content'] += (
             ' Answer in short, clear Arabic sentences. Use Latin script only for technical names or code.'
@@ -395,7 +405,10 @@ class WebEngine:
             metadata['timings'].update(timing)
             await emit('status', {'stage': 'verifying'})
             clock = perf_counter()
-            displayed, check, citations = checked_answer(question, raw, evidence)
+            candidate = simpler_candidate(raw, evidence) if route.response_format == 'simple' and evidence else raw
+            displayed, check, citations = checked_answer(question, candidate, evidence)
+            if candidate != raw:
+                check['condensed_steps'] = True
             metadata.update(sources=evidence or [], citations=citations, check=check)
             if self.capture_raw:
                 metadata['evaluation_raw'] = raw
