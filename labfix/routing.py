@@ -31,6 +31,13 @@ class Route:
     query: str = ''
     anchor: str = ''
     response: str = ''
+    method: str = 'fast'
+    score: float | None = None
+    response_format: str = ''
+    platform: str = ''
+    previous: dict | None = None
+    context: tuple | None = None
+    translate: bool = False
 
 
 def route_request(text, history):

@@ -1,0 +1,39 @@
+[
+  {"id":"pip","turns":[
+    {"text":"Hey, how are you?", "intent":"casual"},
+    {"text":"pip is missing from this Python install. How do I get it back?", "intent":"technical"},
+    {"text":"Are u sure tho?", "intent":"verify"},
+    {"text":"Give me just the command.", "intent":"transform"},
+    {"text":"Didn't work.", "intent":"failure"},
+    {"text":"why would that be?", "intent":"clarify"},
+    {"text":"ok thx!", "intent":"ack"}
+  ]},
+  {"id":"platform","turns":[
+    {"text":"How do I make and activate a Python virtual environment?", "intent":"technical"},
+    {"text":"I'm on Windows btw.", "intent":"follow-up"},
+    {"text":"Could you put that in plain English?", "intent":"transform"},
+    {"text":"Does the command you gave me work in PowerShell?", "intent":"verify"},
+    {"text":"Switching gears: how can I list local Git branches?", "intent":"technical"},
+    {"text":"Is that right for local branches?", "intent":"verify"}
+  ]},
+  {"id":"isolated","turns":[
+    {"text":"Are you certain about the last step?", "intent":"clarification-needed"},
+    {"text":"What is my GPU temperature right now?", "intent":"unsupported"},
+    {"text":"Can you read my local file?", "intent":"unsupported"}
+  ]},
+  {"id":"arabic","turns":[
+    {"text":"أهلا، عامل إيه؟", "intent":"casual"},
+    {"text":"إزاي أعمل بيئة افتراضية في بايثون؟", "intent":"technical"},
+    {"text":"متأكد؟", "intent":"verify"},
+    {"text":"تمام شكرا", "intent":"ack"}
+  ]},
+  {"id":"paraphrases","turns":[
+    {"text":"Good afternoon, hope you're doing well!", "intent":"casual"},
+    {"text":"How can I see my local Git branches?", "intent":"technical"},
+    {"text":"could ya double-check that?", "intent":"verify"},
+    {"text":"Can you make it shorter?", "intent":"transform"},
+    {"text":"The last step still fails", "intent":"failure"},
+    {"text":"How come?", "intent":"clarify"},
+    {"text":"nice, gotcha", "intent":"ack"}
+  ]}
+]
