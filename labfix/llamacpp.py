@@ -49,8 +49,10 @@ def model_file():
 
 
 class LlamaGenerator:
-    def __init__(self):
+    def __init__(self, log_verbosity=None):
         self.runtime = settings()
+        if log_verbosity is not None:
+            self.runtime['log_verbosity'] = log_verbosity
         self.lock = Lock()
         config = self.runtime
         kind = 'cpu' if config['gpu_layers'] == 0 else 'vulkan'

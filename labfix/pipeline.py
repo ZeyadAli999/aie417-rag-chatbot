@@ -33,6 +33,8 @@ class Index:
         started = time.perf_counter()
         self.documents = load_documents()
         self.embed = Embeddings(device)
+        self.embedding_seconds = time.perf_counter() - started
+        index_started = time.perf_counter()
         self.chunks = chunk_documents(
             self.documents, self.embed.tokenizer, CHUNK_SIZE, CHUNK_OVERLAP, max_length=self.embed.max_length,
         )
@@ -50,6 +52,7 @@ class Index:
         }
         write_json(CACHE_DIR / 'index.json', self.stats)
         self.load_seconds = time.perf_counter() - started
+        self.index_seconds = time.perf_counter() - index_started
 
     def retrieve(self, question, k):
         limit = self.embed.max_length
