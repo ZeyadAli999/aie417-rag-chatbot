@@ -49,7 +49,9 @@ export function Library() {
     {data?.documents.length === 0 && <p role="status">No documents match these filters.</p>}
     <div className="doc-grid">
       {data?.documents.map(doc => <article className="data-card doc-card" key={doc.id}>
-        <span className="eyebrow">{doc.topic}</span><h2>{doc.title}</h2><p>{doc.preview.trimEnd()}…</p>
+        <span className="eyebrow">{doc.topic}</span><h2>{doc.title}</h2><p>{doc.preview
+          .split('\n').filter(line => !line.trim().startsWith(':') && !/^[\s=*\-`]{3,}$/.test(line))
+          .join(' ').replace(/[*=]{3,}/g, '').replace(/\s+/g, ' ').trim()}…</p>
         <small>{doc.license} · {doc.revision}</small>
         <div><button className="text-action" onClick={() => void preview(doc.id)}>Read document</button>
           <a href={doc.url} target="_blank" rel="noreferrer">Official source <ExternalLink size={13} /></a></div>

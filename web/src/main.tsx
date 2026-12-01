@@ -31,7 +31,7 @@ function App() {
   const [menu, setMenu] = useState<string>()
   const [edit, setEdit] = useState<{kind: 'rename' | 'delete'; chat: Conversation}>()
   const [title, setTitle] = useState('')
-  const [evidence, setEvidence] = useState<{sources: Evidence[]; selected?: string}>()
+  const [evidence, setEvidence] = useState<{sources: Evidence[]; answer: string; selected?: string}>()
   const scroll = useRef<HTMLDivElement>(null)
   const shouldFollow = useRef(true)
   const activeRef = useRef<string | undefined>(undefined)
@@ -186,7 +186,8 @@ function App() {
   const currentTitle = history.find(chat => chat.id === active)?.title
   return <div className={'app ' + (sidebar ? 'sidebar-open' : '')}>
     {sidebar && <button type="button" className="sidebar-scrim" aria-label="Close sidebar" onClick={() => setSidebar(false)} />}
-    <aside className="sidebar" aria-label="Conversation sidebar" inert={!sidebar}>
+    <aside id="conversation-sidebar" className="sidebar" aria-label="Conversation sidebar" inert={!sidebar}
+      onKeyDown={event => {if (event.key === 'Escape' && window.matchMedia('(max-width: 919px)').matches) setSidebar(false)}}>
       <div className="brand-row">
         <button className="brand" onClick={newChat} disabled={Boolean(stage)}><span className="brand-mark"><Flame size={20} /></span>
           <span>LabFix<span className="brand-ai"> AI</span></span></button>
@@ -218,7 +219,8 @@ function App() {
     <main className={'main ' + (screen === 'chat' && showWelcome ? 'welcome-main' : '')}>
       <header className="topbar">
         <div className="flex min-w-0 items-center gap-3">
-          {!sidebar && <button className="icon-button" aria-label="Open sidebar" title="Open sidebar" onClick={() => setSidebar(true)}><PanelLeft size={20} /></button>}
+          {!sidebar && <button className="icon-button" aria-label="Open sidebar" aria-controls="conversation-sidebar" aria-expanded={false}
+            title="Open sidebar" onClick={() => setSidebar(true)}><PanelLeft size={20} /></button>}
           <button className="top-home" aria-label="Back to chat" onClick={() => setScreen('chat')}>{sidebar ? 'Chat' : 'LabFix AI'}</button>
           {screen === 'chat' && active && currentTitle && <span className="top-title">{currentTitle}</span>}
         </div>
@@ -235,7 +237,7 @@ function App() {
           : <section className="message-list" aria-label="Conversation">
             {opening && <p className="working" role="status">Opening conversation…</p>}
             {messages.map((message, i) => message.role === 'user' ? <UserMessage key={message.id} content={message.content} />
-              : <Answer key={message.id} message={message} onSource={(sources, selected) => setEvidence({sources, selected})}
+              : <Answer key={message.id} message={message} onSource={(sources, answer, selected) => setEvidence({sources, answer, selected})}
                 regenerate={!stage && i === messages.length - 1 ? () => void send('', true, message.metadata.mode) : undefined} />)}
             {pending && <UserMessage content={pending} />}
             {stage && <Working stage={stage} />}

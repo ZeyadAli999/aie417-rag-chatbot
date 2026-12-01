@@ -74,7 +74,7 @@ function CodeBlock({children}: {children?: ReactNode}) {
 }
 
 export function Answer({message, regenerate, onSource}: {
-  message: Message; regenerate?: () => void; onSource: (sources: Evidence[], sourceId?: string) => void
+  message: Message; regenerate?: () => void; onSource: (sources: Evidence[], answer: string, sourceId?: string) => void
 }) {
   const {metadata} = message
   const sources = metadata.sources ?? []
@@ -90,13 +90,13 @@ export function Answer({message, regenerate, onSource}: {
       <Markdown remarkPlugins={[remarkGfm]} components={{
         pre: ({children}) => <CodeBlock>{children}</CodeBlock>,
         a: ({href, children}) => href?.startsWith('#source:')
-          ? <button className="citation" onClick={() => onSource(sources, href.slice(8))} type="button"><BookOpen size={13} />{children}</button>
+          ? <button className="citation" onClick={() => onSource(sources, message.content, href.slice(8))} type="button"><BookOpen size={13} />{children}</button>
           : <a href={href} target="_blank" rel="noreferrer">{children}</a>,
       }}>{markdown}</Markdown>
     </div>
     {metadata.check?.action === 'withheld' && <p className="quiet-notice"><CircleHelp size={15} /> The grounding check withheld an unsupported answer.</p>}
     <div className="answer-actions">
-      {sources.length > 0 && <button type="button" className="source-control" onClick={() => onSource(sources)}><BookOpen size={15} /> Sources</button>}
+      {sources.length > 0 && <button type="button" className="source-control" onClick={() => onSource(sources, message.content)}><BookOpen size={15} /> Sources</button>}
       <CopyButton text={message.content} label="Copy response" />
       {regenerate && <button type="button" className="icon-button" title="Regenerate response" aria-label="Regenerate response"
         onClick={regenerate}><RotateCcw size={16} /></button>}
@@ -148,14 +148,16 @@ export function Composer({onSend, onStop, disabled, stage, mode}: {
   </div>
 }
 
-export function Sources({sources, selected, onClose}: {sources: Evidence[]; selected?: string; onClose: () => void}) {
+export function Sources({sources, answer, selected, onClose}: {sources: Evidence[]; answer: string; selected?: string; onClose: () => void}) {
   const dialog = useRef<HTMLDialogElement>(null)
   useEffect(() => {
     const element = dialog.current
     element?.showModal()
-    if (selected) element?.querySelector(`[data-source="${CSS.escape(selected)}"]`)?.scrollIntoView({block: 'start'})
+    if (selected && sources[0]?.metadata.id !== selected) {
+      element?.querySelector(`[data-source="${CSS.escape(selected)}"]`)?.scrollIntoView({block: 'start'})
+    }
     return () => element?.close()
-  }, [selected])
+  }, [selected, sources])
   return <dialog ref={dialog} className="source-dialog" aria-label="Retrieved evidence" onCancel={onClose}
     onClick={event => {if (event.target === event.currentTarget) onClose()}}>
     <section className="source-panel">
@@ -164,7 +166,10 @@ export function Sources({sources, selected, onClose}: {sources: Evidence[]; sele
       {sources.map(source => <article className={`source-item ${selected === source.metadata.id ? 'selected-source' : ''}`}
         data-source={source.metadata.id} key={source.id}>
         <div><span className="eyebrow">{source.metadata.topic}</span><h3>{source.metadata.title}</h3></div>
-        <blockquote>{source.text}</blockquote>
+        <blockquote>{source.text.split('\n').map((line, index) => {
+          const excerpt = line.trim()
+          return <span key={index}>{excerpt.length >= 12 && answer.includes(excerpt) ? <mark>{line}</mark> : line}{'\n'}</span>
+        })}</blockquote>
         <a href={source.metadata.url} target="_blank" rel="noreferrer">Official source <ExternalLink size={14} /></a>
         <details><summary>Retrieval details</summary><p>Rank {source.rank} · Cosine {source.similarity.toFixed(3)} · {source.metadata.license}</p></details>
       </article>)}
