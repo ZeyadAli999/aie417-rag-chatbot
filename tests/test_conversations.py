@@ -7,6 +7,7 @@ from fastapi.testclient import TestClient
 import pytest
 
 from labfix.llamacpp import CONTEXT
+from labfix.decision import Decision
 from labfix.routing import route_request
 from labfix.web_api import create_app
 from labfix.web_engine import OUTPUT_TOKENS, WebEngine, build_prompt, checked_answer
@@ -96,6 +97,10 @@ def test_context_budget_sheds_old_history_and_then_low_rank_evidence(monkeypatch
         async def emit(event, payload):
             pass
 
+        async def decide(question, history, emit):
+            return Decision('search', 'Python virtual environments', 'verify', 2), history, None, {}, None
+
+        monkeypatch.setattr(engine, 'decide', decide)
         monkeypatch.setattr(engine, 'tokens', tokenize)
         monkeypatch.setattr(engine, 'complete', complete)
         _, metadata = await engine.reply('Are you sure?', [

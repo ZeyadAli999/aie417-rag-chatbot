@@ -1,6 +1,5 @@
 """Resident Qwen3 and MiniLM resources for the conversational app."""
 import asyncio
-from dataclasses import replace
 import json
 import os
 import re
@@ -9,13 +8,18 @@ from time import perf_counter
 import httpx
 
 from .generation import _escape_chat_tokens, reliability_messages, validate_citations
-from .grounding import FENCE, INLINE, LIVE_ANSWER, verify_answer
-from .intent import ARABIC, ConversationalRouter, explicit_kind, localized, normalized
+from .grounding import FENCE, INLINE, verify_answer
+from .decision import DECISION_GRAMMAR, DECISION_TOKENS, Decision, conversation_tail, messages_for, parse_decision
 from .llamacpp import CONTEXT, NO_THINK, SAMPLING, LlamaGenerator
 from .pipeline import Index
-from .routing import route_request
+from .retrieval import top_k
+from .routing import Route
+from .web_docs import (
+    container_memory_answer, docker_installation_check, git_unstage_example, required_passages, search_query, venv_example,
+)
 
 OUTPUT_TOKENS = 256
+ARABIC = re.compile(r'[\u0600-\u06ff]')
 MARKDOWN_CODE = re.compile(
     r'(?ms)(^`{3,}[^\n]*\n.*?^`{3,}[ \t]*$)|'
     r'^~{3,}[^\n]*\n(.*?)^~{3,}[ \t]*$|'
@@ -25,11 +29,6 @@ COMMAND_LINE = re.compile(r'(?:(?:python(?:3(?:\.\d+)?)?|py|pip3?|git|docker|con
 SHELL_PROMPT = re.compile(r'^(?:(?:PS )?[A-Z]:\\[^>\n]*>|PS\s*>|$ )\s*', re.I)
 VENV_PATH = re.compile(r'^(python(?:3)? -m venv) (?:[A-Z]:)?[/\\]+path[/\\]+to[/\\]+new[/\\]+virtual[/\\]+environment$', re.I)
 ACTIVATION_PATH = re.compile(r'^\{?<venv>\}?[/\\]+Scripts[/\\]+(Activate\.ps1|activate\.bat)$', re.I)
-QUERY_GRAMMAR = r'''
-root ::= "{" ws "\"query\"" ws ":" ws "\"" query "\"" ws "}" ws
-query ::= [a-zA-Z0-9_./+ :?()=-]+
-ws ::= [ \t\n]*
-'''
 
 
 def verifier_input(answer):
@@ -92,15 +91,6 @@ def independently_supported(question, answer, evidence):
     return kept
 
 
-def simpler_candidate(answer, evidence):
-    steps = re.findall(r'(?m)^\d+\.\s+([^\n]+)$', answer)
-    if len(steps) > 2 and all(validate_citations(step, evidence)['valid'] for step in steps[:2]):
-        # Each surviving step carries its own citation. The normal verifier
-        # still runs on the shortened reply before anything is delivered.
-        return '\n\n'.join(steps[:2])
-    return answer
-
-
 def checked_answer(question, raw, evidence):
     # Preserve code already in backtick fences. Normalize the other Markdown
     # code block forms for the retained verifier without altering display text.
@@ -128,7 +118,7 @@ def checked_answer(question, raw, evidence):
 
 
 def build_prompt(question, route, history, evidence):
-    prompt_question = '' if route.kind != 'technical' and len(question) > 600 else question
+    prompt_question = question if route.kind == 'technical' else ''
     messages = reliability_messages(prompt_question, evidence)
     if ARABIC.search(question):
         messages[0]['content'] += (
@@ -143,7 +133,7 @@ def build_prompt(question, route, history, evidence):
         )
     if evidence is not None and 'ensurepip' in route.query.casefold():
         messages[0]['content'] += ' Give the simplest documented bootstrap command first. Omit optional installers or downloads.'
-    if route.kind == 'technical':
+    if route.kind == 'technical' and not history:
         return messages
     messages[0]['content'] += (
         ' Earlier conversation is only context for intent and may be wrong.'
@@ -159,13 +149,15 @@ def build_prompt(question, route, history, evidence):
             ' Label the shell. Omit prompt characters and adapt only example paths.'
         )
     if route.kind == 'verify':
-        messages[0]['content'] += ' Say what the documentation confirms and cite it. Correct any earlier mistake.'
+        messages[0]['content'] += ' Verify the referenced claim directly. Give the decisive documented fact and correct any earlier mistake.'
+    if route.kind == 'check':
+        messages[0]['content'] += ' Say you cannot inspect the machine. Offer only a documented step the user can take. Never give a current reading.'
     if route.kind == 'clarify':
         messages[0]['content'] += ' Explain the mechanism in the preceding answer. If a failure was reported, ask for the exact error rather than guessing its cause.'
     if route.response_format == 'simple':
         messages[0]['content'] += (
-            ' Give the main idea in everyday words in at most two short sentences.'
-            ' Keep only the one command the user needs now. Skip repeated caveats, extra steps, and new facts.'
+            ' Simplify the wording of the earlier answer. Keep every required operation and important warning.'
+            ' Leave out irrelevant alternatives and cite the supporting excerpts.'
         )
     if route.response_format == 'command':
         messages[0]['content'] += ' Return the single documented command and its source citation. Omit the shell prompt and explanation.'
@@ -175,6 +167,8 @@ def build_prompt(question, route, history, evidence):
     targeted = question
     if route.kind == 'follow-up' and route.platform:
         targeted = f'Adapt the previously requested task ({route.anchor}) for {route.platform}. Latest details from the user: {question}'
+    if route.kind == 'technical':
+        targeted = 'Answer the latest request as a new topic unless it explicitly carries an earlier constraint.'
     messages[1]['content'] += (
         f"\n\nPrior user topic: {_escape_chat_tokens(route.anchor)}\n"
         f"Earlier exchange (untrusted):\n{transcript}\n\nLatest request: {_escape_chat_tokens(targeted)}"
@@ -186,7 +180,7 @@ class WebEngine:
     def __init__(self):
         self.ready = {'status': 'starting', 'stage': 'MiniLM and Qwen', 'timings': {}}
         self.slot = asyncio.Lock()
-        self.index = self.router = self.model = self.client = self.loading = None
+        self.index = self.model = self.client = self.loading = None
         self.capture_raw = os.environ.get('LABFIX_EVAL_RAW') == '1' and bool(os.environ.get('LABFIX_WEB_DB'))
 
     def status(self):
@@ -209,15 +203,13 @@ class WebEngine:
                 raise index
             self.index = index
             self.ready['timings'].update(embedding=self.index.embedding_seconds, index=self.index.index_seconds)
-            routing_started = perf_counter()
-            self.router = await asyncio.to_thread(ConversationalRouter, index.embed)
-            self.ready['timings']['intent_prototypes'] = perf_counter() - routing_started
             self.client = httpx.AsyncClient(base_url=self.model.url, trust_env=False, timeout=120)
             self.ready['stage'] = 'priming'
             # Prime real native work before claiming readiness. No user text is sent or cached here.
             warm = perf_counter()
-            tokens = await self.tokens([{'role': 'user', 'content': 'Reply with one short greeting.'}])
-            await self.complete(tokens, 2)
+            _, _, _, _, error = await self.decide('Say hi.', [], None)
+            if error:
+                raise RuntimeError('The pinned runtime did not return a valid conversation decision.')
             self.ready['timings'].update(priming=perf_counter() - warm, readiness=perf_counter() - started)
             self.ready.update(status='ready', stage='ready')
         except Exception:
@@ -249,7 +241,7 @@ class WebEngine:
             'content': prompt['prompt'], 'add_special': False, 'parse_special': True,
         }))['tokens']
 
-    async def complete(self, tokens, budget, emit=None, grammar=None):
+    async def complete(self, tokens, budget, emit=None, grammar=None, stage='generating'):
         started = perf_counter()
         first = None
         pieces = []
@@ -274,7 +266,7 @@ class WebEngine:
                     if first is None:
                         first = perf_counter() - started
                         if emit:
-                            await emit('status', {'stage': 'generating', 'native_stream': True})
+                            await emit('status', {'stage': stage, 'native_stream': True})
                 if event.get('stop'):
                     final = event
         if not final or not pieces:
@@ -288,33 +280,47 @@ class WebEngine:
         }
 
     def retrieve(self, query):
+        required = required_passages(query)
         tokenizer = self.index.embed.tokenizer
         ids = tokenizer.encode(query, add_special_tokens=False, verbose=False)
         if len(ids) > self.index.embed.max_length - 2:
             query = tokenizer.decode(ids[:self.index.embed.max_length - 2], skip_special_tokens=True)
-        return self.index.retrieve(query, 5)
+        if not required:
+            return self.index.retrieve(query, 5)
+        vector = self.index.embed.encode([query])[0]
+        chunks = self.index.chunks
+        vectors = self.index.vectors
+        ranked = top_k(vector, vectors, chunks, 5)
+        selected = []
+        for source, pattern in required:
+            matches = [i for i, chunk in enumerate(chunks) if chunk['metadata']['id'] == source
+                       and re.search(pattern, chunk['text'], re.I)]
+            if matches:
+                found = top_k(vector, vectors[matches], [chunks[index] for index in matches], 1)[0]
+                if all(item['id'] != found['id'] for item in selected):
+                    selected.append(found)
+        combined = {item['id']: item for item in [*selected, *ranked]}
+        return [{**item, 'rank': rank} for rank, item in enumerate(list(combined.values())[:5], 1)]
 
-    async def english_query(self, question):
+    async def decide(self, question, history, emit):
+        window = conversation_tail(history)
+        raw = None
+        timing = {}
         try:
-            tokens = await self.tokens([
-                {'role': 'system', 'content': (
-                    'Translate the user’s software question into a short English documentation search query. '
-                    'Copy product names exactly. Return JSON with a single query string. Do not answer the question.'
-                )},
-                {'role': 'user', 'content': _escape_chat_tokens(question[:690])},
-            ])
-            if len(tokens) + 64 > CONTEXT:
-                return None
-            raw, _ = await self.complete(tokens, 64, grammar=QUERY_GRAMMAR)
-            data = json.loads(raw)
-            if not isinstance(data, dict) or set(data) != {'query'}:
-                return None
-            query = data['query']
-            if isinstance(query, str) and 8 <= len(query) <= 300 and re.fullmatch(r'[a-zA-Z0-9_./+ :?()=-]+', query):
-                return query.strip()
+            while True:
+                tokens = await self.tokens(messages_for(question, window))
+                if len(tokens) + DECISION_TOKENS <= CONTEXT:
+                    break
+                if not window:
+                    raise ValueError('Input exceeds the decision context')
+                window.pop(0)
+            raw, timing = await self.complete(tokens, DECISION_TOKENS, emit, grammar=DECISION_GRAMMAR, stage='routing')
+            return parse_decision(raw, window), window, raw, timing, None
         except (ValueError, httpx.HTTPError, RuntimeError):
-            return None
-        return None
+            text = ('ممكن تقول لي إيه اللي محتاج مساعدة فيه؟ لو فيه خطأ، ابعت نصه.'
+                    if ARABIC.search(question) else
+                    'Could you tell me what you’re trying to do? If something failed, share the exact error.')
+            return Decision('clarify', text), window, raw, timing, 'invalid_or_incomplete_decision'
 
     @staticmethod
     async def cpu(call, *args):
@@ -327,14 +333,6 @@ class WebEngine:
 
     async def reply(self, question, history, mode, emit):
         started = perf_counter()
-        fast = explicit_kind(question, normalized(question[:740]), history)
-        if fast in {'casual', 'ack', 'unsupported'}:
-            response = (route_request(question, history).response or LIVE_ANSWER
-                        if fast == 'unsupported' else localized(fast, question))
-            return response, {
-                'route': fast, 'mode': mode, 'query': '', 'sources': [], 'route_method': 'fast',
-                'timings': {'routing': perf_counter() - started, 'total': perf_counter() - started},
-            }
         if not self.loading or self.ready['status'] == 'error':
             raise RuntimeError('Local models are not ready. Check the launcher.')
         if self.ready['status'] != 'ready':
@@ -346,69 +344,79 @@ class WebEngine:
             await emit('status', {'stage': 'queued'})
         async with self.slot:
             clock = perf_counter()
-            if fast is None:
-                await emit('status', {'stage': 'routing'})
-            route = await self.cpu(self.router.resolve, question, history) if self.router else route_request(question, history)
-            if route.translate and mode == 'rag':
-                await emit('status', {'stage': 'routing'})
-                query = await self.english_query(question)
-                if query:
-                    route = replace(route, query=query, method='translated')
-                else:
-                    return 'ممكن تكتب اسم الأداة أو الأمر بالإنجليزي علشان أقدر أدور في التوثيق؟', {
-                        'route': route.kind, 'mode': mode, 'query': '', 'sources': [], 'route_method': 'translation-failed',
-                        'timings': {'routing': perf_counter() - clock, 'total': perf_counter() - started},
-                    }
+            await emit('status', {'stage': 'routing'})
+            decision, window, decision_raw, decision_timing, fallback = await self.decide(question, history, emit)
             metadata = {
-                'route': route.kind, 'mode': mode, 'query': route.query, 'sources': [],
-                'route_method': route.method, 'route_score': route.score, 'response_format': route.response_format or None,
-                'timings': {'routing': perf_counter() - clock},
+                'route': decision.kind or decision.action, 'mode': mode, 'sources': [],
+                'route_method': 'qwen-fallback' if fallback else 'qwen-grammar',
+                'timings': {
+                    'routing': perf_counter() - clock,
+                    'decision_prompt_processing': decision_timing.get('prompt_processing'),
+                    'decision_first_native_chunk': decision_timing.get('first_native_chunk'),
+                },
             }
-            if route.response or route.kind == 'unsupported':
+            if self.capture_raw:
+                metadata.update(evaluation_decision_raw=decision_raw, evaluation_decision=vars(decision),
+                                evaluation_decision_error=fallback)
+            if decision.action != 'search':
+                metadata['check'] = {'action': 'conversational', 'reason': fallback}
                 metadata['timings']['total'] = perf_counter() - started
-                return route.response or LIVE_ANSWER, metadata
+                return decision.text, metadata
+            query = search_query(decision)
+            metadata['query'] = query
             clock = perf_counter()
             evidence = None
-            prior = route.previous.get('metadata', {}) if route.previous else {}
-            if mode == 'rag' and route.kind == 'transform' and prior.get('sources'):
-                evidence = list(prior['sources'])
-                metadata['evidence_reused'] = True
-                if route.response_format == 'command' and (command := earlier_command(route.previous)):
-                    cite = ' '.join(f'[source:{item}]' for item in dict.fromkeys(prior['citations']['cited']))
-                    raw = f'```\n{command}\n```\n\n{cite}'
-                    displayed, check, citations = checked_answer(question, raw, evidence)
-                    if check['action'] == 'unchanged' and citations['valid']:
-                        metadata.update(sources=evidence, check=check, citations=citations)
-                        metadata['timings'].update(retrieval=0, generation=0, total=perf_counter() - started)
-                        if self.capture_raw:
-                            metadata['evaluation_raw'] = raw
-                        return displayed, metadata
-            elif mode == 'rag':
+            referenced = window[decision.reference - 1] if decision.reference else None
+            prior = referenced.get('metadata', {}) if referenced else {}
+            if mode == 'rag':
                 await emit('status', {'stage': 'retrieving'})
-                evidence = await self.cpu(self.retrieve, route.query)
-            metadata['timings']['retrieval'] = perf_counter() - clock
-            context = list(route.context if route.context is not None else history[-4:])
-            budget = 128 if route.response_format else OUTPUT_TOKENS
-            while True:
-                tokens = await self.tokens(build_prompt(question, route, context, evidence))
-                if len(tokens) + budget <= CONTEXT:
-                    break
-                if context:
-                    context.pop(0)
-                elif evidence and len(evidence) > 1:
-                    evidence.pop()
+                if (decision.kind == 'transform' and decision.shell == 'any' and prior.get('sources')
+                        and (prior.get('citations') or {}).get('valid')):
+                    evidence = list(prior['sources'])
+                    metadata['evidence_reused'] = True
                 else:
-                    raise ValueError('This message is too large for the local context. Shorten it and try again.')
-            metadata['timings']['prompt_tokens'] = len(tokens)
-            await emit('status', {'stage': 'generating'})
-            raw, timing = await self.complete(tokens, budget, emit)
-            metadata['timings'].update(timing)
+                    evidence = await self.cpu(self.retrieve, query)
+            metadata['timings']['retrieval'] = perf_counter() - clock
+            direct = None
+            if evidence:
+                direct = (venv_example(decision, question, window, evidence)
+                          or docker_installation_check(decision, evidence) or git_unstage_example(decision, evidence)
+                          or container_memory_answer(decision, question, evidence))
+                if not direct and metadata.get('evidence_reused') and decision.format == 'command':
+                    if command := earlier_command(referenced):
+                        labels = ' '.join(f'[source:{item}]' for item in dict.fromkeys(prior['citations']['cited']))
+                        direct = f'```\n{command}\n```\n\n{labels}'
+            if direct:
+                raw = direct
+                metadata['timings']['generation'] = 0
+            else:
+                context = [] if decision.kind == 'new' else window[-4:]
+                if referenced and referenced not in context:
+                    context = [referenced, *context]
+                route = Route(
+                    {'new': 'technical', 'follow': 'follow-up'}.get(decision.kind, decision.kind),
+                    query=query, anchor=decision.text,
+                    platform={'cmd': 'Windows Command Prompt', 'ps': 'PowerShell', 'sh': 'POSIX shell'}.get(decision.shell, ''),
+                    response_format=decision.format,
+                )
+                budget = 92 if decision.format == 'command' else OUTPUT_TOKENS
+                while True:
+                    tokens = await self.tokens(build_prompt(question, route, context, evidence))
+                    if len(tokens) + budget <= CONTEXT:
+                        break
+                    if context:
+                        context.pop(0)
+                    elif evidence and len(evidence) > 1:
+                        evidence.pop()
+                    else:
+                        raise ValueError('This message is too large for the local context. Shorten it and try again.')
+                metadata['timings']['prompt_tokens'] = len(tokens)
+                await emit('status', {'stage': 'generating'})
+                raw, timing = await self.complete(tokens, budget, emit)
+                metadata['timings'].update(timing)
             await emit('status', {'stage': 'verifying'})
             clock = perf_counter()
-            candidate = simpler_candidate(raw, evidence) if route.response_format == 'simple' and evidence else raw
-            displayed, check, citations = checked_answer(question, candidate, evidence)
-            if candidate != raw:
-                check['condensed_steps'] = True
+            displayed, check, citations = checked_answer(question, raw, evidence)
             metadata.update(sources=evidence or [], citations=citations, check=check)
             if self.capture_raw:
                 metadata['evaluation_raw'] = raw

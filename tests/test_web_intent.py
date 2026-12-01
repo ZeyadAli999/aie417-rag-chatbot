@@ -3,7 +3,7 @@ import pytest
 
 from labfix.intent import EXAMPLES, ConversationalRouter, current_topic, explicit_kind, normalized
 from labfix.routing import Route
-from labfix.web_engine import build_prompt, checked_answer, earlier_command, simpler_candidate, usable_code
+from labfix.web_engine import build_prompt, checked_answer, earlier_command, usable_code
 
 
 def user(content):
@@ -93,8 +93,6 @@ def test_long_followup_is_present_once_in_the_model_prompt():
     assert prompt[1]['content'].count(question) == 1
 
 
-def test_simple_format_can_omit_independently_cited_optional_steps():
-    evidence = [{'metadata': {'id': 'doc'}}]
-    answer = '1. First [source:doc]\n2. Second [source:doc]\n3. Optional [source:doc]'
-    assert simpler_candidate(answer, evidence) == 'First [source:doc]\n\nSecond [source:doc]'
-    assert simpler_candidate(answer.replace('Second [source:doc]', 'Uncited'), evidence).endswith('Optional [source:doc]')
+def test_simplification_prompt_preserves_required_steps_and_warnings():
+    prompt = build_prompt('Simpler, please', Route('transform', response_format='simple'), [], [])
+    assert 'Keep every required operation and important warning' in prompt[0]['content']
