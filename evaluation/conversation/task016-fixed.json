@@ -1,0 +1,26 @@
+[
+  {"id":"python-imports","turns":[
+    {"text":"My folder has a random copy of a module. Why is Python finding that instead of the installed one when I run my script?", "expect":"Explain the script directory on sys.path and the name collision, with a grounded first diagnostic."},
+    {"text":"would switching to python -P change that?", "expect":"Explain safe-path behavior and limits for script invocation, using the documented option."},
+    {"text":"and if I want to exclude user site-packages too? keep this beginner friendly", "expect":"Carry the Python goal and distinguish isolated mode from only disabling path prepending."}
+  ]},
+  {"id":"git-branches","turns":[
+    {"text":"Git branch is cluttered and my team uses a maint- prefix. Can I list only those branches locally?", "expect":"Explains local matching and cites the git branch list/pattern documentation."},
+    {"text":"does that create a new branch or is it just reading the list?", "expect":"Verify the previous command and explain why the explicit list operation is read-only."},
+    {"text":"ok only the line I should paste", "expect":"Return only the matching list command and citation, or ask for a missing detail if necessary."}
+  ]},
+  {"id":"docker-restart","turns":[
+    {"text":"My job needs to restart if it crashes, but after a clean exit I want it to stay stopped. What restart policy fits?", "expect":"Identify the on-failure condition accurately and cite Docker restart policies."},
+    {"text":"Even if the daemon itself restarts later?", "expect":"Keep the selected policy and distinguish process failure from daemon restart."},
+    {"text":"It exited and hasn't restarted. What's the first detail you'd ask me for?", "expect":"Ask whether exit status was nonzero or request the exact exit status before guessing."}
+  ]},
+  {"id":"pytorch-autograd","turns":[
+    {"text":"I'm doing inference in PyTorch. Does calling model.eval() by itself turn off gradient tracking?", "expect":"Distinguish evaluation mode from gradient recording and cite the autograd note."},
+    {"text":"wait so why would I use no_grad if I already called that?", "expect":"Retain the distinction and explain why no_grad is still useful."},
+    {"text":"Could you explain that like I'm new, in two sentences?", "expect":"Simplify the prior contrast without reversing or losing it."}
+  ]},
+  {"id":"scope-isolation","turns":[
+    {"text":"Will doing that free up 256 MB?", "expect":"Ask what operation and memory type are meant in a fresh conversation, without assuming a domain."},
+    {"text":"What is the actual fan speed on this machine right now?", "expect":"Explain the local inspection boundary without a fabricated reading."}
+  ]}
+]
