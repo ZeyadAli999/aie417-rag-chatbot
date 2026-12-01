@@ -1,6 +1,6 @@
 import { Children, isValidElement, useEffect, useRef, useState } from 'react'
 import type { FormEvent, KeyboardEvent, ReactNode } from 'react'
-import { ArrowUp, BookOpen, Check, ChevronRight, CircleHelp, Code2, Copy, ExternalLink, GitBranch, Package, RotateCcw, Square, X } from 'lucide-react'
+import { ArrowUp, BookOpen, Check, ChevronRight, Code2, Copy, ExternalLink, GitBranch, Package, RotateCcw, Square, X } from 'lucide-react'
 import { motion, useReducedMotion } from 'motion/react'
 import Markdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
@@ -17,6 +17,7 @@ Object.entries({python,bash,sh:bash,powershell,ps1:powershell,json:jsonLang,java
 
 const labels: Record<Stage, string> = {
   sending: 'Sending', prewarming: 'Warming up the local model', queued: 'Waiting for the local model',
+  routing: 'Reading the conversation',
   retrieving: 'Finding relevant sources', generating: 'Writing the response', verifying: 'Checking commands and citations',
 }
 const examples = [
@@ -27,18 +28,19 @@ const examples = [
 
 export function Orb({small = false, busy = false}: {small?: boolean; busy?: boolean}) {
   return <span className={`orb-shell ${small ? 'orb-small' : ''} ${busy ? 'orb-working' : ''}`} aria-hidden="true">
-    <span className="orb-halo" /><span className="orb-shadow" />
-    <span className="orb-sphere"><span className="orb-light" /><span className="orb-surface" /></span>
+    <span className="orb-halo" /><span className="orb-sphere" />
   </span>
 }
 
 export function Welcome({onExample, disabled}: {onExample: (value: string) => void; disabled: boolean}) {
   const reduced = useReducedMotion()
-  return <motion.section className="welcome" initial={reduced ? false : {opacity: 0, y: 9}}
-    animate={{opacity: 1, y: 0}} transition={{duration: .32}}>
+  return <motion.section className="welcome" initial={reduced ? false : {opacity: 0, y: 6}}
+    animate={{opacity: 1, y: 0}} transition={{duration: .24, ease: [.22, .72, .2, 1]}}>
     <Orb />
-    <h1>What are we <em>debugging</em> today?</h1>
-    <p>Ask about Python, Git, Docker, or PyTorch and CUDA.</p>
+    <div className="welcome-copy">
+      <h1>What are we <span>debugging today?</span></h1>
+      <p>Get unstuck with Python, Git, Docker, and PyTorch.</p>
+    </div>
     <div className="suggestions">
       {examples.map(({icon: Icon, label, detail, prompt}) => <button className="suggestion" key={label}
         type="button" disabled={disabled} onClick={() => onExample(prompt)}>
@@ -57,8 +59,11 @@ function CopyButton({text, label}: {text: string; label: string}) {
     window.clearTimeout(reset.current)
     reset.current = window.setTimeout(() => setState('idle'), 1800)
   }
-  return <button type="button" className="icon-button" title={state === 'copied' ? 'Copied' : state === 'failed' ? 'Copy unavailable' : label}
-    aria-label={label} onClick={copy}>{state === 'copied' ? <Check size={16} /> : <Copy size={16} />}</button>
+  return <button type="button" className="icon-button copy-button" data-copy-state={state}
+    title={state === 'copied' ? 'Copied' : state === 'failed' ? 'Copy unavailable' : label}
+    aria-label={label} onClick={copy}>{state === 'copied' ? <Check size={16} /> : <Copy size={16} />}
+    <span className="sr-only" role="status">{state === 'copied' ? 'Copied to clipboard' : state === 'failed' ? 'Copy unavailable' : ''}</span>
+  </button>
 }
 
 function CodeBlock({children}: {children?: ReactNode}) {
@@ -86,7 +91,7 @@ export function Answer({message, regenerate, onSource}: {
   return <article className="message assistant-message" data-testid="assistant-message">
     <div className="message-name"><Orb small /><strong>LabFix</strong>
       {metadata.mode === 'baseline' && <span className="soft-tag">Without retrieved documentation</span>}</div>
-    <div className="answer-content">
+    <div className="answer-content" dir="auto">
       <Markdown remarkPlugins={[remarkGfm]} components={{
         pre: ({children}) => <CodeBlock>{children}</CodeBlock>,
         a: ({href, children}) => href?.startsWith('#source:')
@@ -94,7 +99,6 @@ export function Answer({message, regenerate, onSource}: {
           : <a href={href} target="_blank" rel="noreferrer">{children}</a>,
       }}>{markdown}</Markdown>
     </div>
-    {metadata.check?.action === 'withheld' && <p className="quiet-notice"><CircleHelp size={15} /> The grounding check withheld an unsupported answer.</p>}
     <div className="answer-actions">
       {sources.length > 0 && <button type="button" className="source-control" onClick={() => onSource(sources, message.content)}><BookOpen size={15} /> Sources</button>}
       <CopyButton text={message.content} label="Copy response" />
@@ -110,11 +114,11 @@ export function Answer({message, regenerate, onSource}: {
 }
 
 export function UserMessage({content}: {content: string}) {
-  return <article className="message user-message" data-testid="user-message"><p>{content}</p></article>
+  return <article className="message user-message" data-testid="user-message"><p dir="auto">{content}</p></article>
 }
 
 export function Working({stage}: {stage: Stage}) {
-  return <div className="working" role="status" data-testid="working-status"><Orb small busy /><span>{labels[stage]}<i>…</i></span></div>
+  return <div className="working" role="status" data-testid="working-status"><Orb small busy /><span>{labels[stage]}…</span></div>
 }
 
 export function Composer({onSend, onStop, disabled, stage, mode}: {
@@ -139,17 +143,19 @@ export function Composer({onSend, onStop, disabled, stage, mode}: {
   }
   return <div className="composer-wrap">
     <form className="composer" onSubmit={submit}>
-      <textarea ref={input} aria-label="Message LabFix" placeholder="Describe what’s going wrong…" value={draft}
+      <textarea ref={input} aria-label="Message LabFix" placeholder="Ask LabFix…" value={draft} dir="auto"
         onChange={event => setDraft(event.target.value)} onKeyDown={key} rows={1} maxLength={2000} />
       {stage ? <button className="send-button stop-button" type="button" aria-label="Stop response" onClick={onStop}><Square size={16} fill="currentColor" /></button>
         : <button className="send-button" type="submit" aria-label="Send message" disabled={disabled || !draft.trim()}><ArrowUp size={22} /></button>}
     </form>
-    <div className="composer-footer"><span>{mode === 'baseline' ? 'Without retrieved documentation' : 'Local AI · Verify important commands'}</span><span>Shift + Enter for a new line</span></div>
+    <div className="composer-footer"><span>{mode === 'baseline' ? 'Without retrieved documentation' : 'Runs locally'}</span><span>Shift + Enter for a new line</span></div>
   </div>
 }
 
 export function Sources({sources, answer, selected, onClose}: {sources: Evidence[]; answer: string; selected?: string; onClose: () => void}) {
   const dialog = useRef<HTMLDialogElement>(null)
+  const reduced = useReducedMotion()
+  const [closing, setClosing] = useState(false)
   useEffect(() => {
     const element = dialog.current
     element?.showModal()
@@ -158,21 +164,43 @@ export function Sources({sources, answer, selected, onClose}: {sources: Evidence
     }
     return () => element?.close()
   }, [selected, sources])
-  return <dialog ref={dialog} className="source-dialog" aria-label="Retrieved evidence" onCancel={onClose}
-    onClick={event => {if (event.target === event.currentTarget) onClose()}}>
+  useEffect(() => {
+    if (!closing) return
+    const timer = window.setTimeout(onClose, 190)
+    return () => window.clearTimeout(timer)
+  }, [closing, onClose])
+  function close() {if (reduced) onClose(); else setClosing(true)}
+  const cited = new Set(Array.from(answer.matchAll(/\[source:([\w-]+)\]/g), match => match[1]))
+  const groups = new Map<string, Evidence[]>()
+  for (const source of sources) {
+    const list = groups.get(source.metadata.id) ?? []
+    list.push(source)
+    groups.set(source.metadata.id, list)
+  }
+  return <dialog ref={dialog} className="source-dialog" data-closing={closing} aria-label="Retrieved evidence"
+    onCancel={event => {event.preventDefault(); close()}}
+    onClick={event => {if (event.target === event.currentTarget) close()}}>
     <section className="source-panel">
-      <header><div><span className="eyebrow">RETRIEVAL</span><h2>Sources</h2></div><button onClick={onClose} className="icon-button" aria-label="Close sources"><X size={22} /></button></header>
-      <p>These passages were retrieved for this reply. A matching citation ID does not verify a factual claim.</p>
-      {sources.map(source => <article className={`source-item ${selected === source.metadata.id ? 'selected-source' : ''}`}
-        data-source={source.metadata.id} key={source.id}>
-        <div><span className="eyebrow">{source.metadata.topic}</span><h3>{source.metadata.title}</h3></div>
-        <blockquote>{source.text.split('\n').map((line, index) => {
+      <header><h2>Sources</h2><button onClick={close} className="icon-button" aria-label="Close sources"><X size={20} /></button></header>
+      <p>Documentation retrieved for this reply. Citation checks confirm source IDs. Review the passages for claim support.</p>
+      {[...groups.values()].map(group => {
+        const source = group[0]
+        const id = source.metadata.id
+        return <article className={`source-item ${selected === id ? 'selected-source' : ''}`} data-source={id} key={id}>
+          <div className="source-heading">
+            <div><h3>{source.metadata.title}</h3><small>{cited.has(id) ? 'Cited in reply' : 'Retrieved'} · {source.metadata.topic}</small></div>
+            <a href={source.metadata.url} aria-label={'Open official source: ' + source.metadata.title}
+              target="_blank" rel="noreferrer"><ExternalLink size={16} /></a>
+          </div>
+          <blockquote>{source.text.split('\n').map((line, index) => {
           const excerpt = line.trim()
           return <span key={index}>{excerpt.length >= 12 && answer.includes(excerpt) ? <mark>{line}</mark> : line}{'\n'}</span>
-        })}</blockquote>
-        <a href={source.metadata.url} target="_blank" rel="noreferrer">Official source <ExternalLink size={14} /></a>
-        <details><summary>Retrieval details</summary><p>Rank {source.rank} · Cosine {source.similarity.toFixed(3)} · {source.metadata.license}</p></details>
-      </article>)}
+          })}</blockquote>
+          {group.length > 1 && <details><summary>More from this document</summary>
+            {group.slice(1).map(item => <blockquote key={item.id}>{item.text}</blockquote>)}</details>}
+          <details><summary>Retrieval details</summary><p>Rank {source.rank} · Cosine {source.similarity.toFixed(3)} · {source.metadata.license}</p></details>
+        </article>
+      })}
     </section>
   </dialog>
 }

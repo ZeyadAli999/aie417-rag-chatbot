@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="216" viewBox="0 0 560 216">
+  <rect width="560" height="216" rx="16" fill="#151211"/>
+  <g fill="#bcafa6" font-family="system-ui,sans-serif" font-size="13">
+    <text x="26" y="38">Interlocking LF</text>
+    <text x="26" y="100">Terminal corner</text>
+    <text x="26" y="161">Negative-space frame</text>
+    <text x="242" y="203">16 px</text><text x="335" y="203">24 px</text>
+    <text x="428" y="203">48 px</text>
+  </g>
+  <defs>
+    <path id="lf" d="M5 4v15h9M11 14V5h8M11 10h6" fill="none" stroke="currentColor" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"/>
+    <path id="corner" d="M4 4v15h15M9 10l3 3-3 3M14 16h5" fill="none" stroke="currentColor" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"/>
+    <path id="frame" d="M5 4v15h14v-5M11 15V4h8M11 10h5" fill="none" stroke="currentColor" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"/>
+  </defs>
+  <g color="#f6eee7">
+    <use href="#lf" transform="translate(248 24) scale(.667)"/><use href="#lf" transform="translate(340 20)"/><use href="#lf" transform="translate(425 8) scale(2)"/>
+    <use href="#corner" transform="translate(248 86) scale(.667)"/><use href="#corner" transform="translate(340 82)"/><use href="#corner" transform="translate(425 70) scale(2)"/>
+    <use href="#frame" transform="translate(248 148) scale(.667)"/><use href="#frame" transform="translate(340 144)"/><use href="#frame" transform="translate(425 132) scale(2)"/>
+  </g>
+</svg>

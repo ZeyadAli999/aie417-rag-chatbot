@@ -1,11 +1,11 @@
 export type Mode = 'rag' | 'baseline'
-export type Stage = 'sending' | 'prewarming' | 'queued' | 'retrieving' | 'generating' | 'verifying'
+export type Stage = 'sending' | 'prewarming' | 'queued' | 'routing' | 'retrieving' | 'generating' | 'verifying'
 export type Screen = 'chat' | 'library' | 'evaluation' | 'settings'
 export interface Conversation {id: string; title: string; updated: number}
 export interface SourceMeta {id: string; title: string; topic: string; url: string; license: string; revision: string}
 export interface Evidence {id: string; rank: number; similarity: number; text: string; metadata: SourceMeta}
 export interface Message {
-  id: string; role: 'user' | 'assistant'; content: string; number: number;
+  id: string; role: 'user' | 'assistant'; content: string; number: number; displayKey?: string;
   metadata: {
     route?: string; mode?: Mode; query?: string; sources?: Evidence[];
     timings?: Record<string, number | boolean | null>;
