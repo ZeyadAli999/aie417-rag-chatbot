@@ -91,7 +91,7 @@ def docker_installation_check(decision, evidence):
 
 
 def git_unstage_example(decision, evidence):
-    if decision.kind not in {'new', 'follow', 'check'} or not GIT_UNSTAGE.search(decision.text) or 'git' not in decision.text.casefold():
+    if decision.kind not in {'new', 'follow', 'check', 'verify'} or not GIT_UNSTAGE.search(decision.text) or 'git' not in decision.text.casefold():
         return None
     source = next((item for item in evidence if item['metadata']['id'] == 'git-commit'
                    and 'git restore --staged' in item['text']), None)

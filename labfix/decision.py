@@ -46,6 +46,7 @@ SYSTEM = (
     'if the user expresses doubt. Keep earlier user constraints unless changed. Never include private values in the query. '
     'For small talk, introductions, requests for help without a specific task, and questions about your capabilities, '
     'use a two-item array with "reply" and your actual natural response in the user’s language. '
+    'Use a name only if the actual user supplied it in their conversation. '
     'Use "clarify" and one real question for missing context or a failed attempt with no error. '
     'Use "limit" and a useful next step if you cannot help with a requested external action. '
     'LabFix has indexed Python, Git, Docker and PyTorch docs, and cannot inspect the machine, run commands, open files or accounts, or browse. '
@@ -57,8 +58,8 @@ EXAMPLES = (
     ('User: Can I stop a container?\nAssistant #2: Docker stop sends a termination signal.\nLatest user message:\nFor real?',
      ['search', 'verify', 2, 'docker stop termination signal', 'any', 'normal', '']),
     ('Did the install on this computer succeed?', ['search', 'check', 0, 'check software installation version command', 'any', 'normal', '']),
-    ('User: Is this thing on?\nAssistant #2: I can help with local troubleshooting.\nLatest user message:\nHi, I’m Sam. Mind giving me a hand?',
-     ['reply', 'Hi Sam. Of course. What are you working on?']),
+    ('User: Is this thing on?\nAssistant #2: I can help with local troubleshooting.\nLatest user message:\nI’m new here and could use a hand.',
+     ['reply', 'Welcome! What are you trying to get working?']),
     ('Would you lend me a hand?', ['reply', 'Sure. What do you need help with?']),
 )
 
