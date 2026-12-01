@@ -9,7 +9,7 @@ CHECK_DOCKER = re.compile(r'\bdocker\b', re.I)
 DOCKER_STATE = re.compile(r'\b(?:install\w*|running|daemon|version|cli)\b', re.I)
 MEMORY = re.compile(r'\b(?:ram|memory)\b', re.I)
 MEMORY_OPTION = r'`--memory=?`'
-GIT_UNSTAGE = re.compile(r'\b(?:unstag\w*|staged changes|staged file|git restore --staged)\b', re.I)
+GIT_UNSTAGE = re.compile(r'\b(?:unstag\w*|git restore --staged|(?:undo|remove)\b[^.\n]{0,42}\bstag\w*)\b', re.I)
 
 
 def search_query(decision):

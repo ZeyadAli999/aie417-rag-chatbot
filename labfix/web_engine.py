@@ -1,5 +1,6 @@
 """Resident Qwen3 and MiniLM resources for the conversational app."""
 import asyncio
+from dataclasses import asdict, replace
 import json
 import os
 import re
@@ -9,14 +10,16 @@ import httpx
 
 from .generation import _escape_chat_tokens, reliability_messages, validate_citations
 from .grounding import FENCE, INLINE, verify_answer
-from .decision import DECISION_GRAMMAR, DECISION_TOKENS, Decision, conversation_tail, messages_for, parse_decision
+from .conversation_context import context_rows, continuation, prior_state, same_domain, user_constraints
+from .decision import DECISION_GRAMMAR, DECISION_TOKENS, Decision, DecisionError, messages_for, parse_decision
+from .decision_recovery import resolve_action
 from .llamacpp import CONTEXT, NO_THINK, SAMPLING, LlamaGenerator
 from .pipeline import Index
-from .retrieval import top_k
 from .routing import Route
 from .web_docs import (
-    container_memory_answer, docker_installation_check, git_unstage_example, required_passages, search_query, venv_example,
+    container_memory_answer, docker_installation_check, git_unstage_example, search_query, venv_example,
 )
+from .web_retrieval import ConversationSearch
 
 OUTPUT_TOKENS = 256
 ARABIC = re.compile(r'[\u0600-\u06ff]')
@@ -120,6 +123,16 @@ def checked_answer(question, raw, evidence):
 def build_prompt(question, route, history, evidence):
     prompt_question = question if route.kind == 'technical' else ''
     messages = reliability_messages(prompt_question, evidence)
+    if evidence is not None:
+        messages[0]['content'] += (
+            ' Use the smallest relevant clause from the excerpts as the basis for each claim.'
+            ' Preserve definitions, contrasts, negation, option ownership and the order of columns or steps.'
+            ' State what the cited excerpt actually says. Prefer a short sourced partial answer over a blanket refusal.'
+            ' If asked how a flag or column works, look for the exact definition and quote its decisive clause.'
+            ' Cite with the exact [source:ID] label after the supported text. Never use only an excerpt number.'
+            ' Omit neighboring features the user did not ask about.'
+            ' For first diagnostics choose a reversible observation before changing settings or terminating processes.'
+        )
     if ARABIC.search(question):
         messages[0]['content'] += (
             ' Answer in short, clear Arabic sentences. Use Latin script only for technical names or code.'
@@ -149,7 +162,7 @@ def build_prompt(question, route, history, evidence):
             ' Label the shell. Omit prompt characters and adapt only example paths.'
         )
     if route.kind == 'verify':
-        messages[0]['content'] += ' Verify the referenced claim directly. Give the decisive documented fact and correct any earlier mistake.'
+        messages[0]['content'] += ' Start with yes or no where appropriate and explain why from the documented effect or condition. Correct earlier mistakes. Do not simply repeat a command.'
     if route.kind == 'check':
         messages[0]['content'] += ' Say you cannot inspect the machine. Offer only a documented step the user can take. Never give a current reading.'
     if route.kind == 'clarify':
@@ -162,7 +175,7 @@ def build_prompt(question, route, history, evidence):
     if route.response_format == 'command':
         messages[0]['content'] += ' Return the single documented command and its source citation. Omit the shell prompt and explanation.'
     transcript = '\n'.join(
-        f"{row['role']}: {_escape_chat_tokens(row['content'][:510])}" for row in history[-4:]
+        f"{row['role']}: {_escape_chat_tokens(row['content'])}" for row in history
     )
     targeted = question
     if route.kind == 'follow-up' and route.platform:
@@ -180,7 +193,7 @@ class WebEngine:
     def __init__(self):
         self.ready = {'status': 'starting', 'stage': 'MiniLM and Qwen', 'timings': {}}
         self.slot = asyncio.Lock()
-        self.index = self.model = self.client = self.loading = None
+        self.index = self.search = self.model = self.client = self.loading = None
         self.capture_raw = os.environ.get('LABFIX_EVAL_RAW') == '1' and bool(os.environ.get('LABFIX_WEB_DB'))
 
     def status(self):
@@ -202,6 +215,7 @@ class WebEngine:
             if isinstance(index, Exception):
                 raise index
             self.index = index
+            self.search = await asyncio.to_thread(ConversationSearch, index)
             self.ready['timings'].update(embedding=self.index.embedding_seconds, index=self.index.index_seconds)
             self.client = httpx.AsyncClient(base_url=self.model.url, trust_env=False, timeout=120)
             self.ready['stage'] = 'priming'
@@ -279,48 +293,82 @@ class WebEngine:
             'generated_tokens': timing.get('predicted_n'), 'truncated': final.get('stop_type') == 'limit',
         }
 
-    def retrieve(self, query):
-        required = required_passages(query)
-        tokenizer = self.index.embed.tokenizer
-        ids = tokenizer.encode(query, add_special_tokens=False, verbose=False)
-        if len(ids) > self.index.embed.max_length - 2:
-            query = tokenizer.decode(ids[:self.index.embed.max_length - 2], skip_special_tokens=True)
-        if not required:
-            return self.index.retrieve(query, 5)
-        vector = self.index.embed.encode([query])[0]
-        chunks = self.index.chunks
-        vectors = self.index.vectors
-        ranked = top_k(vector, vectors, chunks, 5)
-        selected = []
-        for source, pattern in required:
-            matches = [i for i, chunk in enumerate(chunks) if chunk['metadata']['id'] == source
-                       and re.search(pattern, chunk['text'], re.I)]
-            if matches:
-                found = top_k(vector, vectors[matches], [chunks[index] for index in matches], 1)[0]
-                if all(item['id'] != found['id'] for item in selected):
-                    selected.append(found)
-        combined = {item['id']: item for item in [*selected, *ranked]}
-        return [{**item, 'rank': rank} for rank, item in enumerate(list(combined.values())[:5], 1)]
+    async def clip(self, text, limit):
+        tokens = (await self.request('/tokenize', {'content': text, 'add_special': False}))['tokens']
+        if len(tokens) <= limit:
+            return text
+        head = (await self.request('/detokenize', {'tokens': tokens[:limit * 2 // 3]}))['content']
+        tail = (await self.request('/detokenize', {'tokens': tokens[-(limit // 3):]}))['content']
+        return head + '\n[…]\n' + tail
+
+    async def compact_row(self, row):
+        command = earlier_command(row) if row['role'] == 'assistant' else None
+        content = await self.clip(row['content'], 200 if command else 260)
+        if command and command not in content:
+            content += '\nPreviously suggested command: `' + command + '`'
+        return {**row, 'content': content}
+
+    async def fit_decision(self, question, history, state, repair):
+        window = context_rows(history, state)
+        attempts = []
+        clipped = False
+        compacted = set()
+        while True:
+            tokens = await self.tokens(messages_for(question, window, state, repair))
+            attempts.append(len(tokens))
+            if len(tokens) + DECISION_TOKENS <= CONTEXT:
+                return tokens, window, attempts
+            victim = next((i for i, row in enumerate(window[:-2])
+                           if row.get('number') != state.answer_number or state.answer_number is None), None)
+            if victim is not None:
+                window.pop(victim)
+                continue
+            remaining = [i for i in range(len(window)) if i not in compacted]
+            if remaining:
+                index = max(remaining, key=lambda i: len(window[i]['content']))
+                compacted.add(index)
+                window[index] = await self.compact_row(window[index])
+            elif not clipped:
+                question = await self.clip(question, 540)
+                state = replace(state, goal=await self.clip(state.goal, 170), failure=await self.clip(state.failure, 140))
+                clipped = True
+            elif len(window) > 1:
+                window.pop(next((i for i, row in enumerate(window) if row.get('number') != state.answer_number), 0))
+            else:
+                raise DecisionError('context_budget')
 
     async def decide(self, question, history, emit):
-        window = conversation_tail(history)
+        state = user_constraints(prior_state(history), question)
+        window = context_rows(history, state)
         raw = None
-        timing = {}
-        try:
-            while True:
-                tokens = await self.tokens(messages_for(question, window))
-                if len(tokens) + DECISION_TOKENS <= CONTEXT:
-                    break
-                if not window:
-                    raise ValueError('Input exceeds the decision context')
-                window.pop(0)
-            raw, timing = await self.complete(tokens, DECISION_TOKENS, emit, grammar=DECISION_GRAMMAR, stage='routing')
-            return parse_decision(raw, window), window, raw, timing, None
-        except (ValueError, httpx.HTTPError, RuntimeError):
-            text = ('ممكن تقول لي إيه اللي محتاج مساعدة فيه؟ لو فيه خطأ، ابعت نصه.'
-                    if ARABIC.search(question) else
-                    'Could you tell me what you’re trying to do? If something failed, share the exact error.')
-            return Decision('clarify', text), window, raw, timing, 'invalid_or_incomplete_decision'
+        timing = {'attempts': [], 'recovery_seconds': 0}
+        first_error = None
+        for repair in (False, True):
+            attempt_started = perf_counter()
+            decision = error = None
+            attempt = {'tokens': [], 'window': []}
+            timing['attempts'].append(attempt)
+            try:
+                tokens, window, counts = await self.fit_decision(question, history, state, repair)
+                attempt.update(tokens=counts, window=[item.get('number') for item in window])
+                raw, details = await self.complete(tokens, DECISION_TOKENS, emit, grammar=DECISION_GRAMMAR, stage='routing')
+                timing.update(details)
+                attempt['raw'] = raw
+                decision = parse_decision(raw, window, strict=True)
+            except DecisionError as exc:
+                error = exc.reason
+                decision = exc.candidate
+            except (ValueError, httpx.HTTPError, RuntimeError):
+                error = 'decision_runtime_error'
+            first_error = first_error or error
+            recovered_at = perf_counter()
+            decision, action = resolve_action(decision, error, question, state, window)
+            timing['recovery_seconds'] += perf_counter() - (attempt_started if repair else recovered_at)
+            attempt.update(validation_error=error, resolution=action)
+            if decision:
+                timing['resolution'] = action
+                return decision, window, raw, timing, first_error
+        return Decision('clarify', 'Which part of the current step should I check?'), window, raw, timing, first_error
 
     @staticmethod
     async def cpu(call, *args):
@@ -346,53 +394,77 @@ class WebEngine:
             clock = perf_counter()
             await emit('status', {'stage': 'routing'})
             decision, window, decision_raw, decision_timing, fallback = await self.decide(question, history, emit)
+            state = user_constraints(prior_state(history), question)
             metadata = {
                 'route': decision.kind or decision.action, 'mode': mode, 'sources': [],
-                'route_method': 'qwen-fallback' if fallback else 'qwen-grammar',
+                'route_method': 'qwen-recovered' if fallback and decision.action == 'search' else 'qwen-fallback' if fallback else 'qwen-grammar',
                 'timings': {
                     'routing': perf_counter() - clock,
+                    'recovery': decision_timing.get('recovery_seconds', 0),
                     'decision_prompt_processing': decision_timing.get('prompt_processing'),
                     'decision_first_native_chunk': decision_timing.get('first_native_chunk'),
                 },
             }
             if self.capture_raw:
                 metadata.update(evaluation_decision_raw=decision_raw, evaluation_decision=vars(decision),
-                                evaluation_decision_error=fallback)
+                                evaluation_decision_error=fallback, evaluation_context=decision_timing.get('attempts', []),
+                                evaluation_recovery=decision_timing.get('resolution'))
             if decision.action != 'search':
                 metadata['check'] = {'action': 'conversational', 'reason': fallback}
+                if decision.action == 'clarify':
+                    state = replace(state, pending=decision.text)
+                metadata['conversation_state'] = asdict(state)
                 metadata['timings']['total'] = perf_counter() - started
                 return decision.text, metadata
             query = search_query(decision)
             metadata['query'] = query
+            same_topic = bool(state.topic and decision.kind != 'new' and same_domain(decision.text, state.topic))
+            if not same_topic:
+                state = replace(state, topic=query, goal=question, answer_number=None, folder=decision.folder, failure='', command='')
+            state = replace(state, pending='', shell=decision.shell if decision.shell != 'any' else state.shell,
+                            folder=decision.folder or state.folder)
             clock = perf_counter()
             evidence = None
             referenced = window[decision.reference - 1] if decision.reference else None
             prior = referenced.get('metadata', {}) if referenced else {}
+            if self.capture_raw:
+                metadata['evaluation_reference'] = referenced.get('number') if referenced else None
             if mode == 'rag':
                 await emit('status', {'stage': 'retrieving'})
                 if (decision.kind == 'transform' and decision.shell == 'any' and prior.get('sources')
                         and (prior.get('citations') or {}).get('valid')):
                     evidence = list(prior['sources'])
                     metadata['evidence_reused'] = True
+                elif self.search:
+                    angle = state.goal + '\n' + question if same_topic and continuation(question, state) else question
+                    evidence, search_trace = await self.cpu(self.search.search, query, angle)
+                    if self.capture_raw:
+                        metadata['evaluation_retrieval'] = search_trace
                 else:
-                    evidence = await self.cpu(self.retrieve, query)
+                    evidence = await self.cpu(self.index.retrieve, query, 5)
+            if self.capture_raw:
+                metadata['evaluation_before_budget'] = list(evidence or [])
             metadata['timings']['retrieval'] = perf_counter() - clock
             direct = None
+            original_question = question
             if evidence:
-                direct = (venv_example(decision, question, window, evidence)
-                          or docker_installation_check(decision, evidence) or git_unstage_example(decision, evidence)
-                          or container_memory_answer(decision, question, evidence))
-                if not direct and metadata.get('evidence_reused') and decision.format == 'command':
-                    if command := earlier_command(referenced):
+                if metadata.get('evidence_reused') and decision.format == 'command':
+                    if command := (state.command or earlier_command(referenced)):
                         labels = ' '.join(f'[source:{item}]' for item in dict.fromkeys(prior['citations']['cited']))
                         direct = f'```\n{command}\n```\n\n{labels}'
+                if not direct:
+                    direct = venv_example(decision, question, window, evidence) or docker_installation_check(decision, evidence)
+                if not direct and decision.kind not in {'verify', 'transform'} and not same_topic:
+                    direct = git_unstage_example(decision, evidence) or container_memory_answer(decision, question, evidence)
             if direct:
                 raw = direct
                 metadata['timings']['generation'] = 0
             else:
-                context = [] if decision.kind == 'new' else window[-4:]
+                context = [] if decision.kind == 'new' else list(window[-3:])
                 if referenced and referenced not in context:
                     context = [referenced, *context]
+                if state.preference and decision.format == 'normal':
+                    context = [{'role': 'user', 'content': 'Previously requested style: ' + state.preference}, *context]
                 route = Route(
                     {'new': 'technical', 'follow': 'follow-up'}.get(decision.kind, decision.kind),
                     query=query, anchor=decision.text,
@@ -400,24 +472,64 @@ class WebEngine:
                     response_format=decision.format,
                 )
                 budget = 92 if decision.format == 'command' else OUTPUT_TOKENS
+                budget_attempts = []
+                clipped = False
                 while True:
                     tokens = await self.tokens(build_prompt(question, route, context, evidence))
+                    budget_attempts.append(len(tokens))
                     if len(tokens) + budget <= CONTEXT:
                         break
-                    if context:
-                        context.pop(0)
+                    victim = next((i for i, row in enumerate(context) if row is not referenced), None)
+                    if victim is not None:
+                        context.pop(victim)
+                    elif referenced and not clipped:
+                        context = [await self.compact_row(referenced)]
+                        referenced = context[0]
+                        clipped = True
                     elif evidence and len(evidence) > 1:
                         evidence.pop()
                     else:
-                        raise ValueError('This message is too large for the local context. Shorten it and try again.')
+                        shorter = await self.clip(question, 380)
+                        if shorter == question:
+                            raise ValueError('This message is too large for the local context. Share the smallest relevant part of the log.')
+                        question = shorter
                 metadata['timings']['prompt_tokens'] = len(tokens)
+                if self.capture_raw:
+                    metadata['evaluation_answer_budget'] = {'attempts': budget_attempts, 'output_tokens': budget,
+                                                           'latest_clipped': question != original_question}
                 await emit('status', {'stage': 'generating'})
                 raw, timing = await self.complete(tokens, budget, emit)
                 metadata['timings'].update(timing)
             await emit('status', {'stage': 'verifying'})
             clock = perf_counter()
-            displayed, check, citations = checked_answer(question, raw, evidence)
+            displayed, check, citations = checked_answer(original_question, raw, evidence)
+            if (not direct and evidence and check['reason'] == 'missing_or_invalid_citations'
+                    and len(decision_timing.get('attempts', [])) <= 1 and evidence[0].get('similarity', 0) > .48):
+                recovery_started = perf_counter()
+                repair_prompt = build_prompt(question, route, context, evidence)
+                repair_prompt[0]['content'] += (
+                    ' Previous draft lacked valid source labels. Select the one or two most relevant sentences from the excerpts.'
+                    ' Answer the core question first, preserving any limitation or negative wording, then attach [source:ID].'
+                    ' Give one documented diagnostic at a time when asked. Avoid process-killing or unrelated configuration.'
+                )
+                repair_tokens = await self.tokens(repair_prompt)
+                if len(repair_tokens) + 112 <= CONTEXT:
+                    await emit('status', {'stage': 'generating'})
+                    repaired, repair_timing = await self.complete(repair_tokens, 112, emit)
+                    await emit('status', {'stage': 'verifying'})
+                    repaired_display, repaired_check, repaired_citations = checked_answer(original_question, repaired, evidence)
+                    if self.capture_raw:
+                        metadata['evaluation_citation_repair'] = {'initial_raw': raw, 'initial_check': check,
+                                                                 'repair_raw': repaired, 'repair_check': repaired_check,
+                                                                 'timing': repair_timing, 'prompt_tokens': len(repair_tokens)}
+                    if repaired_citations['valid']:
+                        raw, displayed, check, citations = repaired, repaired_display, repaired_check, repaired_citations
+                metadata['timings']['recovery'] += perf_counter() - recovery_started
             metadata.update(sources=evidence or [], citations=citations, check=check)
+            if citations and citations['valid'] and (command := earlier_command({'content': displayed})):
+                state = replace(state, command=state.command if decision.kind == 'verify' and state.command else command)
+            metadata['conversation_state'] = asdict(state)
+            metadata['advance_anchor'] = bool(citations and citations['valid'] and decision.format != 'command')
             if self.capture_raw:
                 metadata['evaluation_raw'] = raw
             metadata['timings'].update(verification=perf_counter() - clock, total=perf_counter() - started)

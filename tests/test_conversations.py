@@ -42,14 +42,14 @@ def test_route_resolves_user_topic_only(anchor, message, kind, needle):
         assert not route.query
 
 
-def test_followup_without_prior_topic_and_context_excerpt_limit():
+def test_followup_without_prior_topic_and_prompt_keeps_selected_context():
     assert route_request('Are you sure?', [user('Hello.')]).kind == 'clarification-needed'
     question = 'What about Windows?'
     route = route_request(question, [user('How do I create a Python virtual environment?')])
     history = [user('discard-old')] * 5 + [user('X' * 2000)]
     prompt = build_prompt(question, route, history, [])
-    assert prompt[1]['content'].count('discard-old') == 3
-    assert 'X' * 511 not in prompt[1]['content']
+    assert prompt[1]['content'].count('discard-old') == 5
+    assert 'X' * 2000 in prompt[1]['content']
     assert 'Only numbered excerpts are evidence' in prompt[0]['content']
     assert 'Only numbered excerpts are evidence' not in build_prompt(question, route, history, None)[0]['content']
     previous = route_request('Show the previous command.', [
@@ -78,10 +78,10 @@ def test_context_budget_sheds_old_history_and_then_low_rank_evidence(monkeypatch
         engine = WebEngine()
         engine.loading = asyncio.create_task(asyncio.sleep(0))
         engine.ready['status'] = 'ready'
-        monkeypatch.setattr(engine, 'retrieve', lambda query: [
-            {'text': word, 'metadata': {'id': word}}
-            for word in ('FIRST_EVIDENCE', 'LOW_RANK_EVIDENCE')
-        ])
+        class IndexStub:
+            def retrieve(self, query, count):
+                return [{'text': word, 'metadata': {'id': word}} for word in ('FIRST_EVIDENCE', 'LOW_RANK_EVIDENCE')]
+        engine.index = IndexStub()
         attempts = []
 
         async def tokenize(messages):
@@ -100,7 +100,11 @@ def test_context_budget_sheds_old_history_and_then_low_rank_evidence(monkeypatch
         async def decide(question, history, emit):
             return Decision('search', 'Python virtual environments', 'verify', 2), history, None, {}, None
 
+        async def compact(row):
+            return {**row, 'content': 'COMPACTED_EXCHANGE'}
+
         monkeypatch.setattr(engine, 'decide', decide)
+        monkeypatch.setattr(engine, 'compact_row', compact)
         monkeypatch.setattr(engine, 'tokens', tokenize)
         monkeypatch.setattr(engine, 'complete', complete)
         _, metadata = await engine.reply('Are you sure?', [
@@ -108,6 +112,7 @@ def test_context_budget_sheds_old_history_and_then_low_rank_evidence(monkeypatch
         ], 'rag', emit)
         assert 'OLD_EXCHANGE' in attempts[0] and 'OLD_EXCHANGE' not in attempts[-1]
         assert 'FIRST_EVIDENCE' in attempts[-1] and 'LOW_RANK_EVIDENCE' not in attempts[-1]
+        assert 'COMPACTED_EXCHANGE' in attempts[-1]
         assert [item['text'] for item in metadata['sources']] == ['FIRST_EVIDENCE']
 
     asyncio.run(run())
