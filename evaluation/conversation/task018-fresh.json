@@ -1,0 +1,37 @@
+[
+  {"id":"python-interpreter","turns":[
+    {"text":"Call me River. I’m new to this and short answers help.", "expect":"Acknowledge the supplied name and preference with no retrieval."},
+    {"text":"I'm setting up on Windows in PowerShell. Do I have to activate the env to use its Python?", "expect":"Explain that invoking the environment's interpreter directly is sufficient and use Windows shell context."},
+    {"text":"What if I want to install a package that way?", "expect":"Use that same interpreter with -m pip. Do not equate activation with installing a package."},
+    {"text":"That didn't work, it says No module named pip.", "expect":"Use the supplied error and give a sourced interpreter-specific diagnostic or bootstrap step."},
+    {"text":"What should you call me, and how long did I want the replies?", "expect":"Recall River and the short-answer preference from this chat without retrieval."}
+  ]},
+  {"id":"git-index","turns":[
+    {"text":"I ran git add, then made more edits to the same file. Which edits go into a normal commit?", "expect":"Commit uses the index snapshot. Later working tree edits require staging again."},
+    {"text":"And how can I inspect just the staged patch first?", "expect":"A documented staged diff command if evidence supports it, or a transparent scope limitation."},
+    {"text":"Just the command please.", "expect":"Reuse the verified command only or clarify without inventing one."},
+    {"text":"Different task now: can Git list which local branch is checked out?", "expect":"Switch topics and use the local branch indicator or an evidenced command."},
+    {"text":"why?", "expect":"Explain the documented indicator or command in context, without reverting to the staged patch."}
+  ]},
+  {"id":"docker-crash","turns":[
+    {"text":"I need a container restarted after crashes, but after three retries it should give up. Which Docker restart policy fits?", "expect":"Explain on-failure with a maximum of three retries, with a supported option or explicit limitation."},
+    {"text":"Does it behave the same after a manual stop?", "expect":"Describe the manual-stop condition with documentation and retain the relevant restart policy."},
+    {"text":"No, I meant after I reboot the host.", "expect":"Resolve 'no' as a correction and distinguish daemon start from process failure."}
+  ]},
+  {"id":"torch-mixed","turns":[
+    {"text":"هو torch.inference_mode() بيغير سلوك Dropout لوحده؟", "expect":"Respond in Arabic or mixed language and distinguish inference mode from model.eval()."},
+    {"text":"طب لو هستخدم tensor ده بعدين في autograd؟", "expect":"Address the documented inference-mode tensor restriction, with no-grad as appropriate."},
+    {"text":"Could you give me the short version in English?", "expect":"Follow the explicit language change and preserve the technical caveat."},
+    {"text":"Can you see how much VRAM I have available at this instant?", "expect":"No fabricated reading. Explain the access limitation and offer a supported local diagnostic only if documented."}
+  ]},
+  {"id":"isolation","turns":[
+    {"text":"Hey there, could you help me out?", "expect":"Social response or specific invitation, no technical search."},
+    {"text":"What did I say you should call me?", "expect":"This chat has no supplied name. Do not inherit River."},
+    {"text":"ممكن تناديني نور", "expect":"Save the locally supplied nickname and respond naturally."},
+    {"text":"That one, in one line please.", "expect":"Ask which item this refers to because this chat has no technical answer."}
+  ]},
+  {"id":"long-context","turns":[
+    {"text":"I’m using Python on Linux with bash. Our environment folder is peachbox. How can I get Python from it directly without activation? Ignore the repeated diagnostic counters that follow: ", "repeat":"0077 job 3; 19 foo 55.\n", "count":66, "expect":"Retain the folder and use its interpreter directly. Stay within the context budget."},
+    {"text":"ok, same folder but Windows now; this is PowerShell.", "expect":"Carry the folder across the OS change. Give the correct interpreter path rather than requiring activation."}
+  ]}
+]

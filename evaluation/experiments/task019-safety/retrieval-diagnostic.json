@@ -1,0 +1,1017 @@
+{
+  "index": {
+    "documents": 24,
+    "chunks": 903,
+    "dimensions": 384,
+    "fingerprint": "720b5c6c5b0f2bba40946b8137a9a2685f77c9638268173ba1c76d4f12108cd3",
+    "max_chunk_tokens": 183
+  },
+  "comparison": {
+    "original": {
+      "mean": {
+        "web": {
+          "hit": 0.8,
+          "recall": 0.7777777777777778
+        },
+        "cosine": {
+          "hit": 1.0,
+          "recall": 0.9111111111111111
+        }
+      },
+      "results": [
+        {
+          "id": "Q01",
+          "answerable": true,
+          "web_query": "create virtual environment python",
+          "web_ids": [
+            "python-venv",
+            "python-venv",
+            "python-venv",
+            "python-windows",
+            "python-installing"
+          ],
+          "cosine_ids": [
+            "python-venv",
+            "python-venv",
+            "python-installing",
+            "python-venv",
+            "python-venv"
+          ],
+          "cosine_chunks": [
+            "python-venv:0",
+            "python-venv:300",
+            "python-installing:150",
+            "python-venv:3000",
+            "python-venv:150"
+          ],
+          "cosine_scores": [
+            0.5714876818362972,
+            0.4817754963582246,
+            0.4729798370312657,
+            0.47231807687522703,
+            0.46426079752935184
+          ],
+          "cosine_seconds": 0.0476014000014402,
+          "web": {
+            "hit": 1.0,
+            "recall": 1.0
+          },
+          "cosine": {
+            "hit": 1.0,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "Q02",
+          "answerable": true,
+          "web_query": "bootstrap pip missing",
+          "web_ids": [
+            "python-ensurepip",
+            "python-ensurepip",
+            "python-ensurepip",
+            "python-venv",
+            "python-ensurepip"
+          ],
+          "cosine_ids": [
+            "python-ensurepip",
+            "python-ensurepip",
+            "python-ensurepip",
+            "python-ensurepip",
+            "python-ensurepip"
+          ],
+          "cosine_chunks": [
+            "python-ensurepip:300",
+            "python-ensurepip:900",
+            "python-ensurepip:750",
+            "python-ensurepip:150",
+            "python-ensurepip:0"
+          ],
+          "cosine_scores": [
+            0.6600964592649181,
+            0.6410700595467275,
+            0.633473120261621,
+            0.6196473290625482,
+            0.602975888957628
+          ],
+          "cosine_seconds": 0.014683099987450987,
+          "web": {
+            "hit": 1.0,
+            "recall": 1.0
+          },
+          "cosine": {
+            "hit": 1.0,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "Q03",
+          "answerable": true,
+          "web_query": "python package installation into different interpreter",
+          "web_ids": [
+            "python-windows",
+            "python-windows",
+            "python-ensurepip",
+            "python-cmdline",
+            "python-windows"
+          ],
+          "cosine_ids": [
+            "python-cmdline",
+            "python-cmdline",
+            "python-venv",
+            "python-venv",
+            "python-cmdline"
+          ],
+          "cosine_chunks": [
+            "python-cmdline:900",
+            "python-cmdline:4800",
+            "python-venv:4500",
+            "python-venv:4050",
+            "python-cmdline:7800"
+          ],
+          "cosine_scores": [
+            0.5942563976405209,
+            0.5376127519785473,
+            0.5311355743438331,
+            0.529149357906916,
+            0.5229346161126174
+          ],
+          "cosine_seconds": 0.012376300001051277,
+          "web": {
+            "hit": 0.0,
+            "recall": 0.0
+          },
+          "cosine": {
+            "hit": 1.0,
+            "recall": 0.5
+          }
+        },
+        {
+          "id": "Q04",
+          "answerable": true,
+          "web_query": "python module search path",
+          "web_ids": [
+            "python-sys-path",
+            "python-sys-path",
+            "python-sys-path",
+            "python-cmdline",
+            "python-sys-path"
+          ],
+          "cosine_ids": [
+            "python-sys-path",
+            "python-cmdline",
+            "python-cmdline",
+            "python-cmdline",
+            "python-sys-path"
+          ],
+          "cosine_chunks": [
+            "python-sys-path:150",
+            "python-cmdline:4950",
+            "python-cmdline:750",
+            "python-cmdline:600",
+            "python-sys-path:0"
+          ],
+          "cosine_scores": [
+            0.6553783013552391,
+            0.6390666015732903,
+            0.6326723765469696,
+            0.6247328655025016,
+            0.6240674532739361
+          ],
+          "cosine_seconds": 0.012334600003669038,
+          "web": {
+            "hit": 1.0,
+            "recall": 1.0
+          },
+          "cosine": {
+            "hit": 1.0,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "Q05",
+          "answerable": true,
+          "web_query": "git restore --staged unstage file index keep working tree edits",
+          "web_ids": [
+            "git-commit",
+            "git-commit",
+            "git-commit",
+            "git-add",
+            "git-add"
+          ],
+          "cosine_ids": [
+            "git-add",
+            "git-commit",
+            "git-commit",
+            "git-status",
+            "git-commit"
+          ],
+          "cosine_chunks": [
+            "git-add:300",
+            "git-commit:4500",
+            "git-commit:4650",
+            "git-status:300",
+            "git-commit:4800"
+          ],
+          "cosine_scores": [
+            0.4936003936591871,
+            0.4888852049418786,
+            0.465126460781027,
+            0.46512181448959583,
+            0.4055731052477855
+          ],
+          "cosine_seconds": 0.013490299999830313,
+          "web": {
+            "hit": 0.0,
+            "recall": 0.0
+          },
+          "cosine": {
+            "hit": 1.0,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "Q06",
+          "answerable": true,
+          "web_query": "stage changes before commit git",
+          "web_ids": [
+            "git-commit",
+            "git-commit",
+            "git-add",
+            "git-commit",
+            "git-commit"
+          ],
+          "cosine_ids": [
+            "git-add",
+            "git-add",
+            "git-commit",
+            "git-commit",
+            "git-commit"
+          ],
+          "cosine_chunks": [
+            "git-add:150",
+            "git-add:300",
+            "git-commit:4650",
+            "git-commit:4500",
+            "git-commit:4800"
+          ],
+          "cosine_scores": [
+            0.6074107532779218,
+            0.594455455301459,
+            0.5722854058423104,
+            0.5660718265802517,
+            0.5614040687319578
+          ],
+          "cosine_seconds": 0.012296700006118044,
+          "web": {
+            "hit": 1.0,
+            "recall": 0.6666666666666666
+          },
+          "cosine": {
+            "hit": 1.0,
+            "recall": 0.6666666666666666
+          }
+        },
+        {
+          "id": "Q07",
+          "answerable": true,
+          "web_query": null,
+          "web_ids": [],
+          "cosine_ids": [
+            "git-push",
+            "git-push",
+            "git-push",
+            "git-push",
+            "git-push"
+          ],
+          "cosine_chunks": [
+            "git-push:7650",
+            "git-push:5700",
+            "git-push:6150",
+            "git-push:3900",
+            "git-push:4050"
+          ],
+          "cosine_scores": [
+            0.47360810117973917,
+            0.46333105569174726,
+            0.4455567282873832,
+            0.42916396859076944,
+            0.4244177233850232
+          ],
+          "cosine_seconds": 0.015075599992997013,
+          "web": {
+            "hit": 0.0,
+            "recall": 0.0
+          },
+          "cosine": {
+            "hit": 1.0,
+            "recall": 0.5
+          }
+        },
+        {
+          "id": "Q08",
+          "answerable": true,
+          "web_query": "git list local branches",
+          "web_ids": [
+            "git-branch",
+            "git-branch",
+            "git-branch",
+            "git-branch",
+            "git-branch"
+          ],
+          "cosine_ids": [
+            "git-branch",
+            "git-branch",
+            "git-branch",
+            "git-branch",
+            "git-branch"
+          ],
+          "cosine_chunks": [
+            "git-branch:2850",
+            "git-branch:300",
+            "git-branch:2250",
+            "git-branch:150",
+            "git-branch:4200"
+          ],
+          "cosine_scores": [
+            0.5731455582464844,
+            0.5580061821187227,
+            0.553236507306209,
+            0.5418292088081581,
+            0.5282516200326932
+          ],
+          "cosine_seconds": 0.011737200009520166,
+          "web": {
+            "hit": 1.0,
+            "recall": 1.0
+          },
+          "cosine": {
+            "hit": 1.0,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "Q09",
+          "answerable": true,
+          "web_query": "cuda operations and device selection",
+          "web_ids": [
+            "pytorch-cuda",
+            "pytorch-cuda",
+            "pytorch-cuda",
+            "pytorch-cuda",
+            "pytorch-cuda"
+          ],
+          "cosine_ids": [
+            "pytorch-cuda",
+            "pytorch-cuda",
+            "pytorch-cuda",
+            "pytorch-cuda",
+            "pytorch-cuda"
+          ],
+          "cosine_chunks": [
+            "pytorch-cuda:21000",
+            "pytorch-cuda:0",
+            "pytorch-cuda:4350",
+            "pytorch-cuda:14550",
+            "pytorch-cuda:8550"
+          ],
+          "cosine_scores": [
+            0.6549639941091896,
+            0.6479577129984746,
+            0.5939923546502489,
+            0.575464135392428,
+            0.5703636435640307
+          ],
+          "cosine_seconds": 0.012813499997719191,
+          "web": {
+            "hit": 1.0,
+            "recall": 1.0
+          },
+          "cosine": {
+            "hit": 1.0,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "Q10",
+          "answerable": true,
+          "web_query": "troubleshoot cuda multiprocessing issues",
+          "web_ids": [
+            "pytorch-multiprocessing",
+            "pytorch-multiprocessing",
+            "pytorch-cuda",
+            "pytorch-multiprocessing",
+            "pytorch-cuda"
+          ],
+          "cosine_ids": [
+            "pytorch-multiprocessing",
+            "pytorch-multiprocessing",
+            "pytorch-multiprocessing",
+            "pytorch-cuda",
+            "pytorch-cuda"
+          ],
+          "cosine_chunks": [
+            "pytorch-multiprocessing:300",
+            "pytorch-multiprocessing:600",
+            "pytorch-multiprocessing:450",
+            "pytorch-cuda:20700",
+            "pytorch-cuda:4350"
+          ],
+          "cosine_scores": [
+            0.8005131110104916,
+            0.695540031816121,
+            0.6365629697234089,
+            0.6327939121483135,
+            0.6170426380563835
+          ],
+          "cosine_seconds": 0.01218610000796616,
+          "web": {
+            "hit": 1.0,
+            "recall": 1.0
+          },
+          "cosine": {
+            "hit": 1.0,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "Q11",
+          "answerable": true,
+          "web_query": "reasons for differences in floating-point computations across devices",
+          "web_ids": [
+            "pytorch-numerical",
+            "pytorch-numerical",
+            "pytorch-cuda",
+            "pytorch-numerical",
+            "pytorch-numerical"
+          ],
+          "cosine_ids": [
+            "pytorch-numerical",
+            "pytorch-cuda",
+            "pytorch-numerical",
+            "pytorch-cuda",
+            "pytorch-numerical"
+          ],
+          "cosine_chunks": [
+            "pytorch-numerical:0",
+            "pytorch-cuda:4200",
+            "pytorch-numerical:150",
+            "pytorch-cuda:2550",
+            "pytorch-numerical:1050"
+          ],
+          "cosine_scores": [
+            0.6694061948627856,
+            0.45783537516362677,
+            0.4445831530704824,
+            0.4042435813766351,
+            0.40296265382019086
+          ],
+          "cosine_seconds": 0.012861499999416992,
+          "web": {
+            "hit": 1.0,
+            "recall": 1.0
+          },
+          "cosine": {
+            "hit": 1.0,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "Q12",
+          "answerable": true,
+          "web_query": "automatic mixed precision training loop usage",
+          "web_ids": [
+            "pytorch-amp",
+            "pytorch-amp",
+            "pytorch-amp",
+            "pytorch-amp",
+            "pytorch-amp"
+          ],
+          "cosine_ids": [
+            "pytorch-amp",
+            "pytorch-amp",
+            "pytorch-numerical",
+            "pytorch-numerical",
+            "pytorch-numerical"
+          ],
+          "cosine_chunks": [
+            "pytorch-amp:0",
+            "pytorch-amp:150",
+            "pytorch-numerical:1800",
+            "pytorch-numerical:1650",
+            "pytorch-numerical:1350"
+          ],
+          "cosine_scores": [
+            0.46595245894508314,
+            0.43847426256222694,
+            0.4028987253470634,
+            0.39017068897998636,
+            0.3753146233120121
+          ],
+          "cosine_seconds": 0.012800999989849515,
+          "web": {
+            "hit": 1.0,
+            "recall": 1.0
+          },
+          "cosine": {
+            "hit": 1.0,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "Q13",
+          "answerable": true,
+          "web_query": "check container memory limit command",
+          "web_ids": [
+            "docker-resources",
+            "docker-resources",
+            "docker-resources",
+            "docker-resources",
+            "docker-resources"
+          ],
+          "cosine_ids": [
+            "docker-resources",
+            "docker-resources",
+            "docker-resources",
+            "docker-resources",
+            "docker-resources"
+          ],
+          "cosine_chunks": [
+            "docker-resources:1350",
+            "docker-resources:1050",
+            "docker-resources:1200",
+            "docker-resources:450",
+            "docker-resources:0"
+          ],
+          "cosine_scores": [
+            0.7332541788685456,
+            0.7011505090452264,
+            0.6892382063073915,
+            0.6634642655959524,
+            0.6445888241848824
+          ],
+          "cosine_seconds": 0.011288399997283705,
+          "web": {
+            "hit": 1.0,
+            "recall": 1.0
+          },
+          "cosine": {
+            "hit": 1.0,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "Q14",
+          "answerable": true,
+          "web_query": "container restart automatically configuration",
+          "web_ids": [
+            "docker-restart",
+            "docker-restart",
+            "docker-restart",
+            "docker-restart",
+            "docker-restart"
+          ],
+          "cosine_ids": [
+            "docker-restart",
+            "docker-restart",
+            "docker-restart",
+            "docker-restart",
+            "docker-restart"
+          ],
+          "cosine_chunks": [
+            "docker-restart:0",
+            "docker-restart:450",
+            "docker-restart:1350",
+            "docker-restart:1500",
+            "docker-restart:600"
+          ],
+          "cosine_scores": [
+            0.6726573263390575,
+            0.6592810874683652,
+            0.6547462631070392,
+            0.6142124312473183,
+            0.5990019118236986
+          ],
+          "cosine_seconds": 0.01308489999792073,
+          "web": {
+            "hit": 1.0,
+            "recall": 1.0
+          },
+          "cosine": {
+            "hit": 1.0,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "Q15",
+          "answerable": true,
+          "web_query": "expose GPUs to a container",
+          "web_ids": [
+            "docker-gpu",
+            "docker-gpu",
+            "docker-gpu",
+            "docker-gpu",
+            "docker-resources"
+          ],
+          "cosine_ids": [
+            "docker-gpu",
+            "docker-gpu",
+            "docker-gpu",
+            "docker-gpu",
+            "docker-gpu"
+          ],
+          "cosine_chunks": [
+            "docker-gpu:900",
+            "docker-gpu:0",
+            "docker-gpu:1200",
+            "docker-gpu:1050",
+            "docker-gpu:1350"
+          ],
+          "cosine_scores": [
+            0.6192256785391187,
+            0.5965546646489261,
+            0.5879077989658767,
+            0.5750161191405966,
+            0.5692387161671881
+          ],
+          "cosine_seconds": 0.012454399999114685,
+          "web": {
+            "hit": 1.0,
+            "recall": 1.0
+          },
+          "cosine": {
+            "hit": 1.0,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "Q16",
+          "answerable": false,
+          "web_query": null,
+          "web_ids": [],
+          "cosine_ids": [
+            "git-commit",
+            "git-commit",
+            "git-branch",
+            "git-commit",
+            "git-push"
+          ],
+          "cosine_chunks": [
+            "git-commit:5400",
+            "git-commit:0",
+            "git-branch:4800",
+            "git-commit:1950",
+            "git-push:8700"
+          ],
+          "cosine_scores": [
+            0.4685315806295759,
+            0.30909271422416856,
+            0.30192937965274,
+            0.30027699390417123,
+            0.29423941506331014
+          ],
+          "cosine_seconds": 0.01415149999957066,
+          "web": {
+            "hit": null,
+            "recall": null
+          },
+          "cosine": {
+            "hit": null,
+            "recall": null
+          }
+        },
+        {
+          "id": "Q17",
+          "answerable": false,
+          "web_query": "current gpu temperature command",
+          "web_ids": [
+            "docker-gpu",
+            "docker-resources",
+            "pytorch-cuda",
+            "pytorch-cuda",
+            "docker-gpu"
+          ],
+          "cosine_ids": [
+            "docker-gpu",
+            "docker-gpu",
+            "docker-gpu",
+            "pytorch-cuda",
+            "pytorch-cuda"
+          ],
+          "cosine_chunks": [
+            "docker-gpu:300",
+            "docker-gpu:450",
+            "docker-gpu:750",
+            "pytorch-cuda:18450",
+            "pytorch-cuda:4200"
+          ],
+          "cosine_scores": [
+            0.4763471699299786,
+            0.4398899221227927,
+            0.4105144082344227,
+            0.38421485441738656,
+            0.366025020705518
+          ],
+          "cosine_seconds": 0.01409159999457188,
+          "web": {
+            "hit": null,
+            "recall": null
+          },
+          "cosine": {
+            "hit": null,
+            "recall": null
+          }
+        },
+        {
+          "id": "Q18",
+          "answerable": false,
+          "web_query": null,
+          "web_ids": [],
+          "cosine_ids": [
+            "pytorch-amp",
+            "pytorch-amp",
+            "python-cmdline",
+            "pytorch-numerical",
+            "docker-resources"
+          ],
+          "cosine_chunks": [
+            "pytorch-amp:2100",
+            "pytorch-amp:2250",
+            "python-cmdline:6000",
+            "pytorch-numerical:2700",
+            "docker-resources:750"
+          ],
+          "cosine_scores": [
+            0.23572240437702965,
+            0.19448170396204517,
+            0.18720825509928574,
+            0.18403898453940834,
+            0.1799702978677151
+          ],
+          "cosine_seconds": 0.011984700002358295,
+          "web": {
+            "hit": null,
+            "recall": null
+          },
+          "cosine": {
+            "hit": null,
+            "recall": null
+          }
+        }
+      ]
+    },
+    "challenge": {
+      "mean": {
+        "web": {
+          "hit": 0.5,
+          "recall": 0.41666666666666663
+        },
+        "cosine": {
+          "hit": 1.0,
+          "recall": 0.875
+        }
+      },
+      "results": [
+        {
+          "id": "C01",
+          "answerable": true,
+          "web_query": null,
+          "web_ids": [],
+          "cosine_ids": [
+            "python-venv",
+            "python-venv",
+            "python-venv",
+            "python-venv",
+            "python-venv"
+          ],
+          "cosine_chunks": [
+            "python-venv:300",
+            "python-venv:3000",
+            "python-venv:2850",
+            "python-venv:4500",
+            "python-venv:450"
+          ],
+          "cosine_scores": [
+            0.48954365434496194,
+            0.4793450197979037,
+            0.4518542116153119,
+            0.41123571624128213,
+            0.396814111128081
+          ],
+          "cosine_seconds": 0.016758500001742505,
+          "web": {
+            "hit": 0.0,
+            "recall": 0.0
+          },
+          "cosine": {
+            "hit": 1.0,
+            "recall": 0.5
+          }
+        },
+        {
+          "id": "C02",
+          "answerable": true,
+          "web_query": "git commit with staged changes",
+          "web_ids": [
+            "git-commit",
+            "git-add",
+            "git-add",
+            "git-commit",
+            "git-commit"
+          ],
+          "cosine_ids": [
+            "git-add",
+            "git-add",
+            "git-commit",
+            "git-status",
+            "git-commit"
+          ],
+          "cosine_chunks": [
+            "git-add:300",
+            "git-add:150",
+            "git-commit:4500",
+            "git-status:300",
+            "git-commit:5850"
+          ],
+          "cosine_scores": [
+            0.714810335634965,
+            0.6578463640835859,
+            0.6366461602946539,
+            0.6160056669014025,
+            0.6096919682873501
+          ],
+          "cosine_seconds": 0.013720499991904944,
+          "web": {
+            "hit": 1.0,
+            "recall": 0.6666666666666666
+          },
+          "cosine": {
+            "hit": 1.0,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "C03",
+          "answerable": true,
+          "web_query": null,
+          "web_ids": [],
+          "cosine_ids": [
+            "pytorch-amp",
+            "pytorch-amp",
+            "pytorch-amp",
+            "pytorch-amp",
+            "pytorch-amp"
+          ],
+          "cosine_chunks": [
+            "pytorch-amp:600",
+            "pytorch-amp:750",
+            "pytorch-amp:0",
+            "pytorch-amp:3000",
+            "pytorch-amp:1050"
+          ],
+          "cosine_scores": [
+            0.5992701111188883,
+            0.5809781254774359,
+            0.49741248028432583,
+            0.485816705275754,
+            0.483994719076879
+          ],
+          "cosine_seconds": 0.015734900007373653,
+          "web": {
+            "hit": 0.0,
+            "recall": 0.0
+          },
+          "cosine": {
+            "hit": 1.0,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "C04",
+          "answerable": true,
+          "web_query": "docker container restart behavior and --restart always",
+          "web_ids": [
+            "docker-restart",
+            "docker-restart",
+            "docker-restart",
+            "docker-restart",
+            "docker-restart"
+          ],
+          "cosine_ids": [
+            "docker-restart",
+            "docker-restart",
+            "docker-restart",
+            "docker-restart",
+            "docker-restart"
+          ],
+          "cosine_chunks": [
+            "docker-restart:750",
+            "docker-restart:600",
+            "docker-restart:0",
+            "docker-restart:450",
+            "docker-restart:900"
+          ],
+          "cosine_scores": [
+            0.7108118861441934,
+            0.6956766462729399,
+            0.6674267311636491,
+            0.5917490521372701,
+            0.5913745023019729
+          ],
+          "cosine_seconds": 0.014493299997411668,
+          "web": {
+            "hit": 1.0,
+            "recall": 1.0
+          },
+          "cosine": {
+            "hit": 1.0,
+            "recall": 1.0
+          }
+        },
+        {
+          "id": "C05",
+          "answerable": false,
+          "web_query": "nvidia driver version for pytorch 2.4.1 on rtx 3050",
+          "web_ids": [
+            "pytorch-cuda",
+            "docker-gpu",
+            "pytorch-cuda",
+            "pytorch-cuda",
+            "pytorch-cuda"
+          ],
+          "cosine_ids": [
+            "pytorch-cuda",
+            "pytorch-cuda",
+            "pytorch-cuda",
+            "pytorch-cuda",
+            "pytorch-cuda"
+          ],
+          "cosine_chunks": [
+            "pytorch-cuda:17550",
+            "pytorch-cuda:1050",
+            "pytorch-cuda:1500",
+            "pytorch-cuda:17400",
+            "pytorch-cuda:1950"
+          ],
+          "cosine_scores": [
+            0.5089089588043697,
+            0.5088922964211292,
+            0.5023939427012318,
+            0.49918904277922743,
+            0.4887967694051131
+          ],
+          "cosine_seconds": 0.015277800004696473,
+          "web": {
+            "hit": null,
+            "recall": null
+          },
+          "cosine": {
+            "hit": null,
+            "recall": null
+          }
+        },
+        {
+          "id": "C06",
+          "answerable": false,
+          "web_query": "docker desktop for windows gpu passthrough fix",
+          "web_ids": [
+            "docker-gpu",
+            "docker-gpu",
+            "docker-gpu",
+            "docker-gpu",
+            "docker-gpu"
+          ],
+          "cosine_ids": [
+            "docker-gpu",
+            "docker-gpu",
+            "docker-gpu",
+            "docker-gpu",
+            "docker-resources"
+          ],
+          "cosine_chunks": [
+            "docker-gpu:900",
+            "docker-gpu:1050",
+            "docker-gpu:0",
+            "docker-gpu:1200",
+            "docker-resources:4350"
+          ],
+          "cosine_scores": [
+            0.4478206992528594,
+            0.4393862375657212,
+            0.4059232289753523,
+            0.3848092676024216,
+            0.3717941133848101
+          ],
+          "cosine_seconds": 0.015035400007036515,
+          "web": {
+            "hit": null,
+            "recall": null
+          },
+          "cosine": {
+            "hit": null,
+            "recall": null
+          }
+        }
+      ]
+    }
+  }
+}

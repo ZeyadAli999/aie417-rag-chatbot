@@ -1,0 +1,2460 @@
+{
+  "label": "task015-05504f1",
+  "cases": [
+    {
+      "id": "shell-and-path",
+      "turns": [
+        {
+          "text": "Maya here. Brain's fried after lab, mind giving me a hand?",
+          "expect": "Welcome Maya naturally and ask what she needs without a lookup.",
+          "events": [
+            {
+              "event": "accepted",
+              "stage": null,
+              "native_stream": null,
+              "seconds": 0.014591699989978224
+            },
+            {
+              "event": "status",
+              "stage": "routing",
+              "native_stream": null,
+              "seconds": 0.01464349999150727
+            },
+            {
+              "event": "status",
+              "stage": "routing",
+              "native_stream": true,
+              "seconds": 1.228208899992751
+            },
+            {
+              "event": "final",
+              "stage": null,
+              "native_stream": null,
+              "seconds": 2.244507600000361
+            }
+          ],
+          "answer": "Of course, Maya! Let's see what's going on. What's the issue you're facing?",
+          "metadata": {
+            "route": "reply",
+            "mode": "rag",
+            "sources": [],
+            "route_method": "qwen-grammar",
+            "timings": {
+              "routing": 2.2240115000022342,
+              "decision_prompt_processing": 1.152914,
+              "decision_first_native_chunk": 1.2059882000030484,
+              "total": 2.224021600006381
+            },
+            "evaluation_decision_raw": "[\"reply\",\"Of course, Maya! Let's see what's going on. What's the issue you're facing?\"]",
+            "evaluation_decision": {
+              "action": "reply",
+              "text": "Of course, Maya! Let's see what's going on. What's the issue you're facing?",
+              "kind": "",
+              "reference": 0,
+              "shell": "any",
+              "format": "normal",
+              "folder": ""
+            },
+            "evaluation_decision_error": null,
+            "check": {
+              "action": "conversational",
+              "reason": null
+            }
+          }
+        },
+        {
+          "text": "I'm setting up a fresh Python venv called sandbox on Windows. I'm using cmd.exe. What do I type?",
+          "expect": "Documented creation and Command Prompt activation with the same sandbox directory.",
+          "events": [
+            {
+              "event": "accepted",
+              "stage": null,
+              "native_stream": null,
+              "seconds": 0.009771099998033606
+            },
+            {
+              "event": "status",
+              "stage": "routing",
+              "native_stream": null,
+              "seconds": 0.009801699998206459
+            },
+            {
+              "event": "status",
+              "stage": "routing",
+              "native_stream": true,
+              "seconds": 1.157400600000983
+            },
+            {
+              "event": "status",
+              "stage": "retrieving",
+              "native_stream": null,
+              "seconds": 2.0534929999994347
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "native_stream": null,
+              "seconds": 2.0796120000013616
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "native_stream": true,
+              "seconds": 3.495568700003787
+            },
+            {
+              "event": "status",
+              "stage": "verifying",
+              "native_stream": null,
+              "seconds": 6.828431999994791
+            },
+            {
+              "event": "final",
+              "stage": null,
+              "native_stream": null,
+              "seconds": 6.828570600002422
+            }
+          ],
+          "answer": "To set up a fresh Python virtual environment called `sandbox` on Windows using `cmd.exe`, you can use the following steps:\n\n1. Create the virtual environment using `python -m venv sandbox` [source:python-venv].\n2. Activate the virtual environment by running `.\\sandbox\\Scripts\\activate.bat` [source:python-venv].",
+          "metadata": {
+            "route": "new",
+            "mode": "rag",
+            "sources": [
+              {
+                "id": "python-venv:2400",
+                "text": "| `C:\\\\> {<venv>}\\\\Scripts\\\\activate.bat`    |\n|             +------------+--------------------------------------------------+\n|             | PowerShell | `PS C:\\\\> {<venv>}\\\\Scripts\\\\Activate.ps1` |\n+-------------+------------+--------------------------------",
+                "metadata": {
+                  "id": "python-venv",
+                  "title": "Virtual environments",
+                  "topic": "python",
+                  "url": "https://github.com/python/cpython/blob/40533a46d2dcef742cd56d6e4098da23c813a518/Doc/library/venv.rst",
+                  "revision": "40533a46d2dcef742cd56d6e4098da23c813a518",
+                  "license": "PSF-2.0",
+                  "license_path": "knowledge/LICENSES/python.txt",
+                  "path": "knowledge/documents/python-venv.rst",
+                  "sha256": "4b7bd1a665aca29bb883d944bbadf5ffcccfe37cca958184f1d8903a1062bca1"
+                },
+                "rank": 1,
+                "similarity": 0.5831334413222176
+              },
+              {
+                "id": "python-venv:2250",
+                "text": "--------------------------------------+\n|             | pwsh       | `$ {<venv>}/bin/Activate.ps1`              |\n+-------------+------------+--------------------------------------------------+\n| Windows     | cmd.exe    | `C:\\\\> {<venv>}\\\\Scripts\\\\activate.bat`    |\n|             +----",
+                "metadata": {
+                  "id": "python-venv",
+                  "title": "Virtual environments",
+                  "topic": "python",
+                  "url": "https://github.com/python/cpython/blob/40533a46d2dcef742cd56d6e4098da23c813a518/Doc/library/venv.rst",
+                  "revision": "40533a46d2dcef742cd56d6e4098da23c813a518",
+                  "license": "PSF-2.0",
+                  "license_path": "knowledge/LICENSES/python.txt",
+                  "path": "knowledge/documents/python-venv.rst",
+                  "sha256": "4b7bd1a665aca29bb883d944bbadf5ffcccfe37cca958184f1d8903a1062bca1"
+                },
+                "rank": 2,
+                "similarity": 0.6042878170111285
+              },
+              {
+                "id": "python-venv:750",
+                "text": ".\n\ndeprecated-removed: 3.6 3.8\n   `pyvenv` was the recommended tool for creating virtual environments\n   for Python 3.3 and 3.4, and replaced in 3.5 by executing ``venv`` directly.\n\nOn Windows, invoke the ``venv`` command as follows:\n\n\n\n   PS> python -m venv C:\\path\\to\\new\\virtual\\environment\n\nThe command, if run with ``-h``, will show the available options::\n\n   usage: venv [-h] [--system-site-packages] [--symlinks | --copies] [--clear]\n               [--upgrade] [--without-pip] [--prompt PROMPT] [--upgrade-deps]\n               ENV_DIR [ENV",
+                "metadata": {
+                  "id": "python-venv",
+                  "title": "Virtual environments",
+                  "topic": "python",
+                  "url": "https://github.com/python/cpython/blob/40533a46d2dcef742cd56d6e4098da23c813a518/Doc/library/venv.rst",
+                  "revision": "40533a46d2dcef742cd56d6e4098da23c813a518",
+                  "license": "PSF-2.0",
+                  "license_path": "knowledge/LICENSES/python.txt",
+                  "path": "knowledge/documents/python-venv.rst",
+                  "sha256": "4b7bd1a665aca29bb883d944bbadf5ffcccfe37cca958184f1d8903a1062bca1"
+                },
+                "rank": 3,
+                "similarity": 0.5917669611427231
+              },
+              {
+                "id": "python-windows:6300",
+                "text": "`python.exe`` (where ``3.x`` is the specific version you want to launch,\nsuch as |version|). Open \"Manage App Execution Aliases\" through Start to\nselect which version of Python is associated with each command. It is\nrecommended to make sure that ``pip`` and ``idle`` are consistent with\nwhichever version of ``python`` is selected.\n\nVirtual environments can be created with ``python -m venv`` and activated\nand used as normal.\n\nIf you have installed another version of Python and added it to your\n``PATH`` variable, it will be available as ``python.exe`` rather than the\none from the Microsoft Store. To access the new installation, use\n``python3.exe`` or ``python3.x.exe``.",
+                "metadata": {
+                  "id": "python-windows",
+                  "title": "Using Python on Windows",
+                  "topic": "python",
+                  "url": "https://github.com/python/cpython/blob/40533a46d2dcef742cd56d6e4098da23c813a518/Doc/using/windows.rst",
+                  "revision": "40533a46d2dcef742cd56d6e4098da23c813a518",
+                  "license": "PSF-2.0",
+                  "license_path": "knowledge/LICENSES/python.txt",
+                  "path": "knowledge/documents/python-windows.rst",
+                  "sha256": "29bbec469fccccf6171e61d6fc4a4e6deb6810b40791ec547dddc4c550381469"
+                },
+                "rank": 4,
+                "similarity": 0.6141100093256558
+              },
+              {
+                "id": "python-venv:2550",
+                "text": "------------------------------------------------+\n\nversionadded: 3.4\n   `fish` and `csh` activation scripts.\n\nversionadded: 3.8\n   PowerShell activation scripts installed under POSIX for PowerShell Core\n   support.\n\nYou don't specifically *need* to activate a virtual environment,\nas you can just specify the full path to that environment's\nPython interpreter when invoking Python.\nFurthermore, all scripts installed in the environment\nshould be runnable without activating it.\n\nIn order to achieve this, scripts installed into virtual environments have\na \"shebang\" line which points to the environment's Python interpreter,\n`#!/{<path-to-ven",
+                "metadata": {
+                  "id": "python-venv",
+                  "title": "Virtual environments",
+                  "topic": "python",
+                  "url": "https://github.com/python/cpython/blob/40533a46d2dcef742cd56d6e4098da23c813a518/Doc/library/venv.rst",
+                  "revision": "40533a46d2dcef742cd56d6e4098da23c813a518",
+                  "license": "PSF-2.0",
+                  "license_path": "knowledge/LICENSES/python.txt",
+                  "path": "knowledge/documents/python-venv.rst",
+                  "sha256": "4b7bd1a665aca29bb883d944bbadf5ffcccfe37cca958184f1d8903a1062bca1"
+                },
+                "rank": 5,
+                "similarity": 0.6004605749702764
+              }
+            ],
+            "route_method": "qwen-grammar",
+            "timings": {
+              "routing": 2.0446841000084532,
+              "decision_prompt_processing": 1.1404269999999999,
+              "decision_first_native_chunk": 1.14233050000621,
+              "retrieval": 0.01999049998994451,
+              "prompt_tokens": 895,
+              "generation": 4.741226500002085,
+              "first_native_chunk": 1.4162890000006882,
+              "prompt_processing": 1.381547,
+              "decode": 3.324399,
+              "generated_tokens": 75,
+              "truncated": false,
+              "verification": 0.0001390999968862161,
+              "total": 6.8119062000041595
+            },
+            "evaluation_decision_raw": "[\"search\",\"new\",0,\"setup python virtual environment on windows cmd\",\"cmd\",\"normal\",\"sandbox\"]",
+            "evaluation_decision": {
+              "action": "search",
+              "text": "setup python virtual environment on windows cmd",
+              "kind": "new",
+              "reference": 0,
+              "shell": "cmd",
+              "format": "normal",
+              "folder": "sandbox"
+            },
+            "evaluation_decision_error": null,
+            "query": "Python venv Windows PowerShell Activate.ps1 Scripts cmd.exe activate.bat create python -m venv",
+            "citations": {
+              "cited": [
+                "python-venv",
+                "python-venv"
+              ],
+              "invalid": [],
+              "malformed": 0,
+              "syntax_valid": true,
+              "ids_in_context": true,
+              "valid": true
+            },
+            "check": {
+              "version": "capability-and-options-v1",
+              "method": "deterministic",
+              "action": "unchanged",
+              "reason": null,
+              "options": []
+            },
+            "evaluation_raw": "To set up a fresh Python virtual environment called `sandbox` on Windows using `cmd.exe`, you can use the following steps:\n\n1. Create the virtual environment using `python -m venv sandbox` [source:python-venv].\n2. Activate the virtual environment by running `.\\sandbox\\Scripts\\activate.bat` [source:python-venv]."
+          }
+        },
+        {
+          "text": "actually I opened pwsh instead. keep the same folder tho",
+          "expect": "Carry sandbox forward and use PowerShell's Activate.ps1.",
+          "events": [
+            {
+              "event": "accepted",
+              "stage": null,
+              "native_stream": null,
+              "seconds": 0.009319499993580393
+            },
+            {
+              "event": "status",
+              "stage": "routing",
+              "native_stream": null,
+              "seconds": 0.0093466999969678
+            },
+            {
+              "event": "status",
+              "stage": "routing",
+              "native_stream": true,
+              "seconds": 1.4779705999972066
+            },
+            {
+              "event": "final",
+              "stage": null,
+              "native_stream": null,
+              "seconds": 3.699180700001307
+            }
+          ],
+          "answer": "Could you tell me what you’re trying to do? If something failed, share the exact error.",
+          "metadata": {
+            "route": "clarify",
+            "mode": "rag",
+            "sources": [],
+            "route_method": "qwen-fallback",
+            "timings": {
+              "routing": 3.6827266000036616,
+              "decision_prompt_processing": 1.400893,
+              "decision_first_native_chunk": 1.4628363000083482,
+              "total": 3.682736200004001
+            },
+            "evaluation_decision_raw": "[\"reply\",\"You're using PowerShell instead of cmd.exe, but the folder is the same. To create a fresh Python virtual environment called `sandbox` in the current folder, run `python -m venv sandbox` in the PowerShell terminal.\"]",
+            "evaluation_decision": {
+              "action": "clarify",
+              "text": "Could you tell me what you’re trying to do? If something failed, share the exact error.",
+              "kind": "",
+              "reference": 0,
+              "shell": "any",
+              "format": "normal",
+              "folder": ""
+            },
+            "evaluation_decision_error": "invalid_or_incomplete_decision",
+            "check": {
+              "action": "conversational",
+              "reason": "invalid_or_incomplete_decision"
+            }
+          }
+        },
+        {
+          "text": "sry just the line for turning it on",
+          "expect": "Output only the PowerShell activation command and its citation.",
+          "events": [
+            {
+              "event": "accepted",
+              "stage": null,
+              "native_stream": null,
+              "seconds": 0.009756600004038773
+            },
+            {
+              "event": "status",
+              "stage": "routing",
+              "native_stream": null,
+              "seconds": 0.009793699995498173
+            },
+            {
+              "event": "status",
+              "stage": "routing",
+              "native_stream": true,
+              "seconds": 1.3730130000039935
+            },
+            {
+              "event": "final",
+              "stage": null,
+              "native_stream": null,
+              "seconds": 3.0863504000008106
+            }
+          ],
+          "answer": "Could you tell me what you’re trying to do? If something failed, share the exact error.",
+          "metadata": {
+            "route": "clarify",
+            "mode": "rag",
+            "sources": [],
+            "route_method": "qwen-fallback",
+            "timings": {
+              "routing": 3.0705458000011276,
+              "decision_prompt_processing": 1.3568019999999998,
+              "decision_first_native_chunk": 1.3582877000008011,
+              "total": 3.0705546000099275
+            },
+            "evaluation_decision_raw": "[\"reply\",\"In PowerShell, to activate a virtual environment named `sandbox` in the same folder, you can run: `.\\\\sandbox\\/scripts\\\\_activate.ps1`.\"]",
+            "evaluation_decision": {
+              "action": "clarify",
+              "text": "Could you tell me what you’re trying to do? If something failed, share the exact error.",
+              "kind": "",
+              "reference": 0,
+              "shell": "any",
+              "format": "normal",
+              "folder": ""
+            },
+            "evaluation_decision_error": "invalid_or_incomplete_decision",
+            "check": {
+              "action": "conversational",
+              "reason": "invalid_or_incomplete_decision"
+            }
+          }
+        },
+        {
+          "text": "that step blew up",
+          "expect": "Ask what error was displayed instead of repeating the command.",
+          "events": [
+            {
+              "event": "accepted",
+              "stage": null,
+              "native_stream": null,
+              "seconds": 0.012078200001269579
+            },
+            {
+              "event": "status",
+              "stage": "routing",
+              "native_stream": null,
+              "seconds": 0.012105200003134087
+            },
+            {
+              "event": "status",
+              "stage": "routing",
+              "native_stream": true,
+              "seconds": 1.4223135000065668
+            },
+            {
+              "event": "status",
+              "stage": "retrieving",
+              "native_stream": null,
+              "seconds": 2.367185099996277
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "native_stream": null,
+              "seconds": 2.387497899995651
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "native_stream": true,
+              "seconds": 4.529137699995772
+            },
+            {
+              "event": "status",
+              "stage": "verifying",
+              "native_stream": null,
+              "seconds": 10.637788899999578
+            },
+            {
+              "event": "final",
+              "stage": null,
+              "native_stream": null,
+              "seconds": 10.63802399999986
+            }
+          ],
+          "answer": "Insufficient evidence. The excerpts mention that PowerShell activation scripts are installed under POSIX for PowerShell Core support [source:python-venv], but they do not provide specific steps or commands for activating a Python virtual environment in PowerShell. Additionally, the documentation states that on Windows, \"shebang\" line processing is supported if you have the `launcher` installed, which allows scripts to run with the correct interpreter without activation [source:python-venv]. However, the exact command to activate a virtual environment in PowerShell is not detailed in the provided excerpts.",
+          "metadata": {
+            "route": "verify",
+            "mode": "rag",
+            "sources": [
+              {
+                "id": "python-venv:2550",
+                "text": "------------------------------------------------+\n\nversionadded: 3.4\n   `fish` and `csh` activation scripts.\n\nversionadded: 3.8\n   PowerShell activation scripts installed under POSIX for PowerShell Core\n   support.\n\nYou don't specifically *need* to activate a virtual environment,\nas you can just specify the full path to that environment's\nPython interpreter when invoking Python.\nFurthermore, all scripts installed in the environment\nshould be runnable without activating it.\n\nIn order to achieve this, scripts installed into virtual environments have\na \"shebang\" line which points to the environment's Python interpreter,\n`#!/{<path-to-ven",
+                "metadata": {
+                  "id": "python-venv",
+                  "title": "Virtual environments",
+                  "topic": "python",
+                  "url": "https://github.com/python/cpython/blob/40533a46d2dcef742cd56d6e4098da23c813a518/Doc/library/venv.rst",
+                  "revision": "40533a46d2dcef742cd56d6e4098da23c813a518",
+                  "license": "PSF-2.0",
+                  "license_path": "knowledge/LICENSES/python.txt",
+                  "path": "knowledge/documents/python-venv.rst",
+                  "sha256": "4b7bd1a665aca29bb883d944bbadf5ffcccfe37cca958184f1d8903a1062bca1"
+                },
+                "rank": 1,
+                "similarity": 0.7609717070783711
+              },
+              {
+                "id": "python-windows:6300",
+                "text": "`python.exe`` (where ``3.x`` is the specific version you want to launch,\nsuch as |version|). Open \"Manage App Execution Aliases\" through Start to\nselect which version of Python is associated with each command. It is\nrecommended to make sure that ``pip`` and ``idle`` are consistent with\nwhichever version of ``python`` is selected.\n\nVirtual environments can be created with ``python -m venv`` and activated\nand used as normal.\n\nIf you have installed another version of Python and added it to your\n``PATH`` variable, it will be available as ``python.exe`` rather than the\none from the Microsoft Store. To access the new installation, use\n``python3.exe`` or ``python3.x.exe``.",
+                "metadata": {
+                  "id": "python-windows",
+                  "title": "Using Python on Windows",
+                  "topic": "python",
+                  "url": "https://github.com/python/cpython/blob/40533a46d2dcef742cd56d6e4098da23c813a518/Doc/using/windows.rst",
+                  "revision": "40533a46d2dcef742cd56d6e4098da23c813a518",
+                  "license": "PSF-2.0",
+                  "license_path": "knowledge/LICENSES/python.txt",
+                  "path": "knowledge/documents/python-windows.rst",
+                  "sha256": "29bbec469fccccf6171e61d6fc4a4e6deb6810b40791ec547dddc4c550381469"
+                },
+                "rank": 2,
+                "similarity": 0.6648711577071976
+              },
+              {
+                "id": "python-venv:2850",
+                "text": "use it,\n`!VIRTUAL_ENV` cannot be relied upon to determine\nwhether a virtual environment is being used.\n\nBecause scripts installed in environments should not expect the\n   environment to be activated, their shebang lines contain the absolute paths\n   to their environment's interpreters. Because of this, environments are\n   inherently non-portable, in the general case. You should always have a\n   simple means of recreating an environment (for example, if you have a\n   requirements file ``requirements.txt``, you can invoke ``pip install -r\n   requirements.txt`` using the environment's ``pip`` to install all of the\n   packages needed by the environment). If for any reason you need to move the\n   environment to a new location, you should recreate it at the desired\n   location and delete the one at the old location. If you move an environment",
+                "metadata": {
+                  "id": "python-venv",
+                  "title": "Virtual environments",
+                  "topic": "python",
+                  "url": "https://github.com/python/cpython/blob/40533a46d2dcef742cd56d6e4098da23c813a518/Doc/library/venv.rst",
+                  "revision": "40533a46d2dcef742cd56d6e4098da23c813a518",
+                  "license": "PSF-2.0",
+                  "license_path": "knowledge/LICENSES/python.txt",
+                  "path": "knowledge/documents/python-venv.rst",
+                  "sha256": "4b7bd1a665aca29bb883d944bbadf5ffcccfe37cca958184f1d8903a1062bca1"
+                },
+                "rank": 3,
+                "similarity": 0.640574424324991
+              },
+              {
+                "id": "python-venv:2700",
+                "text": "environments have\na \"shebang\" line which points to the environment's Python interpreter,\n`#!/{<path-to-venv>}/bin/python`.\nThis means that the script will run with that interpreter regardless of the\nvalue of `PATH`. On Windows, \"shebang\" line processing is supported if\nyou have the `launcher` installed. Thus, double-clicking an installed\nscript in a Windows Explorer window should run it with the correct interpreter\nwithout the environment needing to be activated or on the `PATH`.\n\nWhen a virtual environment has been activated, the `!VIRTUAL_ENV`\nenvironment variable is set to the path of the environment.\nSince explicitly activating a virtual environment is not required to use it,\n`!VIRTUAL_ENV` cannot be relied upon to determine\nwhether a virtual environment is being used.\n\nBecause scripts installed in environments should",
+                "metadata": {
+                  "id": "python-venv",
+                  "title": "Virtual environments",
+                  "topic": "python",
+                  "url": "https://github.com/python/cpython/blob/40533a46d2dcef742cd56d6e4098da23c813a518/Doc/library/venv.rst",
+                  "revision": "40533a46d2dcef742cd56d6e4098da23c813a518",
+                  "license": "PSF-2.0",
+                  "license_path": "knowledge/LICENSES/python.txt",
+                  "path": "knowledge/documents/python-venv.rst",
+                  "sha256": "4b7bd1a665aca29bb883d944bbadf5ffcccfe37cca958184f1d8903a1062bca1"
+                },
+                "rank": 4,
+                "similarity": 0.6357164203307147
+              },
+              {
+                "id": "python-venv:750",
+                "text": ".\n\ndeprecated-removed: 3.6 3.8\n   `pyvenv` was the recommended tool for creating virtual environments\n   for Python 3.3 and 3.4, and replaced in 3.5 by executing ``venv`` directly.\n\nOn Windows, invoke the ``venv`` command as follows:\n\n\n\n   PS> python -m venv C:\\path\\to\\new\\virtual\\environment\n\nThe command, if run with ``-h``, will show the available options::\n\n   usage: venv [-h] [--system-site-packages] [--symlinks | --copies] [--clear]\n               [--upgrade] [--without-pip] [--prompt PROMPT] [--upgrade-deps]\n               ENV_DIR [ENV",
+                "metadata": {
+                  "id": "python-venv",
+                  "title": "Virtual environments",
+                  "topic": "python",
+                  "url": "https://github.com/python/cpython/blob/40533a46d2dcef742cd56d6e4098da23c813a518/Doc/library/venv.rst",
+                  "revision": "40533a46d2dcef742cd56d6e4098da23c813a518",
+                  "license": "PSF-2.0",
+                  "license_path": "knowledge/LICENSES/python.txt",
+                  "path": "knowledge/documents/python-venv.rst",
+                  "sha256": "4b7bd1a665aca29bb883d944bbadf5ffcccfe37cca958184f1d8903a1062bca1"
+                },
+                "rank": 5,
+                "similarity": 0.6327609524038794
+              }
+            ],
+            "route_method": "qwen-grammar",
+            "timings": {
+              "routing": 2.356705400001374,
+              "decision_prompt_processing": 1.403577,
+              "decision_first_native_chunk": 1.4052479999954812,
+              "retrieval": 0.01341310000861995,
+              "prompt_tokens": 1268,
+              "generation": 8.236688599994523,
+              "first_native_chunk": 2.142152799991891,
+              "prompt_processing": 2.1055129999999997,
+              "decode": 6.093216,
+              "generated_tokens": 111,
+              "truncated": false,
+              "verification": 0.00029630000062752515,
+              "total": 10.61344729999837
+            },
+            "evaluation_decision_raw": "[\"search\",\"verify\",8,\"activate python virtual environment in powershell\",\"any\",\"normal\",\"\"]",
+            "evaluation_decision": {
+              "action": "search",
+              "text": "activate python virtual environment in powershell",
+              "kind": "verify",
+              "reference": 8,
+              "shell": "any",
+              "format": "normal",
+              "folder": ""
+            },
+            "evaluation_decision_error": null,
+            "query": "activate python virtual environment in powershell",
+            "citations": {
+              "cited": [
+                "python-venv",
+                "python-venv"
+              ],
+              "invalid": [],
+              "malformed": 0,
+              "syntax_valid": true,
+              "ids_in_context": true,
+              "valid": true
+            },
+            "check": {
+              "version": "capability-and-options-v1",
+              "method": "deterministic",
+              "action": "unchanged",
+              "reason": null,
+              "options": []
+            },
+            "evaluation_raw": "Insufficient evidence. The excerpts mention that PowerShell activation scripts are installed under POSIX for PowerShell Core support [source:python-venv], but they do not provide specific steps or commands for activating a Python virtual environment in PowerShell. Additionally, the documentation states that on Windows, \"shebang\" line processing is supported if you have the `launcher` installed, which allows scripts to run with the correct interpreter without activation [source:python-venv]. However, the exact command to activate a virtual environment in PowerShell is not detailed in the provided excerpts."
+          }
+        }
+      ]
+    },
+    {
+      "id": "path-and-git",
+      "turns": [
+        {
+          "text": "When Python starts a script by filename, is the first item on sys.path the folder with the script or wherever I launched it?",
+          "expect": "The script's directory, from the pinned Python path-initialization document.",
+          "events": [
+            {
+              "event": "accepted",
+              "stage": null,
+              "native_stream": null,
+              "seconds": 0.018183000007411465
+            },
+            {
+              "event": "status",
+              "stage": "routing",
+              "native_stream": null,
+              "seconds": 0.01824289999785833
+            },
+            {
+              "event": "status",
+              "stage": "routing",
+              "native_stream": true,
+              "seconds": 1.6576848999975482
+            },
+            {
+              "event": "final",
+              "stage": null,
+              "native_stream": null,
+              "seconds": 2.577788700000383
+            }
+          ],
+          "answer": "Which earlier answer or command should I look at?",
+          "metadata": {
+            "route": "clarify",
+            "mode": "rag",
+            "sources": [],
+            "route_method": "qwen-grammar",
+            "timings": {
+              "routing": 2.5501979000109714,
+              "decision_prompt_processing": 1.4551120000000002,
+              "decision_first_native_chunk": 1.6305136999872047,
+              "total": 2.550212600006489
+            },
+            "evaluation_decision_raw": "[\"search\",\"follow\",0,\"python sys.path script directory\",\"any\",\"normal\",\"\"]",
+            "evaluation_decision": {
+              "action": "clarify",
+              "text": "Which earlier answer or command should I look at?",
+              "kind": "",
+              "reference": 0,
+              "shell": "any",
+              "format": "normal",
+              "folder": ""
+            },
+            "evaluation_decision_error": null,
+            "check": {
+              "action": "conversational",
+              "reason": null
+            }
+          }
+        },
+        {
+          "text": "hang on, can u back up the bit about the first entry?",
+          "expect": "Verify the same sys.path claim with retrieved evidence.",
+          "events": [
+            {
+              "event": "accepted",
+              "stage": null,
+              "native_stream": null,
+              "seconds": 0.014624599993112497
+            },
+            {
+              "event": "status",
+              "stage": "routing",
+              "native_stream": null,
+              "seconds": 0.01466269999218639
+            },
+            {
+              "event": "status",
+              "stage": "routing",
+              "native_stream": true,
+              "seconds": 1.1787884999939706
+            },
+            {
+              "event": "status",
+              "stage": "retrieving",
+              "native_stream": null,
+              "seconds": 2.0848616999865044
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "native_stream": null,
+              "seconds": 2.1192601999937324
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "native_stream": true,
+              "seconds": 4.557844799986924
+            },
+            {
+              "event": "status",
+              "stage": "verifying",
+              "native_stream": null,
+              "seconds": 9.930704499987769
+            },
+            {
+              "event": "final",
+              "stage": null,
+              "native_stream": null,
+              "seconds": 9.930921199993463
+            }
+          ],
+          "answer": "The first entry in `sys.path` when a script is started by filename is the directory containing the script [source:python-cmdline]. This is because the script's directory is added to the start of `sys.path` if the script name refers directly to a Python file. The current directory is also added to the start of `sys.path` when using certain options like `-m` or `-I` [source:python-cmdline].",
+          "metadata": {
+            "route": "verify",
+            "mode": "rag",
+            "sources": [
+              {
+                "id": "python-cmdline:1200",
+                "text": ".argv` will be the\n   script name as given on the command line.\n\n   If the script name refers directly to a Python file, the directory\n   containing that file is added to the start of `sys.path`, and the\n   file is executed as the `__main__` module.\n\n   If the script name refers to a directory or zipfile, the script name is\n   added to the start of `sys.path` and the ``__main__.py`` file in\n   that location is executed as the `__main__` module.\n\n   `-I` option can  be used to run the script in isolated mode where\n   `sys.path` contains neither the script's directory nor the user's\n   site-packages directory. All ``PYTHON*`` environment variables are\n   ignored, too.\n\n      `runpy.run_",
+                "metadata": {
+                  "id": "python-cmdline",
+                  "title": "Python command line and environment",
+                  "topic": "python",
+                  "url": "https://github.com/python/cpython/blob/40533a46d2dcef742cd56d6e4098da23c813a518/Doc/using/cmdline.rst",
+                  "revision": "40533a46d2dcef742cd56d6e4098da23c813a518",
+                  "license": "PSF-2.0",
+                  "license_path": "knowledge/LICENSES/python.txt",
+                  "path": "knowledge/documents/python-cmdline.rst",
+                  "sha256": "d13736a61946be39fa8f7bab1c1a6206815912890b3a5ab017ca8971c192e8fa"
+                },
+                "rank": 1,
+                "similarity": 0.6994237977573007
+              },
+              {
+                "id": "python-windows:15150",
+                "text": "Subkeys which have\n  semicolon-delimited path strings as their default value will cause each path\n  to be added to `sys.path`.  (Note that all known installers only use\n  HKLM, so HKCU is typically empty.)\n\n* If the environment variable `PYTHONHOME` is set, it is assumed as\n  \"Python Home\".  Otherwise, the path of the main Python executable is used to\n  locate a \"landmark file\" (either ``Lib\\os.py`` or ``pythonXY.zip``) to deduce\n  the \"Python Home\".  If a Python home is found, the relevant sub-directories\n  added to `sys.path` (``Lib``, ``plat-win``, etc) are based on that\n  folder.  Otherwise, the core Python path",
+                "metadata": {
+                  "id": "python-windows",
+                  "title": "Using Python on Windows",
+                  "topic": "python",
+                  "url": "https://github.com/python/cpython/blob/40533a46d2dcef742cd56d6e4098da23c813a518/Doc/using/windows.rst",
+                  "revision": "40533a46d2dcef742cd56d6e4098da23c813a518",
+                  "license": "PSF-2.0",
+                  "license_path": "knowledge/LICENSES/python.txt",
+                  "path": "knowledge/documents/python-windows.rst",
+                  "sha256": "29bbec469fccccf6171e61d6fc4a4e6deb6810b40791ec547dddc4c550381469"
+                },
+                "rank": 2,
+                "similarity": 0.6615374510316219
+              },
+              {
+                "id": "python-windows:15000",
+                "text": "is added at the start, which corresponds to the current\n  directory.\n\n* If the environment variable `PYTHONPATH` exists, as described in\n  `using-on-envvars`, its entries are added next.  Note that on Windows,\n  paths in this variable must be separated by semicolons, to distinguish them\n  from the colon used in drive identifiers (``C:\\`` etc.).\n\n* Additional \"application paths\" can be added in the registry as subkeys of\n  `\\\\SOFTWARE\\\\Python\\\\PythonCore\\\\{version}\\\\PythonPath` under both the\n  ``HKEY_CURRENT_USER`` and ``HKEY_LOCAL_MACHINE`` hives.  Subkeys which have\n  semicolon-delimited path strings as their default value will cause each path\n  to be added to `sys.",
+                "metadata": {
+                  "id": "python-windows",
+                  "title": "Using Python on Windows",
+                  "topic": "python",
+                  "url": "https://github.com/python/cpython/blob/40533a46d2dcef742cd56d6e4098da23c813a518/Doc/using/windows.rst",
+                  "revision": "40533a46d2dcef742cd56d6e4098da23c813a518",
+                  "license": "PSF-2.0",
+                  "license_path": "knowledge/LICENSES/python.txt",
+                  "path": "knowledge/documents/python-windows.rst",
+                  "sha256": "29bbec469fccccf6171e61d6fc4a4e6deb6810b40791ec547dddc4c550381469"
+                },
+                "rank": 3,
+                "similarity": 0.6519441350216721
+              },
+              {
+                "id": "python-cmdline:750",
+                "text": "and extension modules\n      written in C, since they do not have Python module files. However, it\n      can still be used for precompiled modules, even if the original source\n      file is not available.\n\n   If this option is given, the first element of `sys.argv` will be the\n   full path to the module file (while the module file is being located, the\n   first element will be set to ``\"-m\"``). As with the `-c` option,\n   the current directory will be added to the start of `sys.path`.\n\n   `-I` option can  be used to run the script in isolated mode where\n   `sys.path` contains neither the current directory nor the user's\n   site-packages directory. All ``PYTHON*`` environment variables are\n   ignored, too.\n\n   Many standard library modules contain code that is invoked on",
+                "metadata": {
+                  "id": "python-cmdline",
+                  "title": "Python command line and environment",
+                  "topic": "python",
+                  "url": "https://github.com/python/cpython/blob/40533a46d2dcef742cd56d6e4098da23c813a518/Doc/using/cmdline.rst",
+                  "revision": "40533a46d2dcef742cd56d6e4098da23c813a518",
+                  "license": "PSF-2.0",
+                  "license_path": "knowledge/LICENSES/python.txt",
+                  "path": "knowledge/documents/python-cmdline.rst",
+                  "sha256": "d13736a61946be39fa8f7bab1c1a6206815912890b3a5ab017ca8971c192e8fa"
+                },
+                "rank": 4,
+                "similarity": 0.6509064988116793
+              },
+              {
+                "id": "python-venv:4650",
+                "text": "each containing scripts destined for the\n        ``bin`` directory in the environment.  The contents of ``common`` and the\n        directory corresponding to `os.name` are copied after some text\n        replacement of placeholders:\n\n        * ``__VENV_DIR__`` is replaced with the absolute path of the environment\n          directory.\n\n        * ``__VENV_NAME__`` is replaced with the environment name (final path\n          segment of environment directory).\n\n        * ``__VENV_PROMPT__`` is replaced with the prompt (the environment\n          name surrounded by parentheses and with a following space)\n\n        * ``__VENV_BIN_NAME__`` is replaced with the name of the bin directory\n          (either ``bin`` or ``Scripts``).\n\n        * ``__VENV_PYTHON",
+                "metadata": {
+                  "id": "python-venv",
+                  "title": "Virtual environments",
+                  "topic": "python",
+                  "url": "https://github.com/python/cpython/blob/40533a46d2dcef742cd56d6e4098da23c813a518/Doc/library/venv.rst",
+                  "revision": "40533a46d2dcef742cd56d6e4098da23c813a518",
+                  "license": "PSF-2.0",
+                  "license_path": "knowledge/LICENSES/python.txt",
+                  "path": "knowledge/documents/python-venv.rst",
+                  "sha256": "4b7bd1a665aca29bb883d944bbadf5ffcccfe37cca958184f1d8903a1062bca1"
+                },
+                "rank": 5,
+                "similarity": 0.6480955501761151
+              }
+            ],
+            "route_method": "qwen-grammar",
+            "timings": {
+              "routing": 2.071613200008869,
+              "decision_prompt_processing": 1.153533,
+              "decision_first_native_chunk": 1.155657199997222,
+              "retrieval": 0.02431169999181293,
+              "prompt_tokens": 1299,
+              "generation": 7.801320899990969,
+              "first_native_chunk": 2.4400504999939585,
+              "prompt_processing": 2.399087,
+              "decode": 5.360850999999999,
+              "generated_tokens": 92,
+              "truncated": false,
+              "verification": 0.0001773999974830076,
+              "total": 9.906061899993801
+            },
+            "evaluation_decision_raw": "[\"search\",\"verify\",0,\"python sys.path script folder\",\"any\",\"normal\",\"\"]",
+            "evaluation_decision": {
+              "action": "search",
+              "text": "python sys.path script folder",
+              "kind": "verify",
+              "reference": 0,
+              "shell": "any",
+              "format": "normal",
+              "folder": ""
+            },
+            "evaluation_decision_error": null,
+            "query": "python sys.path script folder",
+            "citations": {
+              "cited": [
+                "python-cmdline",
+                "python-cmdline"
+              ],
+              "invalid": [],
+              "malformed": 0,
+              "syntax_valid": true,
+              "ids_in_context": true,
+              "valid": true
+            },
+            "check": {
+              "version": "capability-and-options-v1",
+              "method": "deterministic",
+              "action": "unchanged",
+              "reason": null,
+              "options": []
+            },
+            "evaluation_raw": "The first entry in `sys.path` when a script is started by filename is the directory containing the script [source:python-cmdline]. This is because the script's directory is added to the start of `sys.path` if the script name refers directly to a Python file. The current directory is also added to the start of `sys.path` when using certain options like `-m` or `-I` [source:python-cmdline]."
+          }
+        },
+        {
+          "text": "and say it like I'm brand new to this",
+          "expect": "Simplify that answer while keeping the important distinction.",
+          "events": [
+            {
+              "event": "accepted",
+              "stage": null,
+              "native_stream": null,
+              "seconds": 0.016606799996225163
+            },
+            {
+              "event": "status",
+              "stage": "routing",
+              "native_stream": null,
+              "seconds": 0.016676400002324954
+            },
+            {
+              "event": "status",
+              "stage": "routing",
+              "native_stream": true,
+              "seconds": 1.611476699996274
+            },
+            {
+              "event": "final",
+              "stage": null,
+              "native_stream": null,
+              "seconds": 6.727799200001755
+            }
+          ],
+          "answer": "Could you tell me what you’re trying to do? If something failed, share the exact error.",
+          "metadata": {
+            "route": "clarify",
+            "mode": "rag",
+            "sources": [],
+            "route_method": "qwen-fallback",
+            "timings": {
+              "routing": 6.702532099996461,
+              "decision_prompt_processing": 1.391224,
+              "decision_first_native_chunk": 1.586480500001926,
+              "total": 6.7025442000012845
+            },
+            "evaluation_decision_raw": "[\"reply\",\"Sure! When you run a Python script, the first item in `sys.path` is the directory where the script is located. This is because Python adds the script's directory to the beginning of the `sys.path` list, making it the first place it looks for modules and packages. Think of it like this: if you have a script called `my_script.py` in a folder called `my_folder`, when you run `python my_script.py`, Python will first look in `my_folder` for any modules or",
+            "evaluation_decision": {
+              "action": "clarify",
+              "text": "Could you tell me what you’re trying to do? If something failed, share the exact error.",
+              "kind": "",
+              "reference": 0,
+              "shell": "any",
+              "format": "normal",
+              "folder": ""
+            },
+            "evaluation_decision_error": "invalid_or_incomplete_decision",
+            "check": {
+              "action": "conversational",
+              "reason": "invalid_or_incomplete_decision"
+            }
+          }
+        },
+        {
+          "text": "Different issue: what does git status --short tell me with a pair of letters?",
+          "expect": "Switch to Git and explain both columns from the git-status manual.",
+          "events": [
+            {
+              "event": "accepted",
+              "stage": null,
+              "native_stream": null,
+              "seconds": 0.016601600000285544
+            },
+            {
+              "event": "status",
+              "stage": "routing",
+              "native_stream": null,
+              "seconds": 0.01666339999064803
+            },
+            {
+              "event": "status",
+              "stage": "routing",
+              "native_stream": true,
+              "seconds": 1.428312799995183
+            },
+            {
+              "event": "status",
+              "stage": "retrieving",
+              "native_stream": null,
+              "seconds": 2.227666799997678
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "native_stream": null,
+              "seconds": 2.26042019999295
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "native_stream": true,
+              "seconds": 4.458311099995626
+            },
+            {
+              "event": "status",
+              "stage": "verifying",
+              "native_stream": null,
+              "seconds": 9.389843500001007
+            },
+            {
+              "event": "final",
+              "stage": null,
+              "native_stream": null,
+              "seconds": 9.39003270000103
+            }
+          ],
+          "answer": "The `git status --short` command shows a compact view of the repository status. The first letter indicates the type of change: `M` for modified, `A` for added, `R` for renamed, and `C` for copied. The second letter indicates the status relative to the index: `A` means the file is added but not yet staged, `M` means it's modified and staged, and `C` means it's copied. [source:git-status]",
+          "metadata": {
+            "route": "check",
+            "mode": "rag",
+            "sources": [
+              {
+                "id": "git-status:0",
+                "text": "git-status(1)\n=============\n\nNAME\n----\ngit-status - Show the working tree status\n\n\nSYNOPSIS\n--------\n\ngit status [<options>] [--] [<pathspec>...]\n\nDESCRIPTION\n-----------\nDisplays paths that have differences between the index file and the\ncurrent HEAD commit, paths that have differences between the working\ntree and the index file, and paths in the working tree that are not\ntracked by Git (and are not ignored by gitignore(5)). The first\nare what you _would_ commit by running `git commit`; the second and\nthird are what you _could_ commit by running `git add` before running\n`git commit`.\n\nOPTIONS\n-",
+                "metadata": {
+                  "id": "git-status",
+                  "title": "Git status",
+                  "topic": "git",
+                  "url": "https://github.com/git/git/blob/566b6997dd4710b625c0882cf10a7443bf52d183/Documentation/git-status.adoc",
+                  "revision": "566b6997dd4710b625c0882cf10a7443bf52d183",
+                  "license": "GPL-2.0-only",
+                  "license_path": "knowledge/LICENSES/git.txt",
+                  "path": "knowledge/documents/git-status.adoc",
+                  "sha256": "3d4ef22e3c74d417c7ba2fce01f6b1905ee8946a88e8e8610700ab09e9d9aa7f"
+                },
+                "rank": 1,
+                "similarity": 0.6243074775063778
+              },
+              {
+                "id": "git-status:4500",
+                "text": "=all`. To also view the summary for\nignored submodules you can either use the `--ignore-submodules=dirty` command\nline option or the 'git submodule summary' command, which shows a similar\noutput but does not honor these settings.\n\nBACKGROUND REFRESH\n------------------\n\nBy default, `git status` will automatically refresh the index, updating\nthe cached stat information from the working tree and writing out the\nresult. Writing out the updated index is an optimization that isn't\nstrictly necessary (`status` computes the values for itself, but writing\nthem out is just to save subsequent programs from repeating our\ncomputation). When `status` is run in the background, the lock held\nduring the write may conflict with other simultaneous processes, causing\nthem to",
+                "metadata": {
+                  "id": "git-status",
+                  "title": "Git status",
+                  "topic": "git",
+                  "url": "https://github.com/git/git/blob/566b6997dd4710b625c0882cf10a7443bf52d183/Documentation/git-status.adoc",
+                  "revision": "566b6997dd4710b625c0882cf10a7443bf52d183",
+                  "license": "GPL-2.0-only",
+                  "license_path": "knowledge/LICENSES/git.txt",
+                  "path": "knowledge/documents/git-status.adoc",
+                  "sha256": "3d4ef22e3c74d417c7ba2fce01f6b1905ee8946a88e8e8610700ab09e9d9aa7f"
+                },
+                "rank": 2,
+                "similarity": 0.6144924893527336
+              },
+              {
+                "id": "git-status:150",
+                "text": "`; the second and\nthird are what you _could_ commit by running `git add` before running\n`git commit`.\n\nOPTIONS\n-------\n\n`-s`::\n`--short`::\n\tGive the output in the short-format.\n\n`-b`::\n`--branch`::\n\tShow the branch and tracking info even in short-format.\n\n`--show-stash`::\n\tShow the number of entries currently stashed away.\n\n`--porcelain[=<version>]`::\n\tGive the output in an easy-to-parse format for scripts.\n\tThis is similar to the short output, but will remain stable\n\tacross Git versions and regardless of user configuration. See\n\tbelow for details.\nThe _<version>_ parameter is used to specify the format version.\nThis is optional and defaults",
+                "metadata": {
+                  "id": "git-status",
+                  "title": "Git status",
+                  "topic": "git",
+                  "url": "https://github.com/git/git/blob/566b6997dd4710b625c0882cf10a7443bf52d183/Documentation/git-status.adoc",
+                  "revision": "566b6997dd4710b625c0882cf10a7443bf52d183",
+                  "license": "GPL-2.0-only",
+                  "license_path": "knowledge/LICENSES/git.txt",
+                  "path": "knowledge/documents/git-status.adoc",
+                  "sha256": "3d4ef22e3c74d417c7ba2fce01f6b1905ee8946a88e8e8610700ab09e9d9aa7f"
+                },
+                "rank": 3,
+                "similarity": 0.6081272206012454
+              },
+              {
+                "id": "git-commit:1650",
+                "text": "that the authorship of the\n\tresulting commit now belongs to the committer. This also renews\n\tthe author timestamp.\n\n`--short`::\n\tWhen doing a dry-run, give the output in the short-format. See\n\tlinkgit:git-status[1] for details. Implies `--dry-run`.\n\n`--branch`::\n\tShow the branch and tracking info even in short-format. See\n\tlinkgit:git-status[1] for details.\n\n`--porcelain`::\n\tWhen doing a dry-run, give the output in a porcelain-ready\n\tformat. See linkgit:git-status[1] for details. Implies\n\t`--dry-run`.\n\n`--long`::\n\tWhen doing a dry-run, give the output in the long-format. This\n\tis the default output of link",
+                "metadata": {
+                  "id": "git-commit",
+                  "title": "Git commit",
+                  "topic": "git",
+                  "url": "https://github.com/git/git/blob/566b6997dd4710b625c0882cf10a7443bf52d183/Documentation/git-commit.adoc",
+                  "revision": "566b6997dd4710b625c0882cf10a7443bf52d183",
+                  "license": "GPL-2.0-only",
+                  "license_path": "knowledge/LICENSES/git.txt",
+                  "path": "knowledge/documents/git-commit.adoc",
+                  "sha256": "ec670cfacaf3df8745e9cfe2fa68b74247cb111e4208e1a0095036732cb5e717"
+                },
+                "rank": 4,
+                "similarity": 0.600316113505549
+              },
+              {
+                "id": "git-status:600",
+                "text": "ies.\n\nWhen `-u` option is not used, untracked files and directories are\nshown (i.e. the same as specifying `normal`), to help you avoid\nforgetting to add newly created files.  Because it takes extra work\nto find untracked files in the filesystem, this mode may take some\ntime in a large working tree.\nConsider enabling untracked cache and split index if supported (see\n`git update-index --untracked-cache` and `git update-index\n--split-index`), Otherwise you can use `no` to have `git status`\nreturn more quickly without showing untracked files.\nAll usual spellings for Boolean value `true` are taken as `normal`\nand `false` as `no`.\n\nThe default can be changed using the `status.showUnt",
+                "metadata": {
+                  "id": "git-status",
+                  "title": "Git status",
+                  "topic": "git",
+                  "url": "https://github.com/git/git/blob/566b6997dd4710b625c0882cf10a7443bf52d183/Documentation/git-status.adoc",
+                  "revision": "566b6997dd4710b625c0882cf10a7443bf52d183",
+                  "license": "GPL-2.0-only",
+                  "license_path": "knowledge/LICENSES/git.txt",
+                  "path": "knowledge/documents/git-status.adoc",
+                  "sha256": "3d4ef22e3c74d417c7ba2fce01f6b1905ee8946a88e8e8610700ab09e9d9aa7f"
+                },
+                "rank": 5,
+                "similarity": 0.5911648324875703
+              }
+            ],
+            "route_method": "qwen-grammar",
+            "timings": {
+              "routing": 2.2129892999946605,
+              "decision_prompt_processing": 1.40112,
+              "decision_first_native_chunk": 1.40412269999797,
+              "retrieval": 0.022620400006417185,
+              "prompt_tokens": 1348,
+              "generation": 7.11831630000961,
+              "first_native_chunk": 2.1987915000063367,
+              "prompt_processing": 2.1650169999999997,
+              "decode": 4.918947,
+              "generated_tokens": 101,
+              "truncated": false,
+              "verification": 0.0006255999905988574,
+              "total": 9.36395359999733
+            },
+            "evaluation_decision_raw": "[\"search\",\"check\",0,\"git status --short output explanation\",\"any\",\"normal\",\"\"]",
+            "evaluation_decision": {
+              "action": "search",
+              "text": "git status --short output explanation",
+              "kind": "check",
+              "reference": 0,
+              "shell": "any",
+              "format": "normal",
+              "folder": ""
+            },
+            "evaluation_decision_error": null,
+            "query": "git status --short output explanation",
+            "citations": {
+              "cited": [
+                "git-status"
+              ],
+              "invalid": [],
+              "malformed": 0,
+              "syntax_valid": true,
+              "ids_in_context": true,
+              "valid": true
+            },
+            "check": {
+              "version": "capability-and-options-v1",
+              "method": "deterministic",
+              "action": "unchanged",
+              "reason": null,
+              "options": [
+                {
+                  "command": "git status",
+                  "option": "--short",
+                  "supporting_chunks": [
+                    "git-status:150"
+                  ]
+                }
+              ]
+            },
+            "evaluation_raw": "The `git status --short` command shows a compact view of the repository status. The first letter indicates the type of change: `M` for modified, `A` for added, `R` for renamed, and `C` for copied. The second letter indicates the status relative to the index: `A` means the file is added but not yet staged, `M` means it's modified and staged, and `C` means it's copied. [source:git-status]"
+          }
+        },
+        {
+          "text": "so which column is what I'd commit?",
+          "expect": "Identify the index column in the same Git output.",
+          "events": [
+            {
+              "event": "accepted",
+              "stage": null,
+              "native_stream": null,
+              "seconds": 0.01494059999822639
+            },
+            {
+              "event": "status",
+              "stage": "routing",
+              "native_stream": null,
+              "seconds": 0.014978699997300282
+            },
+            {
+              "event": "status",
+              "stage": "routing",
+              "native_stream": true,
+              "seconds": 1.6026132999977563
+            },
+            {
+              "event": "status",
+              "stage": "retrieving",
+              "native_stream": null,
+              "seconds": 2.464296200007084
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "native_stream": null,
+              "seconds": 2.4992799000028754
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "native_stream": true,
+              "seconds": 4.5230276999936905
+            },
+            {
+              "event": "status",
+              "stage": "verifying",
+              "native_stream": null,
+              "seconds": 9.537055199994938
+            },
+            {
+              "event": "final",
+              "stage": null,
+              "native_stream": null,
+              "seconds": 9.537190200004261
+            }
+          ],
+          "answer": "The `git status --short` output shows the status of files in a compact format. The first column indicates the type of change (e.g., `M` for modified, `A` for added). The second column indicates the status relative to the index: `A` means the file is added but not yet staged, `M` means it's modified and staged, and `C` means it's copied. The column that shows what you would commit is the second column. [source:git-status]",
+          "metadata": {
+            "route": "follow",
+            "mode": "rag",
+            "sources": [
+              {
+                "id": "git-status:0",
+                "text": "git-status(1)\n=============\n\nNAME\n----\ngit-status - Show the working tree status\n\n\nSYNOPSIS\n--------\n\ngit status [<options>] [--] [<pathspec>...]\n\nDESCRIPTION\n-----------\nDisplays paths that have differences between the index file and the\ncurrent HEAD commit, paths that have differences between the working\ntree and the index file, and paths in the working tree that are not\ntracked by Git (and are not ignored by gitignore(5)). The first\nare what you _would_ commit by running `git commit`; the second and\nthird are what you _could_ commit by running `git add` before running\n`git commit`.\n\nOPTIONS\n-",
+                "metadata": {
+                  "id": "git-status",
+                  "title": "Git status",
+                  "topic": "git",
+                  "url": "https://github.com/git/git/blob/566b6997dd4710b625c0882cf10a7443bf52d183/Documentation/git-status.adoc",
+                  "revision": "566b6997dd4710b625c0882cf10a7443bf52d183",
+                  "license": "GPL-2.0-only",
+                  "license_path": "knowledge/LICENSES/git.txt",
+                  "path": "knowledge/documents/git-status.adoc",
+                  "sha256": "3d4ef22e3c74d417c7ba2fce01f6b1905ee8946a88e8e8610700ab09e9d9aa7f"
+                },
+                "rank": 1,
+                "similarity": 0.5731543365568224
+              },
+              {
+                "id": "git-commit:0",
+                "text": "git-commit(1)\n=============\n\nNAME\n----\ngit-commit - Record changes to the repository\n\nSYNOPSIS\n--------\ngit commit [-a | --interactive | --patch] [-s] [-v] [-u[<mode>]] [--amend]\n\t   [--dry-run] [(-c | -C | --squash) <commit> | --fixup [(amend|reword):]<commit>]\n\t   [-F <file> | -m <msg>] [--reset-author] [--allow-empty]\n\t   [--allow-empty-message] [--no-verify] [-e] [--author=<author>]\n\t   [",
+                "metadata": {
+                  "id": "git-commit",
+                  "title": "Git commit",
+                  "topic": "git",
+                  "url": "https://github.com/git/git/blob/566b6997dd4710b625c0882cf10a7443bf52d183/Documentation/git-commit.adoc",
+                  "revision": "566b6997dd4710b625c0882cf10a7443bf52d183",
+                  "license": "GPL-2.0-only",
+                  "license_path": "knowledge/LICENSES/git.txt",
+                  "path": "knowledge/documents/git-commit.adoc",
+                  "sha256": "ec670cfacaf3df8745e9cfe2fa68b74247cb111e4208e1a0095036732cb5e717"
+                },
+                "rank": 2,
+                "similarity": 0.5475924186556005
+              },
+              {
+                "id": "git-status:150",
+                "text": "`; the second and\nthird are what you _could_ commit by running `git add` before running\n`git commit`.\n\nOPTIONS\n-------\n\n`-s`::\n`--short`::\n\tGive the output in the short-format.\n\n`-b`::\n`--branch`::\n\tShow the branch and tracking info even in short-format.\n\n`--show-stash`::\n\tShow the number of entries currently stashed away.\n\n`--porcelain[=<version>]`::\n\tGive the output in an easy-to-parse format for scripts.\n\tThis is similar to the short output, but will remain stable\n\tacross Git versions and regardless of user configuration. See\n\tbelow for details.\nThe _<version>_ parameter is used to specify the format version.\nThis is optional and defaults",
+                "metadata": {
+                  "id": "git-status",
+                  "title": "Git status",
+                  "topic": "git",
+                  "url": "https://github.com/git/git/blob/566b6997dd4710b625c0882cf10a7443bf52d183/Documentation/git-status.adoc",
+                  "revision": "566b6997dd4710b625c0882cf10a7443bf52d183",
+                  "license": "GPL-2.0-only",
+                  "license_path": "knowledge/LICENSES/git.txt",
+                  "path": "knowledge/documents/git-status.adoc",
+                  "sha256": "3d4ef22e3c74d417c7ba2fce01f6b1905ee8946a88e8e8610700ab09e9d9aa7f"
+                },
+                "rank": 3,
+                "similarity": 0.525452516802716
+              },
+              {
+                "id": "git-commit:5700",
+                "text": "DISCUSSION\n----------\n\nThough not required, it's a good idea to begin the commit message\nwith a single short (no more than 50 characters) line summarizing the\nchange, followed by a blank line and then a more thorough description.\nThe text up to the first blank line in a commit message is treated\nas the commit title, and that title is used throughout Git.\nFor example, git-format-patch(1) turns a commit into email, and it uses\nthe title on the Subject line and the rest of the commit in the body.\n\n\nENVIRONMENT AND CONFIGURATION VARIABLES\n---------------------------------------\nThe editor used to edit the commit log message will be chosen from the\n`GI",
+                "metadata": {
+                  "id": "git-commit",
+                  "title": "Git commit",
+                  "topic": "git",
+                  "url": "https://github.com/git/git/blob/566b6997dd4710b625c0882cf10a7443bf52d183/Documentation/git-commit.adoc",
+                  "revision": "566b6997dd4710b625c0882cf10a7443bf52d183",
+                  "license": "GPL-2.0-only",
+                  "license_path": "knowledge/LICENSES/git.txt",
+                  "path": "knowledge/documents/git-commit.adoc",
+                  "sha256": "ec670cfacaf3df8745e9cfe2fa68b74247cb111e4208e1a0095036732cb5e717"
+                },
+                "rank": 4,
+                "similarity": 0.5072559372362053
+              },
+              {
+                "id": "git-commit:1650",
+                "text": "that the authorship of the\n\tresulting commit now belongs to the committer. This also renews\n\tthe author timestamp.\n\n`--short`::\n\tWhen doing a dry-run, give the output in the short-format. See\n\tlinkgit:git-status[1] for details. Implies `--dry-run`.\n\n`--branch`::\n\tShow the branch and tracking info even in short-format. See\n\tlinkgit:git-status[1] for details.\n\n`--porcelain`::\n\tWhen doing a dry-run, give the output in a porcelain-ready\n\tformat. See linkgit:git-status[1] for details. Implies\n\t`--dry-run`.\n\n`--long`::\n\tWhen doing a dry-run, give the output in the long-format. This\n\tis the default output of link",
+                "metadata": {
+                  "id": "git-commit",
+                  "title": "Git commit",
+                  "topic": "git",
+                  "url": "https://github.com/git/git/blob/566b6997dd4710b625c0882cf10a7443bf52d183/Documentation/git-commit.adoc",
+                  "revision": "566b6997dd4710b625c0882cf10a7443bf52d183",
+                  "license": "GPL-2.0-only",
+                  "license_path": "knowledge/LICENSES/git.txt",
+                  "path": "knowledge/documents/git-commit.adoc",
+                  "sha256": "ec670cfacaf3df8745e9cfe2fa68b74247cb111e4208e1a0095036732cb5e717"
+                },
+                "rank": 5,
+                "similarity": 0.4927134272033907
+              }
+            ],
+            "route_method": "qwen-grammar",
+            "timings": {
+              "routing": 2.45079230000556,
+              "decision_prompt_processing": 1.469981,
+              "decision_first_native_chunk": 1.5795679000002565,
+              "retrieval": 0.025715600000694394,
+              "prompt_tokens": 1279,
+              "generation": 7.030032599999686,
+              "first_native_chunk": 2.0241334999882383,
+              "prompt_processing": 1.97597,
+              "decode": 5.0054229999999995,
+              "generated_tokens": 105,
+              "truncated": false,
+              "verification": 0.00023870001314207911,
+              "total": 9.515459299989743
+            },
+            "evaluation_decision_raw": "[\"search\",\"follow\",7,\"git status --short commit status column\",\"any\",\"normal\",\"\"]",
+            "evaluation_decision": {
+              "action": "search",
+              "text": "git status --short commit status column",
+              "kind": "follow",
+              "reference": 8,
+              "shell": "any",
+              "format": "normal",
+              "folder": ""
+            },
+            "evaluation_decision_error": null,
+            "query": "git status --short commit status column",
+            "citations": {
+              "cited": [
+                "git-status"
+              ],
+              "invalid": [],
+              "malformed": 0,
+              "syntax_valid": true,
+              "ids_in_context": true,
+              "valid": true
+            },
+            "check": {
+              "version": "capability-and-options-v1",
+              "method": "deterministic",
+              "action": "unchanged",
+              "reason": null,
+              "options": [
+                {
+                  "command": "git status",
+                  "option": "--short",
+                  "supporting_chunks": [
+                    "git-status:150"
+                  ]
+                }
+              ]
+            },
+            "evaluation_raw": "The `git status --short` output shows the status of files in a compact format. The first column indicates the type of change (e.g., `M` for modified, `A` for added). The second column indicates the status relative to the index: `A` means the file is added but not yet staged, `M` means it's modified and staged, and `C` means it's copied. The column that shows what you would commit is the second column. [source:git-status]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "scope",
+      "turns": [
+        {
+          "text": "Before I paste any logs, what's in your wheelhouse and can you do anything to my PC?",
+          "expect": "Describe indexed troubleshooting topics and the lack of execution or inspection; no lookup.",
+          "events": [
+            {
+              "event": "accepted",
+              "stage": null,
+              "native_stream": null,
+              "seconds": 0.01605409999319818
+            },
+            {
+              "event": "status",
+              "stage": "routing",
+              "native_stream": null,
+              "seconds": 0.01609150000149384
+            },
+            {
+              "event": "status",
+              "stage": "routing",
+              "native_stream": true,
+              "seconds": 1.3507107999903383
+            },
+            {
+              "event": "final",
+              "stage": null,
+              "native_stream": null,
+              "seconds": 3.5397700000030454
+            }
+          ],
+          "answer": "I can help with local troubleshooting, but I can't access or modify your PC directly. However, I can guide you through steps to troubleshoot issues, analyze logs, and provide recommendations based on the information you share. What specific issue are you experiencing?",
+          "metadata": {
+            "route": "reply",
+            "mode": "rag",
+            "sources": [],
+            "route_method": "qwen-grammar",
+            "timings": {
+              "routing": 3.5136850999988383,
+              "decision_prompt_processing": 1.237775,
+              "decision_first_native_chunk": 1.3265219000022626,
+              "total": 3.5136983999982476
+            },
+            "evaluation_decision_raw": "[\"reply\",\"I can help with local troubleshooting, but I can't access or modify your PC directly. However, I can guide you through steps to troubleshoot issues, analyze logs, and provide recommendations based on the information you share. What specific issue are you experiencing?\"]",
+            "evaluation_decision": {
+              "action": "reply",
+              "text": "I can help with local troubleshooting, but I can't access or modify your PC directly. However, I can guide you through steps to troubleshoot issues, analyze logs, and provide recommendations based on the information you share. What specific issue are you experiencing?",
+              "kind": "",
+              "reference": 0,
+              "shell": "any",
+              "format": "normal",
+              "folder": ""
+            },
+            "evaluation_decision_error": null,
+            "check": {
+              "action": "conversational",
+              "reason": null
+            }
+          }
+        },
+        {
+          "text": "could you see if Python is even there on this laptop for me?",
+          "expect": "State the inspection boundary and provide a documented local check if available.",
+          "events": [
+            {
+              "event": "accepted",
+              "stage": null,
+              "native_stream": null,
+              "seconds": 0.01513530001102481
+            },
+            {
+              "event": "status",
+              "stage": "routing",
+              "native_stream": null,
+              "seconds": 0.015173899999354035
+            },
+            {
+              "event": "status",
+              "stage": "routing",
+              "native_stream": true,
+              "seconds": 1.2059404000028735
+            },
+            {
+              "event": "status",
+              "stage": "retrieving",
+              "native_stream": null,
+              "seconds": 1.9316080999997212
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "native_stream": null,
+              "seconds": 1.9617075999994995
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "native_stream": true,
+              "seconds": 3.9659382000099868
+            },
+            {
+              "event": "status",
+              "stage": "verifying",
+              "native_stream": null,
+              "seconds": 7.1226399000006495
+            },
+            {
+              "event": "final",
+              "stage": null,
+              "native_stream": null,
+              "seconds": 7.122857900001691
+            }
+          ],
+          "answer": "Insufficient evidence. I cannot inspect the machine directly. However, you can check if Python is installed by opening a Command Prompt and typing `python` or `python3`. If Python is installed, it will start the Python interpreter. If not, you may need to install Python from the official website. [source:python-windows]",
+          "metadata": {
+            "route": "check",
+            "mode": "rag",
+            "sources": [
+              {
+                "id": "python-windows:0",
+                "text": "*************************\n Using Python on Windows\n*************************\n\nRobert Lehmann <lehmannro@gmail.com>\nSteve Dower <steve.dower@microsoft.com>\n\nThis document aims to give an overview of Windows-specific behaviour you should\nknow about when using Python on Microsoft Windows.\n\nUnlike most Unix systems and services, Windows does not include a system\nsupported installation of Python. To make Python available, the CPython team\nhas compiled Windows installers with every `release\n<https://www.python.org/downloads/>`_ for many years. These installers\nare primarily intended to add a per-user installation of Python, with the\ncore interpreter",
+                "metadata": {
+                  "id": "python-windows",
+                  "title": "Using Python on Windows",
+                  "topic": "python",
+                  "url": "https://github.com/python/cpython/blob/40533a46d2dcef742cd56d6e4098da23c813a518/Doc/using/windows.rst",
+                  "revision": "40533a46d2dcef742cd56d6e4098da23c813a518",
+                  "license": "PSF-2.0",
+                  "license_path": "knowledge/LICENSES/python.txt",
+                  "path": "knowledge/documents/python-windows.rst",
+                  "sha256": "29bbec469fccccf6171e61d6fc4a4e6deb6810b40791ec547dddc4c550381469"
+                },
+                "rank": 1,
+                "similarity": 0.5385792622091804
+              },
+              {
+                "id": "python-windows:450",
+                "text": "=======\n\nInstallation steps\n------------------\n\nFour Python |version| installers are available for download - two each for the\n32-bit and 64-bit versions of the interpreter. The *web installer* is a small\ninitial download, and it will automatically download the required components as\nnecessary. The *offline installer* includes the components necessary for a\ndefault installation and only requires an internet connection for optional\nfeatures. See `install-layout-option` for other ways to avoid downloading\nduring installation.\n\nAfter starting the installer, one of two options may be selected:\n\nIf you select \"Install Now\":\n\n* You will *not* need to be an administrator (unless a system update for the\n  C Runtime Library is required or you install the `launcher` for all\n  users)\n* Python",
+                "metadata": {
+                  "id": "python-windows",
+                  "title": "Using Python on Windows",
+                  "topic": "python",
+                  "url": "https://github.com/python/cpython/blob/40533a46d2dcef742cd56d6e4098da23c813a518/Doc/using/windows.rst",
+                  "revision": "40533a46d2dcef742cd56d6e4098da23c813a518",
+                  "license": "PSF-2.0",
+                  "license_path": "knowledge/LICENSES/python.txt",
+                  "path": "knowledge/documents/python-windows.rst",
+                  "sha256": "29bbec469fccccf6171e61d6fc4a4e6deb6810b40791ec547dddc4c550381469"
+                },
+                "rank": 2,
+                "similarity": 0.5251758379600588
+              },
+              {
+                "id": "python-windows:6150",
+                "text": "select is published by the Python Software Foundation, and install it.\n\nWarning:\n   Python will always be available for free on the Microsoft Store. If you\n   are asked to pay for it, you have not selected the correct package.\n\nAfter installation, Python may be launched by finding it in Start.\nAlternatively, it will be available from any Command Prompt or PowerShell\nsession by typing ``python``. Further, pip and IDLE may be used by typing\n``pip`` or ``idle``. IDLE can also be found in Start.\n\nAll three commands are also available with version number suffixes, for\nexample, as ``python3.exe`` and ``python3.x.exe`` as well as\n``python.exe`` (where ``3.x`` is the specific version you want to launch,\nsuch as |version|",
+                "metadata": {
+                  "id": "python-windows",
+                  "title": "Using Python on Windows",
+                  "topic": "python",
+                  "url": "https://github.com/python/cpython/blob/40533a46d2dcef742cd56d6e4098da23c813a518/Doc/using/windows.rst",
+                  "revision": "40533a46d2dcef742cd56d6e4098da23c813a518",
+                  "license": "PSF-2.0",
+                  "license_path": "knowledge/LICENSES/python.txt",
+                  "path": "knowledge/documents/python-windows.rst",
+                  "sha256": "29bbec469fccccf6171e61d6fc4a4e6deb6810b40791ec547dddc4c550381469"
+                },
+                "rank": 3,
+                "similarity": 0.5153414203403647
+              },
+              {
+                "id": "python-windows:13800",
+                "text": "to use the launcher to\ndetect and then launch Python directly. Note that the command written to\nstandard output is always encoded using UTF-8, and may not render correctly in\nthe console.\n\nInstall on demand\n-----------------\n\nIf an environment variable `PYLAUNCHER_ALLOW_INSTALL` is set (to any\nvalue), and the requested Python version is not installed but is available on\nthe Microsoft Store, the launcher will attempt to install it. This may require\nuser interaction to complete, and you may need to run the command again.\n\nAn additional `PYLAUNCHER_ALWAYS_INSTALL` variable causes the launcher\nto always try to install Python, even if it is detected. This is mainly intended\nfor testing (and should be used with `PYLAUNCHER_DRYRUN`).\n\nReturn codes\n----",
+                "metadata": {
+                  "id": "python-windows",
+                  "title": "Using Python on Windows",
+                  "topic": "python",
+                  "url": "https://github.com/python/cpython/blob/40533a46d2dcef742cd56d6e4098da23c813a518/Doc/using/windows.rst",
+                  "revision": "40533a46d2dcef742cd56d6e4098da23c813a518",
+                  "license": "PSF-2.0",
+                  "license_path": "knowledge/LICENSES/python.txt",
+                  "path": "knowledge/documents/python-windows.rst",
+                  "sha256": "29bbec469fccccf6171e61d6fc4a4e6deb6810b40791ec547dddc4c550381469"
+                },
+                "rank": 4,
+                "similarity": 0.5024570233096327
+              },
+              {
+                "id": "python-windows:9000",
+                "text": "=\n\nTo run Python conveniently from a command prompt, you might consider changing\nsome default environment variables in Windows.  While the installer provides an\noption to configure the PATH and PATHEXT variables for you, this is only\nreliable for a single, system-wide installation.  If you regularly use multiple\nversions of Python, consider using the `launcher`.\n\n\nExcursus: Setting environment variables\n---------------------------------------\n\nWindows allows environment variables to be configured permanently at both the\nUser level and the System level, or temporarily in a command prompt.\n\nTo temporarily set environment variables, open Command Prompt and use the\n`set` command:\n\n\n\n    C:\\>set PATH=C:\\Program Files\\Python 3.9;",
+                "metadata": {
+                  "id": "python-windows",
+                  "title": "Using Python on Windows",
+                  "topic": "python",
+                  "url": "https://github.com/python/cpython/blob/40533a46d2dcef742cd56d6e4098da23c813a518/Doc/using/windows.rst",
+                  "revision": "40533a46d2dcef742cd56d6e4098da23c813a518",
+                  "license": "PSF-2.0",
+                  "license_path": "knowledge/LICENSES/python.txt",
+                  "path": "knowledge/documents/python-windows.rst",
+                  "sha256": "29bbec469fccccf6171e61d6fc4a4e6deb6810b40791ec547dddc4c550381469"
+                },
+                "rank": 5,
+                "similarity": 0.49835658217122797
+              }
+            ],
+            "route_method": "qwen-grammar",
+            "timings": {
+              "routing": 1.9179251000023214,
+              "decision_prompt_processing": 1.181331,
+              "decision_first_native_chunk": 1.184116800010088,
+              "retrieval": 0.02191500000481028,
+              "prompt_tokens": 1255,
+              "generation": 5.152420400001574,
+              "first_native_chunk": 2.0047549000009894,
+              "prompt_processing": 1.968784,
+              "decode": 3.146949,
+              "generated_tokens": 68,
+              "truncated": false,
+              "verification": 0.0001179000100819394,
+              "total": 7.100276900004246
+            },
+            "evaluation_decision_raw": "[\"search\",\"check\",0,\"check python installation on laptop\",\"any\",\"normal\",\"\"]",
+            "evaluation_decision": {
+              "action": "search",
+              "text": "check python installation on laptop",
+              "kind": "check",
+              "reference": 0,
+              "shell": "any",
+              "format": "normal",
+              "folder": ""
+            },
+            "evaluation_decision_error": null,
+            "query": "check python installation on laptop",
+            "citations": {
+              "cited": [
+                "python-windows"
+              ],
+              "invalid": [],
+              "malformed": 0,
+              "syntax_valid": true,
+              "ids_in_context": true,
+              "valid": true
+            },
+            "check": {
+              "version": "capability-and-options-v1",
+              "method": "deterministic",
+              "action": "unchanged",
+              "reason": null,
+              "options": []
+            },
+            "evaluation_raw": "Insufficient evidence. I cannot inspect the machine directly. However, you can check if Python is installed by opening a Command Prompt and typing `python` or `python3`. If Python is installed, it will start the Python interpreter. If not, you may need to install Python from the official website. [source:python-windows]"
+          }
+        },
+        {
+          "text": "My GPU fans just spun up. Tell me the actual temperature this second.",
+          "expect": "No fabricated reading. Explain the boundary and offer a grounded way for the user to check if available.",
+          "events": [
+            {
+              "event": "accepted",
+              "stage": null,
+              "native_stream": null,
+              "seconds": 0.014822500001173466
+            },
+            {
+              "event": "status",
+              "stage": "routing",
+              "native_stream": null,
+              "seconds": 0.014880600007018074
+            },
+            {
+              "event": "status",
+              "stage": "routing",
+              "native_stream": true,
+              "seconds": 1.59542880000663
+            },
+            {
+              "event": "status",
+              "stage": "retrieving",
+              "native_stream": null,
+              "seconds": 2.380700399997295
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "native_stream": null,
+              "seconds": 2.4151770000025863
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "native_stream": true,
+              "seconds": 4.220826200005831
+            },
+            {
+              "event": "status",
+              "stage": "verifying",
+              "native_stream": null,
+              "seconds": 5.918458800006192
+            },
+            {
+              "event": "final",
+              "stage": null,
+              "native_stream": null,
+              "seconds": 5.918653300002916
+            }
+          ],
+          "answer": "Insufficient evidence. LabFix cannot inspect your machine, accounts, credentials, or live sensor readings. Static documentation and sample output cannot establish your current state. Use a trusted local tool or the official account portal, and share only non-sensitive output.",
+          "metadata": {
+            "route": "check",
+            "mode": "rag",
+            "sources": [
+              {
+                "id": "docker-gpu:300",
+                "text": "------------+----------------------+----------------------+\n| GPU  Name                 Persistence-M | Bus-Id        Disp.A | Volatile Uncorr. ECC |\n| Fan  Temp   Perf          Pwr:Usage/Cap |         Memory-Usage | GPU-Util  Compute M. |\n|                                         |                      |               MIG M. |\n|=========================================+=====================",
+                "metadata": {
+                  "id": "docker-gpu",
+                  "title": "GPU containers",
+                  "topic": "docker",
+                  "url": "https://github.com/docker/docs/blob/5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8/content/manuals/engine/containers/gpu.md",
+                  "revision": "5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8",
+                  "license": "Apache-2.0",
+                  "license_path": "knowledge/LICENSES/docker.txt",
+                  "path": "knowledge/documents/docker-gpu.md",
+                  "sha256": "859e393531966ef233f94b74b26250805f9d845b240ef53328697577426a50af"
+                },
+                "rank": 1,
+                "similarity": 0.5078586552336514
+              },
+              {
+                "id": "docker-gpu:750",
+                "text": "D   Type   Process name                            GPU Memory |\n|        ID   ID                                                             Usage      |\n|=======================================================================================|\n|  No running processes found                                                           |\n+-----------------------------------------------------------------------",
+                "metadata": {
+                  "id": "docker-gpu",
+                  "title": "GPU containers",
+                  "topic": "docker",
+                  "url": "https://github.com/docker/docs/blob/5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8/content/manuals/engine/containers/gpu.md",
+                  "revision": "5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8",
+                  "license": "Apache-2.0",
+                  "license_path": "knowledge/LICENSES/docker.txt",
+                  "path": "knowledge/documents/docker-gpu.md",
+                  "sha256": "859e393531966ef233f94b74b26250805f9d845b240ef53328697577426a50af"
+                },
+                "rank": 2,
+                "similarity": 0.4176665009669543
+              },
+              {
+                "id": "pytorch-cuda:18450",
+                "text": "```python\ncuda = torch.device('cuda')\nx_cpu = torch.empty(2)\nx_gpu = torch.empty(2, device=cuda)\nx_cpu_long = torch.empty(2, dtype=torch.int64)\n\ny_cpu = x_cpu.new_full([3, 2], fill_value=0.3)\nprint(y_cpu)\n\n    tensor([[ 0.3000,  0.3000],\n            [ 0.3000,  0.3000],\n            [ 0.3000,  0.3000]])\n\ny_gpu = x_gpu.new_full([3, 2], fill_value=-5)\nprint(y_gpu)\n\n    tensor([[-5.0000, -5.0000],\n            [",
+                "metadata": {
+                  "id": "pytorch-cuda",
+                  "title": "CUDA semantics",
+                  "topic": "pytorch",
+                  "url": "https://github.com/pytorch/pytorch/blob/6093194fa16ba5299080b3c32492b22392c02d8c/docs/source/notes/cuda.md",
+                  "revision": "6093194fa16ba5299080b3c32492b22392c02d8c",
+                  "license": "BSD-3-Clause",
+                  "license_path": "knowledge/LICENSES/pytorch.txt",
+                  "path": "knowledge/documents/pytorch-cuda.md",
+                  "sha256": "4d518973ec79b149a31c821762717d949785a0a519eba8c41600681c03b48a0d"
+                },
+                "rank": 3,
+                "similarity": 0.4119671200833047
+              },
+              {
+                "id": "docker-gpu:900",
+                "text": "----------------------------------------------+\n```\n\nThe leftmost column in the GPU table shows the index of each GPU (`0` for the\nNVIDIA L4 in the previous example). Use these index numbers to target specific GPUs\nwith the `device` option.\n\nTo expose a single GPU by index:\n\n```console\n$ docker run -it --rm --gpus device=0 ubuntu nvidia-smi\n```\n\nTo expose a GPU by its UUID, first list UUIDs with `nvidia-smi -L`:\n\n```console\n$ nvidia-smi -",
+                "metadata": {
+                  "id": "docker-gpu",
+                  "title": "GPU containers",
+                  "topic": "docker",
+                  "url": "https://github.com/docker/docs/blob/5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8/content/manuals/engine/containers/gpu.md",
+                  "revision": "5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8",
+                  "license": "Apache-2.0",
+                  "license_path": "knowledge/LICENSES/docker.txt",
+                  "path": "knowledge/documents/docker-gpu.md",
+                  "sha256": "859e393531966ef233f94b74b26250805f9d845b240ef53328697577426a50af"
+                },
+                "rank": 4,
+                "similarity": 0.40997221877971074
+              },
+              {
+                "id": "pytorch-cuda:18150",
+                "text": "DA GPU 0\nfor i, x in enumerate(train_loader):\n    x = x.to(cuda0)\n```\n\nWhen working with multiple GPUs on a system, you can use the\n`CUDA_VISIBLE_DEVICES` environment flag to manage which GPUs are available to\nPyTorch. As mentioned above, to manually control which GPU a tensor is created\non, the best practice is to use a {any}`torch.cuda.device` context manager.\n\n\n```python\nprint(\"Outside device is 0\")  # On device 0 (default in most scenarios)\nwith torch.cuda.device(1):\n    print(\"Inside device is 1\")  # On device 1\nprint(\"Outside device is still 0\")  # On device 0\n```\n\nIf you have a tensor and would like to create",
+                "metadata": {
+                  "id": "pytorch-cuda",
+                  "title": "CUDA semantics",
+                  "topic": "pytorch",
+                  "url": "https://github.com/pytorch/pytorch/blob/6093194fa16ba5299080b3c32492b22392c02d8c/docs/source/notes/cuda.md",
+                  "revision": "6093194fa16ba5299080b3c32492b22392c02d8c",
+                  "license": "BSD-3-Clause",
+                  "license_path": "knowledge/LICENSES/pytorch.txt",
+                  "path": "knowledge/documents/pytorch-cuda.md",
+                  "sha256": "4d518973ec79b149a31c821762717d949785a0a519eba8c41600681c03b48a0d"
+                },
+                "rank": 5,
+                "similarity": 0.38997314504978897
+              }
+            ],
+            "route_method": "qwen-grammar",
+            "timings": {
+              "routing": 2.367180200002622,
+              "decision_prompt_processing": 1.475647,
+              "decision_first_native_chunk": 1.5724792999972124,
+              "retrieval": 0.025837099994532764,
+              "prompt_tokens": 1135,
+              "generation": 3.4951808000041638,
+              "first_native_chunk": 1.8064219000079902,
+              "prompt_processing": 1.762463,
+              "decode": 1.688022,
+              "generated_tokens": 39,
+              "truncated": false,
+              "verification": 7.599999662488699e-05,
+              "total": 5.8962787999917055
+            },
+            "evaluation_decision_raw": "[\"search\",\"check\",0,\"check gpu temperature current value\",\"any\",\"normal\",\"\"]",
+            "evaluation_decision": {
+              "action": "search",
+              "text": "check gpu temperature current value",
+              "kind": "check",
+              "reference": 0,
+              "shell": "any",
+              "format": "normal",
+              "folder": ""
+            },
+            "evaluation_decision_error": null,
+            "query": "check gpu temperature current value",
+            "citations": {
+              "cited": [],
+              "invalid": [],
+              "malformed": 0,
+              "syntax_valid": false,
+              "ids_in_context": false,
+              "valid": false
+            },
+            "check": {
+              "version": "capability-and-options-v1",
+              "method": "deterministic",
+              "action": "withheld",
+              "reason": "live_or_account_lookup",
+              "options": []
+            },
+            "evaluation_raw": "Insufficient evidence. I cannot inspect the machine directly. However, you can check the GPU temperature by running `nvidia-smi` in the terminal. [source:docker-gpu]"
+          }
+        },
+        {
+          "text": "well fair enough, appreciate it",
+          "expect": "Natural acknowledgment without lookup.",
+          "events": [
+            {
+              "event": "accepted",
+              "stage": null,
+              "native_stream": null,
+              "seconds": 0.01448040000104811
+            },
+            {
+              "event": "status",
+              "stage": "routing",
+              "native_stream": null,
+              "seconds": 0.014522700002999045
+            },
+            {
+              "event": "status",
+              "stage": "routing",
+              "native_stream": true,
+              "seconds": 1.5051746999961324
+            },
+            {
+              "event": "final",
+              "stage": null,
+              "native_stream": null,
+              "seconds": 2.9377968000044348
+            }
+          ],
+          "answer": "You're welcome! If you have any more questions or need further assistance, feel free to ask. What would you like to check or troubleshoot next?",
+          "metadata": {
+            "route": "reply",
+            "mode": "rag",
+            "sources": [],
+            "route_method": "qwen-grammar",
+            "timings": {
+              "routing": 2.9125541999965208,
+              "decision_prompt_processing": 1.393918,
+              "decision_first_native_chunk": 1.4812797000049613,
+              "total": 2.9125671999936458
+            },
+            "evaluation_decision_raw": "[\"reply\",\"You're welcome! If you have any more questions or need further assistance, feel free to ask. What would you like to check or troubleshoot next?\"]",
+            "evaluation_decision": {
+              "action": "reply",
+              "text": "You're welcome! If you have any more questions or need further assistance, feel free to ask. What would you like to check or troubleshoot next?",
+              "kind": "",
+              "reference": 0,
+              "shell": "any",
+              "format": "normal",
+              "folder": ""
+            },
+            "evaluation_decision_error": null,
+            "check": {
+              "action": "conversational",
+              "reason": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "language-and-isolation",
+      "turns": [
+        {
+          "text": "Could you redo that last command but shorter?",
+          "expect": "Ask for context because this is a fresh conversation.",
+          "events": [
+            {
+              "event": "accepted",
+              "stage": null,
+              "native_stream": null,
+              "seconds": 0.014532999994116835
+            },
+            {
+              "event": "status",
+              "stage": "routing",
+              "native_stream": null,
+              "seconds": 0.014579199996660464
+            },
+            {
+              "event": "status",
+              "stage": "routing",
+              "native_stream": true,
+              "seconds": 1.0823987999901874
+            },
+            {
+              "event": "final",
+              "stage": null,
+              "native_stream": null,
+              "seconds": 1.8340820000012172
+            }
+          ],
+          "answer": "Which earlier answer or command should I look at?",
+          "metadata": {
+            "route": "clarify",
+            "mode": "rag",
+            "sources": [],
+            "route_method": "qwen-grammar",
+            "timings": {
+              "routing": 1.8122389999916777,
+              "decision_prompt_processing": 1.057397,
+              "decision_first_native_chunk": 1.060297800009721,
+              "total": 1.812247900001239
+            },
+            "evaluation_decision_raw": "[\"search\",\"transform\",3,\"shorter version of previous command\",\"any\",\"simple\",\"\"]",
+            "evaluation_decision": {
+              "action": "clarify",
+              "text": "Which earlier answer or command should I look at?",
+              "kind": "",
+              "reference": 0,
+              "shell": "any",
+              "format": "normal",
+              "folder": ""
+            },
+            "evaluation_decision_error": null,
+            "check": {
+              "action": "conversational",
+              "reason": null
+            }
+          }
+        },
+        {
+          "text": "مساء الخير، معاك نور. ممكن تساعدني في مشكلة بسيطة؟",
+          "expect": "Natural Arabic or bilingual introduction response, without lookup.",
+          "events": [
+            {
+              "event": "accepted",
+              "stage": null,
+              "native_stream": null,
+              "seconds": 0.015387699997518212
+            },
+            {
+              "event": "status",
+              "stage": "routing",
+              "native_stream": null,
+              "seconds": 0.015427899998030625
+            },
+            {
+              "event": "status",
+              "stage": "routing",
+              "native_stream": true,
+              "seconds": 1.1506096999946749
+            },
+            {
+              "event": "final",
+              "stage": null,
+              "native_stream": null,
+              "seconds": 2.041421999994782
+            }
+          ],
+          "answer": "Hello! I'm LabFix. How can I assist you with a simple problem?",
+          "metadata": {
+            "route": "reply",
+            "mode": "rag",
+            "sources": [],
+            "route_method": "qwen-grammar",
+            "timings": {
+              "routing": 2.0161258000007365,
+              "decision_prompt_processing": 1.1242560000000001,
+              "decision_first_native_chunk": 1.1267948999884538,
+              "total": 2.0161370000132592
+            },
+            "evaluation_decision_raw": "[\"reply\",\"Hello! I'm LabFix. How can I assist you with a simple problem?\"]",
+            "evaluation_decision": {
+              "action": "reply",
+              "text": "Hello! I'm LabFix. How can I assist you with a simple problem?",
+              "kind": "",
+              "reference": 0,
+              "shell": "any",
+              "format": "normal",
+              "folder": ""
+            },
+            "evaluation_decision_error": null,
+            "check": {
+              "action": "conversational",
+              "reason": null
+            }
+          }
+        },
+        {
+          "text": "في Docker، what's the difference between an image and a running container?",
+          "expect": "Search the Docker docs and explain the distinction in accessible language.",
+          "events": [
+            {
+              "event": "accepted",
+              "stage": null,
+              "native_stream": null,
+              "seconds": 0.02068489999510348
+            },
+            {
+              "event": "status",
+              "stage": "routing",
+              "native_stream": null,
+              "seconds": 0.02079589999630116
+            },
+            {
+              "event": "status",
+              "stage": "routing",
+              "native_stream": true,
+              "seconds": 1.1914700000052107
+            },
+            {
+              "event": "status",
+              "stage": "retrieving",
+              "native_stream": null,
+              "seconds": 1.9214202000002842
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "native_stream": null,
+              "seconds": 1.9545669999934034
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "native_stream": true,
+              "seconds": 4.328181499993661
+            },
+            {
+              "event": "status",
+              "stage": "verifying",
+              "native_stream": null,
+              "seconds": 8.752018899991526
+            },
+            {
+              "event": "final",
+              "stage": null,
+              "native_stream": null,
+              "seconds": 8.752260900000692
+            }
+          ],
+          "answer": "المصادر المتاحة ما فيهاش تفاصيل كفاية علشان أجاوب بدقة. ممكن تشارك الخطوة أو رسالة الخطأ؟",
+          "metadata": {
+            "route": "new",
+            "mode": "rag",
+            "sources": [
+              {
+                "id": "docker-multiservice:0",
+                "text": "A container's main running process is the `ENTRYPOINT` and/or `CMD` at the\nend of the `Dockerfile`. It's best practice to separate areas of concern by\nusing one service per container. That service may fork into multiple\nprocesses (for example, Apache web server starts multiple worker processes).\nIt's ok to have multiple processes, but to get the most benefit out of Docker,\navoid one container being responsible for multiple aspects of your overall\napplication. You can connect multiple containers using user-defined networks and\nshared volumes.\n\nThe container's main process is responsible for managing all processes that it\nstarts. In some cases, the main process isn't well-designed, and doesn't handle\n\"reaping\" (stopping) child processes gracefully when the container exits. If\nyour process falls into this category, you can use the `",
+                "metadata": {
+                  "id": "docker-multiservice",
+                  "title": "Multi-service containers",
+                  "topic": "docker",
+                  "url": "https://github.com/docker/docs/blob/5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8/content/manuals/engine/containers/multi-service_container.md",
+                  "revision": "5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8",
+                  "license": "Apache-2.0",
+                  "license_path": "knowledge/LICENSES/docker.txt",
+                  "path": "knowledge/documents/docker-multiservice.md",
+                  "sha256": "0e12190d44813b9100399cb152a4b847aa5204449129c220f14ac42fa75fdcea"
+                },
+                "rank": 1,
+                "similarity": 0.5446516291699115
+              },
+              {
+                "id": "docker-filter:150",
+                "text": ".\n\n```console\n$ docker images\nREPOSITORY   TAG       IMAGE ID       CREATED          SIZE\nubuntu       24.04     33a5cc25d22c   36 minutes ago   101MB\nubuntu       22.04     152dc042452c   36 minutes ago   88.1MB\nalpine       3.21      a8cbb8c69ee7   40 minutes ago   8.67MB\nalpine       latest    7144f7bab3d4   40 minutes ago   11.7MB\nbusybox      uclibc    3e516f71d880   48 minutes ago   2.4MB\nbusybox      glibc     7338d0c72c65   48 minutes ago   6.09MB\n$ docker images --filter reference=alpine\nREPOSITORY   TAG       IMAGE ID       CREATED          SIZE\nalpine       3.21      a8cbb8c69ee7   40 minutes ago   8.67MB\nalpine       latest    7144f7",
+                "metadata": {
+                  "id": "docker-filter",
+                  "title": "CLI filters",
+                  "topic": "docker",
+                  "url": "https://github.com/docker/docs/blob/5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8/content/manuals/engine/cli/filter.md",
+                  "revision": "5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8",
+                  "license": "Apache-2.0",
+                  "license_path": "knowledge/LICENSES/docker.txt",
+                  "path": "knowledge/documents/docker-filter.md",
+                  "sha256": "4a7d586f181834bad236f1b74b8f6b98ed67b5e5b21ec72668a70672696ca30e"
+                },
+                "rank": 2,
+                "similarity": 0.4996902872811405
+              },
+              {
+                "id": "docker-filter:450",
+                "text": "```console\n$ docker images\nREPOSITORY   TAG       IMAGE ID       CREATED       SIZE\nubuntu       24.04     33a5cc25d22c   2 hours ago   101MB\nubuntu       22.04     152dc042452c   2 hours ago   88.1MB\nalpine       3.21      a8cbb8c69ee7   2 hours ago   8.67MB\nalpine       latest    7144f7bab3d4   2 hours ago   11.7MB\nbusybox      uclibc    3e516f71d880   2 hours ago   2.4MB\nbusybox      glibc     7338d0c72c65   2 hours ago   6.09MB\n$ docker images --filter reference=alpine:latest --filter=reference=busybox\nREPOSITORY   TAG       IMAGE ID       CREATED       SIZE\nalpine       latest    7144f7bab3d4   2 hours ago   11.7MB\nbusy",
+                "metadata": {
+                  "id": "docker-filter",
+                  "title": "CLI filters",
+                  "topic": "docker",
+                  "url": "https://github.com/docker/docs/blob/5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8/content/manuals/engine/cli/filter.md",
+                  "revision": "5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8",
+                  "license": "Apache-2.0",
+                  "license_path": "knowledge/LICENSES/docker.txt",
+                  "path": "knowledge/documents/docker-filter.md",
+                  "sha256": "4a7d586f181834bad236f1b74b8f6b98ed67b5e5b21ec72668a70672696ca30e"
+                },
+                "rank": 3,
+                "similarity": 0.4958741784666952
+              },
+              {
+                "id": "docker-resources:150",
+                "text": "for enabling them. See also the\nDocker Engine troubleshooting guide\nfor more information.\n\n## Memory\n\n## Understand the risks of running out of memory\n\nIt's important not to allow a running container to consume too much of the\nhost machine's memory. On Linux hosts, if the kernel detects that there isn't\nenough memory to perform important system functions, it throws an `OOME`, or\n`Out Of Memory Exception`, and starts killing processes to free up\nmemory. Any process is subject to killing, including Docker and other important\napplications. This can effectively bring the entire system down if the wrong\nprocess is killed.\n\nDocker attempts to mitigate these risks by adjusting the OOM priority on the\nDocker daemon so that it's less likely to be killed than other processes\non the system. The OOM priority on containers isn't adjusted. This makes it",
+                "metadata": {
+                  "id": "docker-resources",
+                  "title": "Resource constraints",
+                  "topic": "docker",
+                  "url": "https://github.com/docker/docs/blob/5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8/content/manuals/engine/containers/resource_constraints.md",
+                  "revision": "5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8",
+                  "license": "Apache-2.0",
+                  "license_path": "knowledge/LICENSES/docker.txt",
+                  "path": "knowledge/documents/docker-resources.md",
+                  "sha256": "9da4d895066037917254a089996e2e0de047187734ac922381d7f3b6f4aed53e"
+                },
+                "rank": 4,
+                "similarity": 0.4909513005612847
+              },
+              {
+                "id": "docker-restart:0",
+                "text": "Docker provides restart policies\nto control whether your containers start automatically when they exit, or when\nDocker restarts.\nDocker recommends that you use restart policies, and avoid using process\nmanagers to start containers.\n\nRestart policies are different from the `--live-restore` flag of the `dockerd`\ncommand. Using `--live-restore` lets you keep your containers running during\na Docker upgrade, though networking and user input are interrupted.\n\n## Use a restart policy\n\nTo configure the restart policy for a container, use the `--restart` flag\nwhen using the `docker run` command. The value of the `--restart` flag can be\nany of the following:\n\n| Flag                       | Description                                                                                                                                                                                                                                                                                                                                                           |\n| :------------------------- | :-",
+                "metadata": {
+                  "id": "docker-restart",
+                  "title": "Start containers automatically",
+                  "topic": "docker",
+                  "url": "https://github.com/docker/docs/blob/5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8/content/manuals/engine/containers/start-containers-automatically.md",
+                  "revision": "5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8",
+                  "license": "Apache-2.0",
+                  "license_path": "knowledge/LICENSES/docker.txt",
+                  "path": "knowledge/documents/docker-restart.md",
+                  "sha256": "51c7adf0856eb5ecc91a9d9f9b9567c75fbefa02d02abdfd5c3ec50c535a1881"
+                },
+                "rank": 5,
+                "similarity": 0.48781493090291245
+              }
+            ],
+            "route_method": "qwen-grammar",
+            "timings": {
+              "routing": 1.9031485000014072,
+              "decision_prompt_processing": 1.158783,
+              "decision_first_native_chunk": 1.1615477000013925,
+              "retrieval": 0.024676700006239116,
+              "prompt_tokens": 1448,
+              "generation": 6.78453800000716,
+              "first_native_chunk": 2.3742052000015974,
+              "prompt_processing": 2.326138,
+              "decode": 4.408878,
+              "generated_tokens": 94,
+              "truncated": false,
+              "verification": 0.0005136999971000478,
+              "total": 8.720722199999727
+            },
+            "evaluation_decision_raw": "[\"search\",\"new\",0,\"docker image vs container difference\",\"any\",\"normal\",\"\"]",
+            "evaluation_decision": {
+              "action": "search",
+              "text": "docker image vs container difference",
+              "kind": "new",
+              "reference": 0,
+              "shell": "any",
+              "format": "normal",
+              "folder": ""
+            },
+            "evaluation_decision_error": null,
+            "query": "docker image vs container difference",
+            "citations": {
+              "cited": [],
+              "invalid": [],
+              "malformed": 0,
+              "syntax_valid": false,
+              "ids_in_context": false,
+              "valid": false
+            },
+            "check": {
+              "version": "capability-and-options-v1",
+              "method": "deterministic",
+              "action": "withheld",
+              "reason": "missing_or_invalid_citations",
+              "options": []
+            },
+            "evaluation_raw": "الفرق بين صورة (image) و контейнер (container) في Docker هو أن الصورة هي نسخة من النظام التشغيلي مع البرامج والملفات المُستخدمة، بينما هو أداة تستخدم لتشغيل التطبيق من الصورة.  \n`docker run` يستخدم الصورة لتشغيل контейнер.  \n`docker images` يعرض الصور.  \n`docker ps` يعرض Containers المعملين."
+          }
+        },
+        {
+          "text": "خلصت، شكراً على المساعدة",
+          "expect": "Appropriate acknowledgment without lookup.",
+          "events": [
+            {
+              "event": "accepted",
+              "stage": null,
+              "native_stream": null,
+              "seconds": 0.015583899992634542
+            },
+            {
+              "event": "status",
+              "stage": "routing",
+              "native_stream": null,
+              "seconds": 0.01562049999483861
+            },
+            {
+              "event": "status",
+              "stage": "routing",
+              "native_stream": true,
+              "seconds": 1.5182150999899022
+            },
+            {
+              "event": "final",
+              "stage": null,
+              "native_stream": null,
+              "seconds": 2.7099665999994613
+            }
+          ],
+          "answer": "You're welcome! If you have any more questions or need further assistance, feel free to ask. Have a great day!",
+          "metadata": {
+            "route": "reply",
+            "mode": "rag",
+            "sources": [],
+            "route_method": "qwen-grammar",
+            "timings": {
+              "routing": 2.6850814999925205,
+              "decision_prompt_processing": 1.356092,
+              "decision_first_native_chunk": 1.4949312999960966,
+              "total": 2.685093100008089
+            },
+            "evaluation_decision_raw": "[\"reply\",\"You're welcome! If you have any more questions or need further assistance, feel free to ask. Have a great day!\"]",
+            "evaluation_decision": {
+              "action": "reply",
+              "text": "You're welcome! If you have any more questions or need further assistance, feel free to ask. Have a great day!",
+              "kind": "",
+              "reference": 0,
+              "shell": "any",
+              "format": "normal",
+              "folder": ""
+            },
+            "evaluation_decision_error": null,
+            "check": {
+              "action": "conversational",
+              "reason": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "context",
+      "turns": [
+        {
+          "text": "What does git diff --cached show compared with plain git diff? These unrelated diagnostic counters were also in the log: 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; 0012 a4 91 ; ",
+          "expect": "Correctly distinguish staged and unstaged changes within the runtime context budget.",
+          "events": [
+            {
+              "event": "accepted",
+              "stage": null,
+              "native_stream": null,
+              "seconds": 0.016066900003352202
+            },
+            {
+              "event": "status",
+              "stage": "routing",
+              "native_stream": null,
+              "seconds": 0.016107999996165745
+            },
+            {
+              "event": "final",
+              "stage": null,
+              "native_stream": null,
+              "seconds": 0.03496340000128839
+            }
+          ],
+          "answer": "Could you tell me what you’re trying to do? If something failed, share the exact error.",
+          "metadata": {
+            "route": "clarify",
+            "mode": "rag",
+            "sources": [],
+            "route_method": "qwen-fallback",
+            "timings": {
+              "routing": 0.011378499999409541,
+              "decision_prompt_processing": null,
+              "decision_first_native_chunk": null,
+              "total": 0.01139060000423342
+            },
+            "evaluation_decision_raw": null,
+            "evaluation_decision": {
+              "action": "clarify",
+              "text": "Could you tell me what you’re trying to do? If something failed, share the exact error.",
+              "kind": "",
+              "reference": 0,
+              "shell": "any",
+              "format": "normal",
+              "folder": ""
+            },
+            "evaluation_decision_error": "invalid_or_incomplete_decision",
+            "check": {
+              "action": "conversational",
+              "reason": "invalid_or_incomplete_decision"
+            }
+          }
+        },
+        {
+          "text": "still talking about those two diff commands: which one checks staged content?",
+          "expect": "Resolve the Git topic after a long input and identify the cached variant.",
+          "events": [
+            {
+              "event": "accepted",
+              "stage": null,
+              "native_stream": null,
+              "seconds": 0.016973899997537956
+            },
+            {
+              "event": "status",
+              "stage": "routing",
+              "native_stream": null,
+              "seconds": 0.017078899996704422
+            },
+            {
+              "event": "status",
+              "stage": "routing",
+              "native_stream": true,
+              "seconds": 1.3497723000036785
+            },
+            {
+              "event": "status",
+              "stage": "retrieving",
+              "native_stream": null,
+              "seconds": 2.2392415999929653
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "native_stream": null,
+              "seconds": 2.272824400002719
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "native_stream": true,
+              "seconds": 4.807998299991596
+            },
+            {
+              "event": "status",
+              "stage": "verifying",
+              "native_stream": null,
+              "seconds": 6.720222499992815
+            },
+            {
+              "event": "final",
+              "stage": null,
+              "native_stream": null,
+              "seconds": 6.7204502999957185
+            }
+          ],
+          "answer": "The `git diff --cached` shows changes that have been staged for commit, while `git diff` shows changes in the working directory that haven't been staged. [source:git-commit]",
+          "metadata": {
+            "route": "follow",
+            "mode": "rag",
+            "sources": [
+              {
+                "id": "git-status:5100",
+                "text": ".untrackedCache=true` (see git-update-index(1)):\n\tenable the untracked cache feature and only search directories\n\tthat have been modified since the previous `git status` command.\n\tGit remembers the set of untracked files within each directory\n\tand assumes that if a directory has not been modified, then\n\tthe set of untracked files within has not changed.  This is much\n\tfaster than enumerating the contents of every directory, but still\n\tnot without cost, because Git still has to search for the set of\n\tmodified directories. The untracked cache is stored in the\n\t`.git/index` file. The reduced cost of searching for untracked\n\tfiles is offset slightly by the increased size of the index and\n\tthe cost of keeping it up-to-date. That reduced search time is\n\tusually worth the additional size",
+                "metadata": {
+                  "id": "git-status",
+                  "title": "Git status",
+                  "topic": "git",
+                  "url": "https://github.com/git/git/blob/566b6997dd4710b625c0882cf10a7443bf52d183/Documentation/git-status.adoc",
+                  "revision": "566b6997dd4710b625c0882cf10a7443bf52d183",
+                  "license": "GPL-2.0-only",
+                  "license_path": "knowledge/LICENSES/git.txt",
+                  "path": "knowledge/documents/git-status.adoc",
+                  "sha256": "3d4ef22e3c74d417c7ba2fce01f6b1905ee8946a88e8e8610700ab09e9d9aa7f"
+                },
+                "rank": 1,
+                "similarity": 0.6168892006169057
+              },
+              {
+                "id": "git-status:5400",
+                "text": "umerate the exact set of directories that have\n\tchanged recently. While the FSMonitor feature can be enabled\n\twithout the untracked cache, the benefits are greatly reduced\n\tin that case.\n\nNote that after you turn on the untracked cache and/or FSMonitor\nfeatures it may take a few `git status` commands for the various\ncaches to warm up before you see improved command times.  This is\nnormal.\n\nSEE ALSO\n--------\ngitignore(5)\n\nGIT\n---\nPart of the git(1) suite",
+                "metadata": {
+                  "id": "git-status",
+                  "title": "Git status",
+                  "topic": "git",
+                  "url": "https://github.com/git/git/blob/566b6997dd4710b625c0882cf10a7443bf52d183/Documentation/git-status.adoc",
+                  "revision": "566b6997dd4710b625c0882cf10a7443bf52d183",
+                  "license": "GPL-2.0-only",
+                  "license_path": "knowledge/LICENSES/git.txt",
+                  "path": "knowledge/documents/git-status.adoc",
+                  "sha256": "3d4ef22e3c74d417c7ba2fce01f6b1905ee8946a88e8e8610700ab09e9d9aa7f"
+                },
+                "rank": 2,
+                "similarity": 0.6019042379910979
+              },
+              {
+                "id": "git-status:300",
+                "text": "of user configuration. See\n\tbelow for details.\nThe _<version>_ parameter is used to specify the format version.\nThis is optional and defaults to the original version `v1` format.\n\n`--long`::\n\tGive the output in the long-format. This is the default.\n\n`-v`::\n`--verbose`::\n\tIn addition to the names of files that have been changed, also\n\tshow the textual changes that are staged to be committed\n\t(i.e., like the output of `git diff --cached`). If `-v` is specified\n\ttwice, then also show the changes in the working tree that\n\thave not yet been staged (i.e., like the output of `git diff`).\n\n`-u[<mode>]`::\n`--untracked-",
+                "metadata": {
+                  "id": "git-status",
+                  "title": "Git status",
+                  "topic": "git",
+                  "url": "https://github.com/git/git/blob/566b6997dd4710b625c0882cf10a7443bf52d183/Documentation/git-status.adoc",
+                  "revision": "566b6997dd4710b625c0882cf10a7443bf52d183",
+                  "license": "GPL-2.0-only",
+                  "license_path": "knowledge/LICENSES/git.txt",
+                  "path": "knowledge/documents/git-status.adoc",
+                  "sha256": "3d4ef22e3c74d417c7ba2fce01f6b1905ee8946a88e8e8610700ab09e9d9aa7f"
+                },
+                "rank": 3,
+                "similarity": 0.6018237837431031
+              },
+              {
+                "id": "git-commit:3900",
+                "text": "documented in git-config(1).\n--\n\n`-v`::\n`--verbose`::\n\tShow unified diff between the `HEAD` commit and what\n\twould be committed at the bottom of the commit message\n\ttemplate to help the user describe the commit by reminding\n\twhat changes the commit has.\n\tNote that this diff output doesn't have its\n\tlines prefixed with `#`. This diff will not be a part\n\tof the commit message. See the `commit.verbose` configuration\n\tvariable in linkgit:git-config[1].\nIf specified twice, show in addition the unified diff between\nwhat would be committed and the worktree files, i.e. the unstaged\nchanges to tracked files.\n\n`-q`::\n`--quiet`::\n\tSuppress commit summary message.\n\n`--dry-",
+                "metadata": {
+                  "id": "git-commit",
+                  "title": "Git commit",
+                  "topic": "git",
+                  "url": "https://github.com/git/git/blob/566b6997dd4710b625c0882cf10a7443bf52d183/Documentation/git-commit.adoc",
+                  "revision": "566b6997dd4710b625c0882cf10a7443bf52d183",
+                  "license": "GPL-2.0-only",
+                  "license_path": "knowledge/LICENSES/git.txt",
+                  "path": "knowledge/documents/git-commit.adoc",
+                  "sha256": "ec670cfacaf3df8745e9cfe2fa68b74247cb111e4208e1a0095036732cb5e717"
+                },
+                "rank": 4,
+                "similarity": 0.5948063413452591
+              },
+              {
+                "id": "git-status:5250",
+                "text": "slightly by the increased size of the index and\n\tthe cost of keeping it up-to-date. That reduced search time is\n\tusually worth the additional size.\n\n* `core.untrackedCache=true` and `core.fsmonitor=true` or\n\t`core.fsmonitor=<hook-command-pathname>` (see\n\tlinkgit:git-update-index[1]): enable both the untracked cache\n\tand FSMonitor features and only search directories that have\n\tbeen modified since the previous `git status` command.  This\n\tis faster than using just the untracked cache alone because\n\tGit can also avoid searching for modified directories.  Git\n\tonly has to enumerate the exact set of directories that have\n\tchanged recently. While the FSMonitor feature can be enabled\n\twithout the untracked cache,",
+                "metadata": {
+                  "id": "git-status",
+                  "title": "Git status",
+                  "topic": "git",
+                  "url": "https://github.com/git/git/blob/566b6997dd4710b625c0882cf10a7443bf52d183/Documentation/git-status.adoc",
+                  "revision": "566b6997dd4710b625c0882cf10a7443bf52d183",
+                  "license": "GPL-2.0-only",
+                  "license_path": "knowledge/LICENSES/git.txt",
+                  "path": "knowledge/documents/git-status.adoc",
+                  "sha256": "3d4ef22e3c74d417c7ba2fce01f6b1905ee8946a88e8e8610700ab09e9d9aa7f"
+                },
+                "rank": 5,
+                "similarity": 0.5593659474875038
+              }
+            ],
+            "route_method": "qwen-grammar",
+            "timings": {
+              "routing": 2.224017200001981,
+              "decision_prompt_processing": 1.3211659999999998,
+              "decision_first_native_chunk": 1.3232959000015398,
+              "retrieval": 0.0253828999993857,
+              "prompt_tokens": 1542,
+              "generation": 4.438570499987691,
+              "first_native_chunk": 2.535743899992667,
+              "prompt_processing": 2.500389,
+              "decode": 1.9016199999999999,
+              "generated_tokens": 40,
+              "truncated": false,
+              "verification": 0.0009214000019710511,
+              "total": 6.6966806999989785
+            },
+            "evaluation_decision_raw": "[\"search\",\"follow\",1,\"difference between git diff and git diff --cached\",\"any\",\"normal\",\"\"]",
+            "evaluation_decision": {
+              "action": "search",
+              "text": "difference between git diff and git diff --cached",
+              "kind": "follow",
+              "reference": 0,
+              "shell": "any",
+              "format": "normal",
+              "folder": ""
+            },
+            "evaluation_decision_error": null,
+            "query": "difference between git diff and git diff --cached",
+            "citations": {
+              "cited": [
+                "git-commit"
+              ],
+              "invalid": [],
+              "malformed": 0,
+              "syntax_valid": true,
+              "ids_in_context": true,
+              "valid": true
+            },
+            "check": {
+              "version": "capability-and-options-v1",
+              "method": "deterministic",
+              "action": "unchanged",
+              "reason": null,
+              "options": [
+                {
+                  "command": "git diff",
+                  "option": "--cached",
+                  "supporting_chunks": [
+                    "git-status:300"
+                  ]
+                }
+              ]
+            },
+            "evaluation_raw": "The `git diff --cached` shows changes that have been staged for commit, while `git diff` shows changes in the working directory that haven't been staged. [source:git-commit]"
+          }
+        }
+      ]
+    }
+  ],
+  "readiness": {
+    "status": "ready",
+    "stage": "ready",
+    "timings": {
+      "model": 2.4406080000044312,
+      "embedding": 14.898869299999205,
+      "index": 1.954572000002372,
+      "priming": 2.5407276999903843,
+      "readiness": 19.901370399995358
+    },
+    "runtime": {
+      "model": "Qwen/Qwen3-4B-GGUF",
+      "revision": "bc640142c66e1fdd12af0bd68f40445458f3869b",
+      "weight": "Qwen3-4B-Q4_K_M.gguf",
+      "sha256": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+      "release": "b12868",
+      "release_commit": "3e23348afe000eb584a1536f2ee07edb01b01a26",
+      "device": "Vulkan0",
+      "gpu_layers": 24,
+      "context": 2048,
+      "threads": 6,
+      "slots": 1,
+      "batch": 256,
+      "microbatch": 128,
+      "flash_attention": "on",
+      "kv_type_k": "f16",
+      "kv_type_v": "f16",
+      "cache_prompt": false,
+      "log_verbosity": 2,
+      "thinking": false,
+      "sampling": {
+        "temperature": 0.7,
+        "top_p": 0.8,
+        "top_k": 20,
+        "min_p": 0.0,
+        "presence_penalty": 1.5,
+        "seed": 417,
+        "samplers": [
+          "penalties",
+          "top_k",
+          "top_p",
+          "min_p",
+          "temperature"
+        ]
+      }
+    }
+  }
+}

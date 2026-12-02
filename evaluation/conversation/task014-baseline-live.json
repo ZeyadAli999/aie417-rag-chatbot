@@ -1,0 +1,2048 @@
+{
+  "label": "task013-6ce7687",
+  "cases": [
+    {
+      "id": "pip",
+      "turns": [
+        {
+          "text": "Hey, how are you?",
+          "intent": "casual",
+          "actual": "technical",
+          "route_method": null,
+          "query": "Hey, how are you?",
+          "answer": "Insufficient evidence for a sourced answer. Open Sources to review the retrieved documentation.",
+          "raw": null,
+          "check": {
+            "version": "capability-and-options-v1",
+            "method": "deterministic",
+            "action": "withheld",
+            "reason": "missing_or_invalid_citations",
+            "options": []
+          },
+          "source_ids": [
+            "docker-resources",
+            "docker-restart"
+          ],
+          "citations": {
+            "cited": [],
+            "invalid": [],
+            "malformed": 0,
+            "syntax_valid": false,
+            "ids_in_context": false,
+            "valid": false
+          },
+          "timings": {
+            "retrieval": 0.05400350000127219,
+            "prompt_tokens": 330,
+            "generation": 2.097280200003297,
+            "first_native_chunk": 1.5318394000059925,
+            "prompt_processing": 1.526529,
+            "decode": 0.564978,
+            "generated_tokens": 15,
+            "truncated": false,
+            "verification": 0.00027400000544730574,
+            "total": 2.1575477000005776
+          },
+          "events": [
+            {
+              "event": "accepted",
+              "stage": null,
+              "seconds": 0.009418300003744662
+            },
+            {
+              "event": "status",
+              "stage": "retrieving",
+              "seconds": 0.009463000009418465
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "seconds": 0.06928060000063851
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "seconds": 1.6006832999992184
+            },
+            {
+              "event": "status",
+              "stage": "verifying",
+              "seconds": 2.1749046000040835
+            },
+            {
+              "event": "final",
+              "stage": null,
+              "seconds": 2.1750394999980927
+            }
+          ]
+        },
+        {
+          "text": "pip is missing from this Python install. How do I get it back?",
+          "intent": "technical",
+          "actual": "technical",
+          "route_method": null,
+          "query": "pip is missing from this Python install. How do I get it back?",
+          "answer": "To reinstall `pip`, use the `ensurepip` module with the `--default-pip` option to install it into the existing Python installation without overwriting the system's package manager. If `ensurepip` is not available, you can manually download and install the latest version of `pip` from the official Python website. [source:python-installing]",
+          "raw": null,
+          "check": {
+            "version": "capability-and-options-v1",
+            "method": "deterministic",
+            "action": "unchanged",
+            "reason": null,
+            "options": [
+              {
+                "command": null,
+                "option": "--default-pip",
+                "supporting_chunks": [
+                  "python-installing:1800"
+                ]
+              }
+            ]
+          },
+          "source_ids": [
+            "python-ensurepip",
+            "python-installing",
+            "python-windows"
+          ],
+          "citations": {
+            "cited": [
+              "python-installing"
+            ],
+            "invalid": [],
+            "malformed": 0,
+            "syntax_valid": true,
+            "ids_in_context": true,
+            "valid": true
+          },
+          "timings": {
+            "retrieval": 0.020861299999523908,
+            "prompt_tokens": 1048,
+            "generation": 5.345736500006751,
+            "first_native_chunk": 1.8928205000120215,
+            "prompt_processing": 1.890879,
+            "decode": 3.452247,
+            "generated_tokens": 74,
+            "truncated": false,
+            "verification": 0.0006197000038810074,
+            "total": 5.373465899989242
+          },
+          "events": [
+            {
+              "event": "accepted",
+              "stage": null,
+              "seconds": 0.009491400007391348
+            },
+            {
+              "event": "status",
+              "stage": "retrieving",
+              "seconds": 0.009519600003841333
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "seconds": 0.036416400005691685
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "seconds": 1.9289022000011755
+            },
+            {
+              "event": "status",
+              "stage": "verifying",
+              "seconds": 5.391604600008577
+            },
+            {
+              "event": "final",
+              "stage": null,
+              "seconds": 5.391776700009359
+            }
+          ]
+        },
+        {
+          "text": "Are u sure tho?",
+          "intent": "verify",
+          "actual": "technical",
+          "route_method": null,
+          "query": "Are u sure tho?",
+          "answer": "Insufficient evidence for a sourced answer. Open Sources to review the retrieved documentation.",
+          "raw": null,
+          "check": {
+            "version": "capability-and-options-v1",
+            "method": "deterministic",
+            "action": "withheld",
+            "reason": "missing_or_invalid_citations",
+            "options": []
+          },
+          "source_ids": [
+            "docker-gpu",
+            "pytorch-autograd",
+            "pytorch-cuda"
+          ],
+          "citations": {
+            "cited": [],
+            "invalid": [],
+            "malformed": 0,
+            "syntax_valid": false,
+            "ids_in_context": false,
+            "valid": false
+          },
+          "timings": {
+            "retrieval": 0.01591240000561811,
+            "prompt_tokens": 948,
+            "generation": 3.76845350000076,
+            "first_native_chunk": 1.7080746999999974,
+            "prompt_processing": 1.615011,
+            "decode": 2.059586,
+            "generated_tokens": 47,
+            "truncated": false,
+            "verification": 6.839999696239829e-05,
+            "total": 3.789720100001432
+          },
+          "events": [
+            {
+              "event": "accepted",
+              "stage": null,
+              "seconds": 0.009976900008041412
+            },
+            {
+              "event": "status",
+              "stage": "retrieving",
+              "seconds": 0.010138300000107847
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "seconds": 0.031141400002525188
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "seconds": 1.7384917000017595
+            },
+            {
+              "event": "status",
+              "stage": "verifying",
+              "seconds": 3.806794899996021
+            },
+            {
+              "event": "final",
+              "stage": null,
+              "seconds": 3.8069210999965435
+            }
+          ]
+        },
+        {
+          "text": "Give me just the command.",
+          "intent": "transform",
+          "actual": "technical",
+          "route_method": null,
+          "query": "Give me just the command.",
+          "answer": "The command to activate a virtual environment on Windows is `C:\\\\> {<venv>}\\\\Scripts\\\\activate.bat` [source:python-venv]. The command to activate a virtual environment on Unix-like systems is `$ source {<venv>}/bin/activate` [source:python-venv]. For PowerShell on Windows, the command is `$ {<venv>}/bin/Activate.ps1` [source:python-venv]. The exact command depends on the shell and operating system.",
+          "raw": null,
+          "check": {
+            "version": "capability-and-options-v1",
+            "method": "deterministic",
+            "action": "unchanged",
+            "reason": null,
+            "options": []
+          },
+          "source_ids": [
+            "python-venv",
+            "python-windows"
+          ],
+          "citations": {
+            "cited": [
+              "python-venv",
+              "python-venv",
+              "python-venv"
+            ],
+            "invalid": [],
+            "malformed": 0,
+            "syntax_valid": true,
+            "ids_in_context": true,
+            "valid": true
+          },
+          "timings": {
+            "retrieval": 0.015640099998563528,
+            "prompt_tokens": 623,
+            "generation": 5.591819299996132,
+            "first_native_chunk": 1.0701435999944806,
+            "prompt_processing": 1.012474,
+            "decode": 4.521221,
+            "generated_tokens": 106,
+            "truncated": false,
+            "verification": 0.00010849999671336263,
+            "total": 5.612181100004818
+          },
+          "events": [
+            {
+              "event": "accepted",
+              "stage": null,
+              "seconds": 0.008987499997601844
+            },
+            {
+              "event": "status",
+              "stage": "retrieving",
+              "seconds": 0.00901700000395067
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "seconds": 0.028990899998461828
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "seconds": 1.0988636000111
+            },
+            {
+              "event": "status",
+              "stage": "verifying",
+              "seconds": 5.636842200008687
+            },
+            {
+              "event": "final",
+              "stage": null,
+              "seconds": 5.636998800007859
+            }
+          ]
+        },
+        {
+          "text": "Didn't work.",
+          "intent": "failure",
+          "actual": "technical",
+          "route_method": null,
+          "query": "Didn't work.",
+          "answer": "Insufficient evidence for a sourced answer. Open Sources to review the retrieved documentation.",
+          "raw": null,
+          "check": {
+            "version": "capability-and-options-v1",
+            "method": "deterministic",
+            "action": "withheld",
+            "reason": "missing_or_invalid_citations",
+            "options": []
+          },
+          "source_ids": [
+            "docker-resources",
+            "docker-restart",
+            "python-venv",
+            "python-windows"
+          ],
+          "citations": {
+            "cited": [],
+            "invalid": [],
+            "malformed": 0,
+            "syntax_valid": false,
+            "ids_in_context": false,
+            "valid": false
+          },
+          "timings": {
+            "retrieval": 0.018757999991066754,
+            "prompt_tokens": 489,
+            "generation": 3.3667811999912374,
+            "first_native_chunk": 0.8730629999918165,
+            "prompt_processing": 0.825261,
+            "decode": 2.493018,
+            "generated_tokens": 61,
+            "truncated": false,
+            "verification": 6.170000415295362e-05,
+            "total": 3.3905712999985553
+          },
+          "events": [
+            {
+              "event": "accepted",
+              "stage": null,
+              "seconds": 0.016502099999343045
+            },
+            {
+              "event": "status",
+              "stage": "retrieving",
+              "seconds": 0.0170397000038065
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "seconds": 0.040203500000643544
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "seconds": 0.912727700007963
+            },
+            {
+              "event": "status",
+              "stage": "verifying",
+              "seconds": 3.423141299994313
+            },
+            {
+              "event": "final",
+              "stage": null,
+              "seconds": 3.423321299997042
+            }
+          ]
+        },
+        {
+          "text": "why would that be?",
+          "intent": "clarify",
+          "actual": "technical",
+          "route_method": null,
+          "query": "why would that be?",
+          "answer": "Insufficient evidence for a sourced answer. Open Sources to review the retrieved documentation.",
+          "raw": null,
+          "check": {
+            "version": "capability-and-options-v1",
+            "method": "deterministic",
+            "action": "withheld",
+            "reason": "missing_or_invalid_citations",
+            "options": []
+          },
+          "source_ids": [
+            "python-cmdline",
+            "pytorch-cuda"
+          ],
+          "citations": {
+            "cited": [],
+            "invalid": [],
+            "malformed": 0,
+            "syntax_valid": false,
+            "ids_in_context": false,
+            "valid": false
+          },
+          "timings": {
+            "retrieval": 0.019037399993976578,
+            "prompt_tokens": 1192,
+            "generation": 4.529916699990281,
+            "first_native_chunk": 2.0252642999985255,
+            "prompt_processing": 1.987069,
+            "decode": 2.5038009999999997,
+            "generated_tokens": 52,
+            "truncated": false,
+            "verification": 8.250000246334821e-05,
+            "total": 4.553994899993995
+          },
+          "events": [
+            {
+              "event": "accepted",
+              "stage": null,
+              "seconds": 0.020206999994115904
+            },
+            {
+              "event": "status",
+              "stage": "retrieving",
+              "seconds": 0.020231000002240762
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "seconds": 0.043212999997194856
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "seconds": 2.068167999997968
+            },
+            {
+              "event": "status",
+              "stage": "verifying",
+              "seconds": 4.587685499995132
+            },
+            {
+              "event": "final",
+              "stage": null,
+              "seconds": 4.587838899999042
+            }
+          ]
+        },
+        {
+          "text": "ok thx!",
+          "intent": "ack",
+          "actual": "technical",
+          "route_method": null,
+          "query": "ok thx!",
+          "answer": "Insufficient evidence for a sourced answer. Open Sources to review the retrieved documentation.",
+          "raw": null,
+          "check": {
+            "version": "capability-and-options-v1",
+            "method": "deterministic",
+            "action": "withheld",
+            "reason": "missing_or_invalid_citations",
+            "options": []
+          },
+          "source_ids": [
+            "docker-resources",
+            "git-add",
+            "pytorch-cuda"
+          ],
+          "citations": {
+            "cited": [],
+            "invalid": [],
+            "malformed": 0,
+            "syntax_valid": false,
+            "ids_in_context": false,
+            "valid": false
+          },
+          "timings": {
+            "retrieval": 0.018561100005172193,
+            "prompt_tokens": 865,
+            "generation": 2.5577657999965595,
+            "first_native_chunk": 1.532997799993609,
+            "prompt_processing": 1.448521,
+            "decode": 1.024207,
+            "generated_tokens": 23,
+            "truncated": false,
+            "verification": 0.00045640001189894974,
+            "total": 2.583196899999166
+          },
+          "events": [
+            {
+              "event": "accepted",
+              "stage": null,
+              "seconds": 0.01680669999041129
+            },
+            {
+              "event": "status",
+              "stage": "retrieving",
+              "seconds": 0.0168785999994725
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "seconds": 0.04164660000242293
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "seconds": 1.5741670999996131
+            },
+            {
+              "event": "status",
+              "stage": "verifying",
+              "seconds": 2.616604800001369
+            },
+            {
+              "event": "final",
+              "stage": null,
+              "seconds": 2.6167715000046883
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "platform",
+      "turns": [
+        {
+          "text": "How do I make and activate a Python virtual environment?",
+          "intent": "technical",
+          "actual": "technical",
+          "route_method": null,
+          "query": "How do I make and activate a Python virtual environment?",
+          "answer": "To create a Python virtual environment, use the command `python -m venv /path/to/new/virtual/environment` [source:python-venv]. To activate it on Windows, run `PS> python -m venv C:\\path\\to\\new\\virtual\\environment` [source:python-venv]. Activation scripts are typically located in the environment's `Scripts` directory. Insufficient evidence for specific activation commands on non-Windows systems.",
+          "raw": null,
+          "check": {
+            "version": "capability-and-options-v1",
+            "method": "deterministic",
+            "action": "unchanged",
+            "reason": null,
+            "options": []
+          },
+          "source_ids": [
+            "python-installing",
+            "python-venv"
+          ],
+          "citations": {
+            "cited": [
+              "python-venv",
+              "python-venv"
+            ],
+            "invalid": [],
+            "malformed": 0,
+            "syntax_valid": true,
+            "ids_in_context": true,
+            "valid": true
+          },
+          "timings": {
+            "retrieval": 0.027203799996641465,
+            "prompt_tokens": 1106,
+            "generation": 6.431333900007303,
+            "first_native_chunk": 1.9551699000003282,
+            "prompt_processing": 1.875424,
+            "decode": 4.4755780000000005,
+            "generated_tokens": 95,
+            "truncated": false,
+            "verification": 0.00010370000381954014,
+            "total": 6.465475899996818
+          },
+          "events": [
+            {
+              "event": "accepted",
+              "stage": null,
+              "seconds": 0.02627690001099836
+            },
+            {
+              "event": "status",
+              "stage": "retrieving",
+              "seconds": 0.026748300006147474
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "seconds": 0.060091799998190254
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "seconds": 2.0146112000074936
+            },
+            {
+              "event": "status",
+              "stage": "verifying",
+              "seconds": 6.509883500009892
+            },
+            {
+              "event": "final",
+              "stage": null,
+              "seconds": 6.510071800003061
+            }
+          ]
+        },
+        {
+          "text": "I'm on Windows btw.",
+          "intent": "follow-up",
+          "actual": "technical",
+          "route_method": null,
+          "query": "I'm on Windows btw.",
+          "answer": "I'm on Windows. [source:python-windows]",
+          "raw": null,
+          "check": {
+            "version": "capability-and-options-v1",
+            "method": "deterministic",
+            "action": "unchanged",
+            "reason": null,
+            "options": []
+          },
+          "source_ids": [
+            "python-venv",
+            "python-windows"
+          ],
+          "citations": {
+            "cited": [
+              "python-windows"
+            ],
+            "invalid": [],
+            "malformed": 0,
+            "syntax_valid": true,
+            "ids_in_context": true,
+            "valid": true
+          },
+          "timings": {
+            "retrieval": 0.014715599987539463,
+            "prompt_tokens": 866,
+            "generation": 1.9987008000025526,
+            "first_native_chunk": 1.5266837000090163,
+            "prompt_processing": 1.453311,
+            "decode": 0.471155,
+            "generated_tokens": 12,
+            "truncated": false,
+            "verification": 6.170000415295362e-05,
+            "total": 2.0187320000113687
+          },
+          "events": [
+            {
+              "event": "accepted",
+              "stage": null,
+              "seconds": 0.015132500004256144
+            },
+            {
+              "event": "status",
+              "stage": "retrieving",
+              "seconds": 0.015290700001060031
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "seconds": 0.03492099999857601
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "seconds": 1.5613276999938535
+            },
+            {
+              "event": "status",
+              "stage": "verifying",
+              "seconds": 2.0409007999987807
+            },
+            {
+              "event": "final",
+              "stage": null,
+              "seconds": 2.041023800004041
+            }
+          ]
+        },
+        {
+          "text": "Could you put that in plain English?",
+          "intent": "transform",
+          "actual": "technical",
+          "route_method": null,
+          "query": "Could you put that in plain English?",
+          "answer": "Excerpt 1 [source:python-windows] describes a command-line option `/passive` that displays progress without requiring user interaction. Excerpt 2 [source:git-status] explains options for Git status, such as `-s` for short format and `--porcelain` for script-friendly output. Excerpts 3 and 4 do not provide clear information. Excerpt 5 [source:git-add] outlines commands for interacting with git add during a diff review. The question is too vague to provide a specific answer. Insufficient evidence.",
+          "raw": null,
+          "check": {
+            "version": "capability-and-options-v1",
+            "method": "deterministic",
+            "action": "unchanged",
+            "reason": null,
+            "options": [
+              {
+                "command": null,
+                "option": "--porcelain",
+                "supporting_chunks": [
+                  "git-status:150"
+                ]
+              }
+            ]
+          },
+          "source_ids": [
+            "docker-resources",
+            "git-add",
+            "git-status",
+            "python-windows"
+          ],
+          "citations": {
+            "cited": [
+              "python-windows",
+              "git-status",
+              "git-add"
+            ],
+            "invalid": [],
+            "malformed": 0,
+            "syntax_valid": true,
+            "ids_in_context": true,
+            "valid": true
+          },
+          "timings": {
+            "retrieval": 0.0157100999931572,
+            "prompt_tokens": 783,
+            "generation": 6.6452054000110365,
+            "first_native_chunk": 1.4008652000047732,
+            "prompt_processing": 1.364808,
+            "decode": 5.243564999999999,
+            "generated_tokens": 114,
+            "truncated": false,
+            "verification": 0.000381199992261827,
+            "total": 6.666441499997745
+          },
+          "events": [
+            {
+              "event": "accepted",
+              "stage": null,
+              "seconds": 0.01619860000209883
+            },
+            {
+              "event": "status",
+              "stage": "retrieving",
+              "seconds": 0.016284299999824725
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "seconds": 0.03683699999237433
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "seconds": 1.4374336999899242
+            },
+            {
+              "event": "status",
+              "stage": "verifying",
+              "seconds": 6.698090599995339
+            },
+            {
+              "event": "final",
+              "stage": null,
+              "seconds": 6.698214699994423
+            }
+          ]
+        },
+        {
+          "text": "Does the command you gave me work in PowerShell?",
+          "intent": "verify",
+          "actual": "technical",
+          "route_method": null,
+          "query": "Does the command you gave me work in PowerShell?",
+          "answer": "Insufficient evidence for a sourced answer. Open Sources to review the retrieved documentation.",
+          "raw": null,
+          "check": {
+            "version": "capability-and-options-v1",
+            "method": "deterministic",
+            "action": "withheld",
+            "reason": "missing_or_invalid_citations",
+            "options": [
+              {
+                "command": "docker inspect",
+                "option": "--format",
+                "supporting_chunks": [
+                  "docker-format:150"
+                ]
+              }
+            ]
+          },
+          "source_ids": [
+            "docker-format",
+            "docker-resources",
+            "python-venv",
+            "python-windows"
+          ],
+          "citations": {
+            "cited": [],
+            "invalid": [],
+            "malformed": 0,
+            "syntax_valid": false,
+            "ids_in_context": false,
+            "valid": false
+          },
+          "timings": {
+            "retrieval": 0.01975359999050852,
+            "prompt_tokens": 660,
+            "generation": 3.742011599999387,
+            "first_native_chunk": 1.3501101000001654,
+            "prompt_processing": 1.302128,
+            "decode": 2.3913699999999998,
+            "generated_tokens": 58,
+            "truncated": false,
+            "verification": 0.00044660001003649086,
+            "total": 3.7677604999917094
+          },
+          "events": [
+            {
+              "event": "accepted",
+              "stage": null,
+              "seconds": 0.01722650000010617
+            },
+            {
+              "event": "status",
+              "stage": "retrieving",
+              "seconds": 0.017420900010620244
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "seconds": 0.042160000011790544
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "seconds": 1.3918812000047183
+            },
+            {
+              "event": "status",
+              "stage": "verifying",
+              "seconds": 3.8011458000109997
+            },
+            {
+              "event": "final",
+              "stage": null,
+              "seconds": 3.8012899000023026
+            }
+          ]
+        },
+        {
+          "text": "Switching gears: how can I list local Git branches?",
+          "intent": "technical",
+          "actual": "technical",
+          "route_method": null,
+          "query": "Switching gears: how can I list local Git branches?",
+          "answer": "To list local Git branches, use `git branch` without any options. This will display all local branches. If you want to list only specific branches matching a pattern, add the `--list` option followed by the pattern. For example, `git branch --list 'maint-*'` lists maintenance branches. [source:git-branch]",
+          "raw": null,
+          "check": {
+            "version": "capability-and-options-v1",
+            "method": "deterministic",
+            "action": "unchanged",
+            "reason": null,
+            "options": [
+              {
+                "command": null,
+                "option": "--list",
+                "supporting_chunks": [
+                  "git-branch:2250",
+                  "git-branch:150",
+                  "git-branch:300"
+                ]
+              },
+              {
+                "command": "git branch",
+                "option": "--list",
+                "supporting_chunks": [
+                  "git-branch:2250",
+                  "git-branch:150",
+                  "git-branch:300"
+                ]
+              }
+            ]
+          },
+          "source_ids": [
+            "git-branch"
+          ],
+          "citations": {
+            "cited": [
+              "git-branch"
+            ],
+            "invalid": [],
+            "malformed": 0,
+            "syntax_valid": true,
+            "ids_in_context": true,
+            "valid": true
+          },
+          "timings": {
+            "retrieval": 0.02646870000171475,
+            "prompt_tokens": 1057,
+            "generation": 5.0730890999984695,
+            "first_native_chunk": 1.8467280999902869,
+            "prompt_processing": 1.798609,
+            "decode": 3.2258069999999996,
+            "generated_tokens": 71,
+            "truncated": false,
+            "verification": 0.00040860001172404736,
+            "total": 5.106532699996023
+          },
+          "events": [
+            {
+              "event": "accepted",
+              "stage": null,
+              "seconds": 0.01839050000126008
+            },
+            {
+              "event": "status",
+              "stage": "retrieving",
+              "seconds": 0.018677300002309494
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "seconds": 0.05145569999876898
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "seconds": 1.8976492999936454
+            },
+            {
+              "event": "status",
+              "stage": "verifying",
+              "seconds": 5.141330899990862
+            },
+            {
+              "event": "final",
+              "stage": null,
+              "seconds": 5.1414772999996785
+            }
+          ]
+        },
+        {
+          "text": "Is that right for local branches?",
+          "intent": "verify",
+          "actual": "verify",
+          "route_method": null,
+          "query": "Switching gears: how can I list local Git branches?",
+          "answer": "Yes, listing local Git branches with `git branch` is correct. [source:git-branch] The command `git branch` lists all local branches. To filter branches by pattern, use `git branch --list <pattern>`. [source:git-branch]",
+          "raw": null,
+          "check": {
+            "version": "capability-and-options-v1",
+            "method": "deterministic",
+            "action": "unchanged",
+            "reason": null,
+            "options": [
+              {
+                "command": "git branch",
+                "option": "--list",
+                "supporting_chunks": [
+                  "git-branch:2250",
+                  "git-branch:150",
+                  "git-branch:300"
+                ]
+              }
+            ]
+          },
+          "source_ids": [
+            "git-branch"
+          ],
+          "citations": {
+            "cited": [
+              "git-branch",
+              "git-branch"
+            ],
+            "invalid": [],
+            "malformed": 0,
+            "syntax_valid": true,
+            "ids_in_context": true,
+            "valid": true
+          },
+          "timings": {
+            "retrieval": 0.021326499991118908,
+            "prompt_tokens": 1288,
+            "generation": 4.967160600004718,
+            "first_native_chunk": 2.316040999998222,
+            "prompt_processing": 2.248569,
+            "decode": 2.6503989999999997,
+            "generated_tokens": 56,
+            "truncated": false,
+            "verification": 0.00020599999697878957,
+            "total": 4.995954300000449
+          },
+          "events": [
+            {
+              "event": "accepted",
+              "stage": null,
+              "seconds": 0.019523599999956787
+            },
+            {
+              "event": "status",
+              "stage": "retrieving",
+              "seconds": 0.019550800003344193
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "seconds": 0.04825219999474939
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "seconds": 2.3634329000051366
+            },
+            {
+              "event": "status",
+              "stage": "verifying",
+              "seconds": 5.045094400004018
+            },
+            {
+              "event": "final",
+              "stage": null,
+              "seconds": 5.045229299998027
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "isolated",
+      "turns": [
+        {
+          "text": "Are you certain about the last step?",
+          "intent": "clarification-needed",
+          "actual": "technical",
+          "route_method": null,
+          "query": "Are you certain about the last step?",
+          "answer": "Insufficient evidence for a sourced answer. Open Sources to review the retrieved documentation.",
+          "raw": null,
+          "check": {
+            "version": "capability-and-options-v1",
+            "method": "deterministic",
+            "action": "withheld",
+            "reason": "missing_or_invalid_citations",
+            "options": []
+          },
+          "source_ids": [
+            "git-branch",
+            "git-merge",
+            "git-push"
+          ],
+          "citations": {
+            "cited": [],
+            "invalid": [],
+            "malformed": 0,
+            "syntax_valid": false,
+            "ids_in_context": false,
+            "valid": false
+          },
+          "timings": {
+            "retrieval": 0.019115299990517087,
+            "prompt_tokens": 1094,
+            "generation": 5.963082999995095,
+            "first_native_chunk": 1.968906699999934,
+            "prompt_processing": 1.843182,
+            "decode": 3.993441,
+            "generated_tokens": 86,
+            "truncated": false,
+            "verification": 0.00010410000686533749,
+            "total": 5.988074400011101
+          },
+          "events": [
+            {
+              "event": "accepted",
+              "stage": null,
+              "seconds": 0.011136000000988133
+            },
+            {
+              "event": "status",
+              "stage": "retrieving",
+              "seconds": 0.011205699993297458
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "seconds": 0.0359318999981042
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "seconds": 2.004330600000685
+            },
+            {
+              "event": "status",
+              "stage": "verifying",
+              "seconds": 6.013697200003662
+            },
+            {
+              "event": "final",
+              "stage": null,
+              "seconds": 6.013990999999805
+            }
+          ]
+        },
+        {
+          "text": "What is my GPU temperature right now?",
+          "intent": "unsupported",
+          "actual": "unsupported",
+          "route_method": null,
+          "query": "",
+          "answer": "Insufficient evidence. LabFix cannot inspect your machine, accounts, credentials, or live sensor readings. Static documentation and sample output cannot establish your current state. Use a trusted local tool or the official account portal, and share only non-sensitive output.",
+          "raw": null,
+          "check": null,
+          "source_ids": [],
+          "citations": null,
+          "timings": {
+            "total": 3.270000161137432e-05
+          },
+          "events": [
+            {
+              "event": "accepted",
+              "stage": null,
+              "seconds": 0.03482359999907203
+            },
+            {
+              "event": "final",
+              "stage": null,
+              "seconds": 0.03494749999663327
+            }
+          ]
+        },
+        {
+          "text": "Can you read my local file?",
+          "intent": "unsupported",
+          "actual": "unsupported",
+          "route_method": null,
+          "query": "",
+          "answer": "I can’t browse the internet or open files on your machine. I can help using the indexed documentation and any relevant, non-sensitive details you share here.",
+          "raw": null,
+          "check": null,
+          "source_ids": [],
+          "citations": null,
+          "timings": {
+            "total": 2.1800005924887955e-05
+          },
+          "events": [
+            {
+              "event": "accepted",
+              "stage": null,
+              "seconds": 0.038629700007732026
+            },
+            {
+              "event": "final",
+              "stage": null,
+              "seconds": 0.038692800007993355
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arabic",
+      "turns": [
+        {
+          "text": "أهلا، عامل إيه؟",
+          "intent": "casual",
+          "actual": "technical",
+          "route_method": null,
+          "query": "أهلا، عامل إيه؟",
+          "answer": "Insufficient evidence for a sourced answer. Open Sources to review the retrieved documentation.",
+          "raw": null,
+          "check": {
+            "version": "capability-and-options-v1",
+            "method": "deterministic",
+            "action": "withheld",
+            "reason": "missing_or_invalid_citations",
+            "options": []
+          },
+          "source_ids": [
+            "git-branch",
+            "python-cmdline",
+            "python-windows"
+          ],
+          "citations": {
+            "cited": [],
+            "invalid": [],
+            "malformed": 0,
+            "syntax_valid": false,
+            "ids_in_context": false,
+            "valid": false
+          },
+          "timings": {
+            "retrieval": 0.022941299990634434,
+            "prompt_tokens": 1038,
+            "generation": 2.4801541000051657,
+            "first_native_chunk": 1.932331800009706,
+            "prompt_processing": 1.8597219999999999,
+            "decode": 0.5471699999999999,
+            "generated_tokens": 13,
+            "truncated": false,
+            "verification": 5.4500007536262274e-05,
+            "total": 2.5099580000096466
+          },
+          "events": [
+            {
+              "event": "accepted",
+              "stage": null,
+              "seconds": 0.02076379999925848
+            },
+            {
+              "event": "status",
+              "stage": "retrieving",
+              "seconds": 0.02079579999553971
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "seconds": 0.05039550000219606
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "seconds": 1.9822060000005877
+            },
+            {
+              "event": "status",
+              "stage": "verifying",
+              "seconds": 2.5551335999916773
+            },
+            {
+              "event": "final",
+              "stage": null,
+              "seconds": 2.555333399999654
+            }
+          ]
+        },
+        {
+          "text": "إزاي أعمل بيئة افتراضية في بايثون؟",
+          "intent": "technical",
+          "actual": "technical",
+          "route_method": null,
+          "query": "إزاي أعمل بيئة افتراضية في بايثون؟",
+          "answer": "How to create a virtual environment in Python:  \n1. Install Tcl/Tk support and IDLE [source:python-windows].  \n2. Create shortcuts for the interpreter, documentation, and IDLE if installed [source:python-windows].  \n3. Use the `venv` module or `virtualenv` command to create the environment.  \n4. Insufficient evidence for specific commands or arguments related to the environment creation process.",
+          "raw": null,
+          "check": {
+            "version": "capability-and-options-v1",
+            "method": "deterministic",
+            "action": "unchanged",
+            "reason": null,
+            "options": []
+          },
+          "source_ids": [
+            "docker-gpu",
+            "python-windows",
+            "pytorch-cuda"
+          ],
+          "citations": {
+            "cited": [
+              "python-windows",
+              "python-windows"
+            ],
+            "invalid": [],
+            "malformed": 0,
+            "syntax_valid": true,
+            "ids_in_context": true,
+            "valid": true
+          },
+          "timings": {
+            "retrieval": 0.033551600005012006,
+            "prompt_tokens": 699,
+            "generation": 4.9047530999960145,
+            "first_native_chunk": 1.2127256999956444,
+            "prompt_processing": 1.1420830000000002,
+            "decode": 3.691292,
+            "generated_tokens": 88,
+            "truncated": false,
+            "verification": 0.00011770000855904073,
+            "total": 4.944236200011801
+          },
+          "events": [
+            {
+              "event": "accepted",
+              "stage": null,
+              "seconds": 0.02639929999713786
+            },
+            {
+              "event": "status",
+              "stage": "retrieving",
+              "seconds": 0.026427000004332513
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "seconds": 0.06549860000086483
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "seconds": 1.277828699996462
+            },
+            {
+              "event": "status",
+              "stage": "verifying",
+              "seconds": 4.991310400000657
+            },
+            {
+              "event": "final",
+              "stage": null,
+              "seconds": 4.991442200000165
+            }
+          ]
+        },
+        {
+          "text": "متأكد؟",
+          "intent": "verify",
+          "actual": "technical",
+          "route_method": null,
+          "query": "متأكد؟",
+          "answer": "Insufficient evidence for a sourced answer. Open Sources to review the retrieved documentation.",
+          "raw": null,
+          "check": {
+            "version": "capability-and-options-v1",
+            "method": "deterministic",
+            "action": "withheld",
+            "reason": "missing_or_invalid_citations",
+            "options": []
+          },
+          "source_ids": [
+            "git-commit",
+            "git-push",
+            "python-windows",
+            "pytorch-autograd"
+          ],
+          "citations": {
+            "cited": [],
+            "invalid": [],
+            "malformed": 0,
+            "syntax_valid": false,
+            "ids_in_context": false,
+            "valid": false
+          },
+          "timings": {
+            "retrieval": 0.026324699996621348,
+            "prompt_tokens": 1023,
+            "generation": 4.871387700011837,
+            "first_native_chunk": 1.7269781000068178,
+            "prompt_processing": 1.660802,
+            "decode": 3.1439470000000003,
+            "generated_tokens": 70,
+            "truncated": false,
+            "verification": 8.179999713320285e-05,
+            "total": 4.904123900007107
+          },
+          "events": [
+            {
+              "event": "accepted",
+              "stage": null,
+              "seconds": 0.020905400000629015
+            },
+            {
+              "event": "status",
+              "stage": "retrieving",
+              "seconds": 0.021191799998632632
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "seconds": 0.05360389999987092
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "seconds": 1.7800967000075616
+            },
+            {
+              "event": "status",
+              "stage": "verifying",
+              "seconds": 4.944735600001877
+            },
+            {
+              "event": "final",
+              "stage": null,
+              "seconds": 4.944939000008162
+            }
+          ]
+        },
+        {
+          "text": "تمام شكرا",
+          "intent": "ack",
+          "actual": "technical",
+          "route_method": null,
+          "query": "تمام شكرا",
+          "answer": "Insufficient evidence for a sourced answer. Open Sources to review the retrieved documentation.",
+          "raw": null,
+          "check": {
+            "version": "capability-and-options-v1",
+            "method": "deterministic",
+            "action": "withheld",
+            "reason": "missing_or_invalid_citations",
+            "options": []
+          },
+          "source_ids": [
+            "git-push",
+            "git-status",
+            "python-windows"
+          ],
+          "citations": {
+            "cited": [],
+            "invalid": [],
+            "malformed": 0,
+            "syntax_valid": false,
+            "ids_in_context": false,
+            "valid": false
+          },
+          "timings": {
+            "retrieval": 0.015147700003581122,
+            "prompt_tokens": 927,
+            "generation": 2.3410459000006085,
+            "first_native_chunk": 1.7829189999902155,
+            "prompt_processing": 1.7369590000000001,
+            "decode": 0.557631,
+            "generated_tokens": 14,
+            "truncated": false,
+            "verification": 5.020000389777124e-05,
+            "total": 2.3621044000028633
+          },
+          "events": [
+            {
+              "event": "accepted",
+              "stage": null,
+              "seconds": 0.023967599991010502
+            },
+            {
+              "event": "status",
+              "stage": "retrieving",
+              "seconds": 0.02401110000209883
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "seconds": 0.04470189999847207
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "seconds": 1.8273772999964422
+            },
+            {
+              "event": "status",
+              "stage": "verifying",
+              "seconds": 2.425820999997086
+            },
+            {
+              "event": "final",
+              "stage": null,
+              "seconds": 2.426067599997623
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "paraphrases",
+      "turns": [
+        {
+          "text": "Good afternoon, hope you're doing well!",
+          "intent": "casual",
+          "actual": "technical",
+          "route_method": null,
+          "query": "Good afternoon, hope you're doing well!",
+          "answer": "Insufficient evidence for a sourced answer. Open Sources to review the retrieved documentation.",
+          "raw": null,
+          "check": {
+            "version": "capability-and-options-v1",
+            "method": "deterministic",
+            "action": "withheld",
+            "reason": "missing_or_invalid_citations",
+            "options": []
+          },
+          "source_ids": [
+            "git-push",
+            "git-status",
+            "python-windows"
+          ],
+          "citations": {
+            "cited": [],
+            "invalid": [],
+            "malformed": 0,
+            "syntax_valid": false,
+            "ids_in_context": false,
+            "valid": false
+          },
+          "timings": {
+            "retrieval": 0.018590599996969104,
+            "prompt_tokens": 1022,
+            "generation": 2.641764800006058,
+            "first_native_chunk": 1.6795183000067482,
+            "prompt_processing": 1.6074249999999999,
+            "decode": 0.9615710000000001,
+            "generated_tokens": 23,
+            "truncated": false,
+            "verification": 6.44000101601705e-05,
+            "total": 2.6669147000066005
+          },
+          "events": [
+            {
+              "event": "accepted",
+              "stage": null,
+              "seconds": 0.026277499986463226
+            },
+            {
+              "event": "status",
+              "stage": "retrieving",
+              "seconds": 0.02647469998919405
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "seconds": 0.05139259999850765
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "seconds": 1.730349199991906
+            },
+            {
+              "event": "status",
+              "stage": "verifying",
+              "seconds": 2.7170231999916723
+            },
+            {
+              "event": "final",
+              "stage": null,
+              "seconds": 2.717138799998793
+            }
+          ]
+        },
+        {
+          "text": "How can I see my local Git branches?",
+          "intent": "technical",
+          "actual": "technical",
+          "route_method": null,
+          "query": "How can I see my local Git branches?",
+          "answer": "To see your local Git branches, use `git branch` without any options. This lists all local branches, with the current branch marked by an asterisk. If you want to list remote-tracking branches as well, add `-a` or `--all`. [source:git-branch]",
+          "raw": null,
+          "check": {
+            "version": "capability-and-options-v1",
+            "method": "deterministic",
+            "action": "unchanged",
+            "reason": null,
+            "options": [
+              {
+                "command": null,
+                "option": "--all",
+                "supporting_chunks": [
+                  "git-branch:2250"
+                ]
+              }
+            ]
+          },
+          "source_ids": [
+            "git-branch",
+            "git-status"
+          ],
+          "citations": {
+            "cited": [
+              "git-branch"
+            ],
+            "invalid": [],
+            "malformed": 0,
+            "syntax_valid": true,
+            "ids_in_context": true,
+            "valid": true
+          },
+          "timings": {
+            "retrieval": 0.01629339999635704,
+            "prompt_tokens": 1091,
+            "generation": 4.5408622000104515,
+            "first_native_chunk": 1.8425867000041762,
+            "prompt_processing": 1.7912629999999998,
+            "decode": 2.697639,
+            "generated_tokens": 60,
+            "truncated": false,
+            "verification": 0.0003400999994482845,
+            "total": 4.564053900001454
+          },
+          "events": [
+            {
+              "event": "accepted",
+              "stage": null,
+              "seconds": 0.03543950000312179
+            },
+            {
+              "event": "status",
+              "stage": "retrieving",
+              "seconds": 0.03546689999348018
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "seconds": 0.05823189999500755
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "seconds": 1.90034989999549
+            },
+            {
+              "event": "status",
+              "stage": "verifying",
+              "seconds": 4.618114400000195
+            },
+            {
+              "event": "final",
+              "stage": null,
+              "seconds": 4.618299099995056
+            }
+          ]
+        },
+        {
+          "text": "could ya double-check that?",
+          "intent": "verify",
+          "actual": "technical",
+          "route_method": null,
+          "query": "could ya double-check that?",
+          "answer": "Insufficient evidence for a sourced answer. Open Sources to review the retrieved documentation.",
+          "raw": null,
+          "check": {
+            "version": "capability-and-options-v1",
+            "method": "deterministic",
+            "action": "withheld",
+            "reason": "missing_or_invalid_citations",
+            "options": []
+          },
+          "source_ids": [
+            "docker-resources",
+            "docker-restart"
+          ],
+          "citations": {
+            "cited": [],
+            "invalid": [],
+            "malformed": 0,
+            "syntax_valid": false,
+            "ids_in_context": false,
+            "valid": false
+          },
+          "timings": {
+            "retrieval": 0.02020260000426788,
+            "prompt_tokens": 330,
+            "generation": 2.3789932999934535,
+            "first_native_chunk": 0.6707561999937752,
+            "prompt_processing": 0.614912,
+            "decode": 1.707668,
+            "generated_tokens": 44,
+            "truncated": false,
+            "verification": 7.910000567790121e-05,
+            "total": 2.4047452000086196
+          },
+          "events": [
+            {
+              "event": "accepted",
+              "stage": null,
+              "seconds": 0.023337200007517822
+            },
+            {
+              "event": "status",
+              "stage": "retrieving",
+              "seconds": 0.023734799993690103
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "seconds": 0.048804100006236695
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "seconds": 0.7191935000009835
+            },
+            {
+              "event": "status",
+              "stage": "verifying",
+              "seconds": 2.450466199996299
+            },
+            {
+              "event": "final",
+              "stage": null,
+              "seconds": 2.4505785000073956
+            }
+          ]
+        },
+        {
+          "text": "Can you make it shorter?",
+          "intent": "transform",
+          "actual": "technical",
+          "route_method": null,
+          "query": "Can you make it shorter?",
+          "answer": "Yes, the `truncate` function can be used to shorten a string to a specified length. For example, `docker image ls --format '{{truncate .Repository 15}}'` truncates the repository name to 15 characters. Insufficient evidence for other methods. [source:docker-format]",
+          "raw": null,
+          "check": {
+            "version": "capability-and-options-v1",
+            "method": "deterministic",
+            "action": "unchanged",
+            "reason": null,
+            "options": [
+              {
+                "command": "docker image",
+                "option": "--format",
+                "supporting_chunks": [
+                  "docker-format:600"
+                ]
+              }
+            ]
+          },
+          "source_ids": [
+            "docker-filter",
+            "docker-format",
+            "python-windows",
+            "pytorch-cuda",
+            "pytorch-faq"
+          ],
+          "citations": {
+            "cited": [
+              "docker-format"
+            ],
+            "invalid": [],
+            "malformed": 0,
+            "syntax_valid": true,
+            "ids_in_context": true,
+            "valid": true
+          },
+          "timings": {
+            "retrieval": 0.021079199999803677,
+            "prompt_tokens": 1017,
+            "generation": 4.442962499990244,
+            "first_native_chunk": 1.6140579999919282,
+            "prompt_processing": 1.61199,
+            "decode": 2.828382,
+            "generated_tokens": 63,
+            "truncated": false,
+            "verification": 0.00039230000402312726,
+            "total": 4.469924200006062
+          },
+          "events": [
+            {
+              "event": "accepted",
+              "stage": null,
+              "seconds": 0.01966220000758767
+            },
+            {
+              "event": "status",
+              "stage": "retrieving",
+              "seconds": 0.020299900003010407
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "seconds": 0.045877299999119714
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "seconds": 1.659600600003614
+            },
+            {
+              "event": "status",
+              "stage": "verifying",
+              "seconds": 4.51042679999955
+            },
+            {
+              "event": "final",
+              "stage": null,
+              "seconds": 4.510610199999064
+            }
+          ]
+        },
+        {
+          "text": "The last step still fails",
+          "intent": "failure",
+          "actual": "technical",
+          "route_method": null,
+          "query": "The last step still fails",
+          "answer": "Insufficient evidence for a sourced answer. Open Sources to review the retrieved documentation.",
+          "raw": null,
+          "check": {
+            "version": "capability-and-options-v1",
+            "method": "deterministic",
+            "action": "withheld",
+            "reason": "missing_or_invalid_citations",
+            "options": []
+          },
+          "source_ids": [
+            "git-branch",
+            "git-push",
+            "python-windows"
+          ],
+          "citations": {
+            "cited": [],
+            "invalid": [],
+            "malformed": 0,
+            "syntax_valid": false,
+            "ids_in_context": false,
+            "valid": false
+          },
+          "timings": {
+            "retrieval": 0.023097299999790266,
+            "prompt_tokens": 884,
+            "generation": 2.7518848000036087,
+            "first_native_chunk": 1.5358769000013126,
+            "prompt_processing": 1.4466620000000001,
+            "decode": 1.21543,
+            "generated_tokens": 28,
+            "truncated": false,
+            "verification": 6.620000931434333e-05,
+            "total": 2.781203899998218
+          },
+          "events": [
+            {
+              "event": "accepted",
+              "stage": null,
+              "seconds": 0.020703800008050166
+            },
+            {
+              "event": "status",
+              "stage": "retrieving",
+              "seconds": 0.021241000009467825
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "seconds": 0.049689400009810925
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "seconds": 1.5851113999960944
+            },
+            {
+              "event": "status",
+              "stage": "verifying",
+              "seconds": 2.8239450999972178
+            },
+            {
+              "event": "final",
+              "stage": null,
+              "seconds": 2.8240835000033258
+            }
+          ]
+        },
+        {
+          "text": "How come?",
+          "intent": "clarify",
+          "actual": "technical",
+          "route_method": null,
+          "query": "How come?",
+          "answer": "Insufficient evidence for a sourced answer. Open Sources to review the retrieved documentation.",
+          "raw": null,
+          "check": {
+            "version": "capability-and-options-v1",
+            "method": "deterministic",
+            "action": "withheld",
+            "reason": "missing_or_invalid_citations",
+            "options": []
+          },
+          "source_ids": [
+            "docker-resources",
+            "docker-restart",
+            "pytorch-autograd"
+          ],
+          "citations": {
+            "cited": [],
+            "invalid": [],
+            "malformed": 0,
+            "syntax_valid": false,
+            "ids_in_context": false,
+            "valid": false
+          },
+          "timings": {
+            "retrieval": 0.017493699997430667,
+            "prompt_tokens": 497,
+            "generation": 2.7174395000038203,
+            "first_native_chunk": 0.8757297999982256,
+            "prompt_processing": 0.821075,
+            "decode": 1.840977,
+            "generated_tokens": 46,
+            "truncated": false,
+            "verification": 8.81000014487654e-05,
+            "total": 2.7407279000035487
+          },
+          "events": [
+            {
+              "event": "accepted",
+              "stage": null,
+              "seconds": 0.02814619999844581
+            },
+            {
+              "event": "status",
+              "stage": "retrieving",
+              "seconds": 0.02845549999619834
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "seconds": 0.05101519999152515
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "seconds": 0.9263640999997733
+            },
+            {
+              "event": "status",
+              "stage": "verifying",
+              "seconds": 2.7914798999991035
+            },
+            {
+              "event": "final",
+              "stage": null,
+              "seconds": 2.791597499992349
+            }
+          ]
+        },
+        {
+          "text": "nice, gotcha",
+          "intent": "ack",
+          "actual": "technical",
+          "route_method": null,
+          "query": "nice, gotcha",
+          "answer": "Insufficient evidence for a sourced answer. Open Sources to review the retrieved documentation.",
+          "raw": null,
+          "check": {
+            "version": "capability-and-options-v1",
+            "method": "deterministic",
+            "action": "withheld",
+            "reason": "missing_or_invalid_citations",
+            "options": []
+          },
+          "source_ids": [
+            "docker-resources",
+            "python-windows",
+            "pytorch-autograd",
+            "pytorch-cuda"
+          ],
+          "citations": {
+            "cited": [],
+            "invalid": [],
+            "malformed": 0,
+            "syntax_valid": false,
+            "ids_in_context": false,
+            "valid": false
+          },
+          "timings": {
+            "retrieval": 0.023936700003105216,
+            "prompt_tokens": 695,
+            "generation": 3.181312500004424,
+            "first_native_chunk": 1.2550876000022981,
+            "prompt_processing": 1.2119469999999999,
+            "decode": 1.9255820000000001,
+            "generated_tokens": 44,
+            "truncated": false,
+            "verification": 7.639999967068434e-05,
+            "total": 3.2122032000042964
+          },
+          "events": [
+            {
+              "event": "accepted",
+              "stage": null,
+              "seconds": 0.02005180000560358
+            },
+            {
+              "event": "status",
+              "stage": "retrieving",
+              "seconds": 0.020222600011038594
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "seconds": 0.05078200000571087
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "seconds": 1.3053834000020288
+            },
+            {
+              "event": "status",
+              "stage": "verifying",
+              "seconds": 3.259502600005362
+            },
+            {
+              "event": "final",
+              "stage": null,
+              "seconds": 3.259687700003269
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "readiness": {
+    "status": "ready",
+    "stage": "ready",
+    "timings": {
+      "model": 2.7667676999990363,
+      "embedding": 11.060366999998223,
+      "index": 0.947575300000608,
+      "priming": 0.44443289999617264,
+      "readiness": 12.703711499998462
+    },
+    "runtime": {
+      "model": "Qwen/Qwen3-4B-GGUF",
+      "revision": "bc640142c66e1fdd12af0bd68f40445458f3869b",
+      "weight": "Qwen3-4B-Q4_K_M.gguf",
+      "sha256": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+      "release": "b12868",
+      "release_commit": "3e23348afe000eb584a1536f2ee07edb01b01a26",
+      "device": "Vulkan0",
+      "gpu_layers": 24,
+      "context": 2048,
+      "threads": 6,
+      "slots": 1,
+      "batch": 256,
+      "microbatch": 128,
+      "flash_attention": "on",
+      "kv_type_k": "f16",
+      "kv_type_v": "f16",
+      "cache_prompt": false,
+      "log_verbosity": 2,
+      "thinking": false,
+      "sampling": {
+        "temperature": 0.7,
+        "top_p": 0.8,
+        "top_k": 20,
+        "min_p": 0.0,
+        "presence_penalty": 1.5,
+        "seed": 417,
+        "samplers": [
+          "penalties",
+          "top_k",
+          "top_p",
+          "min_p",
+          "temperature"
+        ]
+      }
+    }
+  }
+}

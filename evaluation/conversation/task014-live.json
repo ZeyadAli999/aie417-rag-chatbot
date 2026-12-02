@@ -1,0 +1,1781 @@
+{
+  "label": "task014",
+  "cases": [
+    {
+      "id": "pip",
+      "turns": [
+        {
+          "text": "Hey, how are you?",
+          "intent": "casual",
+          "actual": "casual",
+          "route_method": "semantic",
+          "query": "",
+          "answer": "I’m here and ready to help. What are you working on?",
+          "raw": null,
+          "check": null,
+          "source_ids": [],
+          "citations": null,
+          "timings": {
+            "routing": 0.012592700004461221,
+            "total": 0.013513099998817779
+          },
+          "events": [
+            {
+              "event": "accepted",
+              "stage": null,
+              "seconds": 0.013410699990345165
+            },
+            {
+              "event": "status",
+              "stage": "routing",
+              "seconds": 0.013731300001381896
+            },
+            {
+              "event": "final",
+              "stage": null,
+              "seconds": 0.030970299994805828
+            }
+          ]
+        },
+        {
+          "text": "pip is missing from this Python install. How do I get it back?",
+          "intent": "technical",
+          "actual": "technical",
+          "route_method": "semantic",
+          "query": "pip is missing from this Python install. How do I get it back? bootstrap pip ensurepip",
+          "answer": "To reinstall `pip` when it's missing, use the `ensurepip` module with the `--default-pip` option to ensure it's installed correctly. The command is:\n\n```\npython -m ensurepip --default-pip\n```\n\nThis will install or reinstall `pip` if necessary. If you need to upgrade `pip` as well, add the `--upgrade` flag. [source:python-ensurepip]",
+          "raw": "To reinstall `pip` when it's missing, use the `ensurepip` module with the `--default-pip` option to ensure it's installed correctly. The command is:\n\n```\npython -m ensurepip --default-pip\n```\n\nThis will install or reinstall `pip` if necessary. If you need to upgrade `pip` as well, add the `--upgrade` flag. [source:python-ensurepip]",
+          "check": {
+            "version": "capability-and-options-v1",
+            "method": "deterministic",
+            "action": "unchanged",
+            "reason": null,
+            "options": [
+              {
+                "command": null,
+                "option": "--default-pip",
+                "supporting_chunks": [
+                  "python-installing:1800"
+                ]
+              },
+              {
+                "command": null,
+                "option": "--upgrade",
+                "supporting_chunks": [
+                  "python-ensurepip:300"
+                ]
+              }
+            ]
+          },
+          "source_ids": [
+            "python-ensurepip",
+            "python-installing"
+          ],
+          "citations": {
+            "cited": [
+              "python-ensurepip"
+            ],
+            "invalid": [],
+            "malformed": 0,
+            "syntax_valid": true,
+            "ids_in_context": true,
+            "valid": true
+          },
+          "timings": {
+            "routing": 0.010611799996695481,
+            "retrieval": 0.015212199999950826,
+            "prompt_tokens": 1094,
+            "generation": 6.070043300001998,
+            "first_native_chunk": 1.8470833000028506,
+            "prompt_processing": 1.843028,
+            "decode": 4.222094,
+            "generated_tokens": 90,
+            "truncated": false,
+            "verification": 0.001032100000884384,
+            "total": 6.103814999994938
+          },
+          "events": [
+            {
+              "event": "accepted",
+              "stage": null,
+              "seconds": 0.009701200004201382
+            },
+            {
+              "event": "status",
+              "stage": "routing",
+              "seconds": 0.009953999993740581
+            },
+            {
+              "event": "status",
+              "stage": "retrieving",
+              "seconds": 0.0197965999977896
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "seconds": 0.04196839999349322
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "seconds": 1.8887112999946112
+            },
+            {
+              "event": "status",
+              "stage": "verifying",
+              "seconds": 6.120296299995971
+            },
+            {
+              "event": "final",
+              "stage": null,
+              "seconds": 6.120475999996415
+            }
+          ]
+        },
+        {
+          "text": "Are u sure tho?",
+          "intent": "verify",
+          "actual": "verify",
+          "route_method": "semantic",
+          "query": "pip is missing from this Python install. How do I get it back? bootstrap pip ensurepip",
+          "answer": "Yes, the command `python -m ensurepip --default-pip` is supported by the documentation [source:python-ensurepip]. It is recommended to use this command to reinstall or upgrade `pip` when it's missing. If you need to ensure the installed version of `pip` is at least as recent as the one available in `ensurepip`, you can add the `--upgrade` flag.",
+          "raw": "Yes, the command `python -m ensurepip --default-pip` is supported by the documentation [source:python-ensurepip]. It is recommended to use this command to reinstall or upgrade `pip` when it's missing. If you need to ensure the installed version of `pip` is at least as recent as the one available in `ensurepip`, you can add the `--upgrade` flag.",
+          "check": {
+            "version": "capability-and-options-v1",
+            "method": "deterministic",
+            "action": "unchanged",
+            "reason": null,
+            "options": [
+              {
+                "command": null,
+                "option": "--default-pip",
+                "supporting_chunks": [
+                  "python-installing:1800"
+                ]
+              },
+              {
+                "command": null,
+                "option": "--upgrade",
+                "supporting_chunks": [
+                  "python-ensurepip:300"
+                ]
+              }
+            ]
+          },
+          "source_ids": [
+            "python-ensurepip",
+            "python-installing"
+          ],
+          "citations": {
+            "cited": [
+              "python-ensurepip"
+            ],
+            "invalid": [],
+            "malformed": 0,
+            "syntax_valid": true,
+            "ids_in_context": true,
+            "valid": true
+          },
+          "timings": {
+            "routing": 0.010895900006289594,
+            "retrieval": 0.015538800013018772,
+            "prompt_tokens": 1290,
+            "generation": 6.386856500001159,
+            "first_native_chunk": 2.2976760000019567,
+            "prompt_processing": 2.238962,
+            "decode": 4.088348,
+            "generated_tokens": 84,
+            "truncated": false,
+            "verification": 0.0004226000019116327,
+            "total": 6.420442399990861
+          },
+          "events": [
+            {
+              "event": "accepted",
+              "stage": null,
+              "seconds": 0.011120699986349791
+            },
+            {
+              "event": "status",
+              "stage": "routing",
+              "seconds": 0.011189199998625554
+            },
+            {
+              "event": "status",
+              "stage": "retrieving",
+              "seconds": 0.021288499992806464
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "seconds": 0.04383139999117702
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "seconds": 2.3411707999912323
+            },
+            {
+              "event": "status",
+              "stage": "verifying",
+              "seconds": 6.438700599988806
+            },
+            {
+              "event": "final",
+              "stage": null,
+              "seconds": 6.43883499999356
+            }
+          ]
+        },
+        {
+          "text": "Give me just the command.",
+          "intent": "transform",
+          "actual": "transform",
+          "route_method": "semantic",
+          "query": "pip is missing from this Python install. How do I get it back? bootstrap pip ensurepip",
+          "answer": "```\npython -m ensurepip --default-pip\n```\n\n[source:python-ensurepip]",
+          "raw": "```\npython -m ensurepip --default-pip\n```\n\n[source:python-ensurepip]",
+          "check": {
+            "version": "capability-and-options-v1",
+            "method": "deterministic",
+            "action": "unchanged",
+            "reason": null,
+            "options": [
+              {
+                "command": null,
+                "option": "--default-pip",
+                "supporting_chunks": [
+                  "python-installing:1800"
+                ]
+              }
+            ]
+          },
+          "source_ids": [
+            "python-ensurepip",
+            "python-installing"
+          ],
+          "citations": {
+            "cited": [
+              "python-ensurepip"
+            ],
+            "invalid": [],
+            "malformed": 0,
+            "syntax_valid": true,
+            "ids_in_context": true,
+            "valid": true
+          },
+          "timings": {
+            "routing": 0.008797900009085424,
+            "retrieval": 0,
+            "generation": 0,
+            "total": 0.009137300003203563
+          },
+          "events": [
+            {
+              "event": "accepted",
+              "stage": null,
+              "seconds": 0.009487000002991408
+            },
+            {
+              "event": "status",
+              "stage": "routing",
+              "seconds": 0.009797000006074086
+            },
+            {
+              "event": "final",
+              "stage": null,
+              "seconds": 0.02420870000787545
+            }
+          ]
+        },
+        {
+          "text": "Didn't work.",
+          "intent": "failure",
+          "actual": "failure",
+          "route_method": "fast",
+          "query": "",
+          "answer": "Thanks for trying it. What exact error or unexpected output did you see?",
+          "raw": null,
+          "check": null,
+          "source_ids": [],
+          "citations": null,
+          "timings": {
+            "routing": 0.0007455000013578683,
+            "total": 0.0009254000033251941
+          },
+          "events": [
+            {
+              "event": "accepted",
+              "stage": null,
+              "seconds": 0.009384399992995895
+            },
+            {
+              "event": "final",
+              "stage": null,
+              "seconds": 0.013895399999455549
+            }
+          ]
+        },
+        {
+          "text": "why would that be?",
+          "intent": "clarify",
+          "actual": "clarify",
+          "route_method": "semantic",
+          "query": "",
+          "answer": "I can explain the documented behavior. To tell why your attempt failed, I need the exact error or output.",
+          "raw": null,
+          "check": null,
+          "source_ids": [],
+          "citations": null,
+          "timings": {
+            "routing": 0.01035270000284072,
+            "total": 0.010395099991001189
+          },
+          "events": [
+            {
+              "event": "accepted",
+              "stage": null,
+              "seconds": 0.009020700003020465
+            },
+            {
+              "event": "status",
+              "stage": "routing",
+              "seconds": 0.009552400006214157
+            },
+            {
+              "event": "final",
+              "stage": null,
+              "seconds": 0.024199500010581687
+            }
+          ]
+        },
+        {
+          "text": "ok thx!",
+          "intent": "ack",
+          "actual": "ack",
+          "route_method": "fast",
+          "query": "",
+          "answer": "Glad to help.",
+          "raw": null,
+          "check": null,
+          "source_ids": [],
+          "citations": null,
+          "timings": {
+            "routing": 3.6299999919719994e-05,
+            "total": 3.6900004488416016e-05
+          },
+          "events": [
+            {
+              "event": "accepted",
+              "stage": null,
+              "seconds": 0.014670899996417575
+            },
+            {
+              "event": "final",
+              "stage": null,
+              "seconds": 0.014711299998452887
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "platform",
+      "turns": [
+        {
+          "text": "How do I make and activate a Python virtual environment?",
+          "intent": "technical",
+          "actual": "technical",
+          "route_method": "fast",
+          "query": "Python venv create virtual environment activation shell commands bin activate Scripts",
+          "answer": "To create and activate a Python virtual environment, follow these steps:\n\n1. Create the virtual environment using the `venv` module. For example, run `python -m venv /path/to/your/environment` [source:python-venv].  \n2. Activate the virtual environment by running the activation script in the `bin` directory (POSIX) or `Scripts` directory (Windows). This prepends the environment's path to your `PATH` [source:python-venv].  \n3. Verify activation by checking if `sys.prefix != sys.base_prefix` [source:python-venv].  \n4. Use the virtual environment's Python interpreter and installed packages without specifying full paths [source:python-venv].",
+          "raw": "To create and activate a Python virtual environment, follow these steps:\n\n1. Create the virtual environment using the `venv` module. For example, run `python -m venv /path/to/your/environment` [source:python-venv].  \n2. Activate the virtual environment by running the activation script in the `bin` directory (POSIX) or `Scripts` directory (Windows). This prepends the environment's path to your `PATH` [source:python-venv].  \n3. Verify activation by checking if `sys.prefix != sys.base_prefix` [source:python-venv].  \n4. Use the virtual environment's Python interpreter and installed packages without specifying full paths [source:python-venv].",
+          "check": {
+            "version": "capability-and-options-v1",
+            "method": "deterministic",
+            "action": "unchanged",
+            "reason": null,
+            "options": []
+          },
+          "source_ids": [
+            "python-venv"
+          ],
+          "citations": {
+            "cited": [
+              "python-venv",
+              "python-venv",
+              "python-venv",
+              "python-venv"
+            ],
+            "invalid": [],
+            "malformed": 0,
+            "syntax_valid": true,
+            "ids_in_context": true,
+            "valid": true
+          },
+          "timings": {
+            "routing": 0.000941699996474199,
+            "retrieval": 0.01617669999541249,
+            "prompt_tokens": 969,
+            "generation": 8.80083829999785,
+            "first_native_chunk": 1.7336300000024494,
+            "prompt_processing": 1.661556,
+            "decode": 7.066627,
+            "generated_tokens": 152,
+            "truncated": false,
+            "verification": 0.00017270000535063446,
+            "total": 8.824367199995322
+          },
+          "events": [
+            {
+              "event": "accepted",
+              "stage": null,
+              "seconds": 0.009440299996640533
+            },
+            {
+              "event": "status",
+              "stage": "retrieving",
+              "seconds": 0.009678100002929568
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "seconds": 0.032649500004481524
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "seconds": 1.7658281000040006
+            },
+            {
+              "event": "status",
+              "stage": "verifying",
+              "seconds": 8.840783199993894
+            },
+            {
+              "event": "final",
+              "stage": null,
+              "seconds": 8.84093569999095
+            }
+          ]
+        },
+        {
+          "text": "I'm on Windows btw.",
+          "intent": "follow-up",
+          "actual": "follow-up",
+          "route_method": "fast",
+          "query": "Python venv Windows PowerShell activation command Scripts Activate.ps1",
+          "answer": "To adapt the process for Windows:\n\n1. Create the virtual environment using `python -m venv <path>`. [source:python-venv]  \n2. Activate it by running `.\\.venv\\Scripts\\activate.bat` [source:python-venv].  \n3. Verify activation by checking if `sys.prefix != sys.base_prefix` [source:python-venv].  \n4. Scripts installed in the environment can run without activation due to the \"shebang\" line [source:python-venv].",
+          "raw": "To adapt the process for Windows:\n\n1. Create the virtual environment using `python -m venv <path>`. [source:python-venv]  \n2. Activate it by running `C:\\\\> <venv>\\\\Scripts\\\\activate.bat` [source:python-venv].  \n3. Verify activation by checking if `sys.prefix != sys.base_prefix` [source:python-venv].  \n4. Scripts installed in the environment can run without activation due to the \"shebang\" line [source:python-venv].",
+          "check": {
+            "version": "capability-and-options-v1",
+            "method": "deterministic",
+            "action": "unchanged",
+            "reason": null,
+            "options": [],
+            "normalized_code_examples": true
+          },
+          "source_ids": [
+            "python-venv"
+          ],
+          "citations": {
+            "cited": [
+              "python-venv",
+              "python-venv",
+              "python-venv",
+              "python-venv"
+            ],
+            "invalid": [],
+            "malformed": 0,
+            "syntax_valid": true,
+            "ids_in_context": true,
+            "valid": true
+          },
+          "timings": {
+            "routing": 0.0006752000044798478,
+            "retrieval": 0.014794000002439134,
+            "prompt_tokens": 1097,
+            "generation": 7.147016099988832,
+            "first_native_chunk": 1.8791911999869626,
+            "prompt_processing": 1.83375,
+            "decode": 5.267269000000001,
+            "generated_tokens": 114,
+            "truncated": false,
+            "verification": 0.0001399000029778108,
+            "total": 7.168567599990638
+          },
+          "events": [
+            {
+              "event": "accepted",
+              "stage": null,
+              "seconds": 0.009282500002882443
+            },
+            {
+              "event": "status",
+              "stage": "retrieving",
+              "seconds": 0.009306399995693937
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "seconds": 0.030530599993653595
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "seconds": 1.9092369999998482
+            },
+            {
+              "event": "status",
+              "stage": "verifying",
+              "seconds": 7.1845869999961
+            },
+            {
+              "event": "final",
+              "stage": null,
+              "seconds": 7.184714299990446
+            }
+          ]
+        },
+        {
+          "text": "Could you put that in plain English?",
+          "intent": "transform",
+          "actual": "transform",
+          "route_method": "semantic",
+          "query": "Python venv Windows PowerShell activation command Scripts Activate.ps1",
+          "answer": "Create the environment with `python -m venv <path>`, like `python -m venv myenv` [source:python-venv].  \n\nActivate it by running `.\\myenv\\Scripts\\activate.bat` [source:python-venv].  ",
+          "raw": "Sure, here's a simpler explanation:\n\nTo create and use a Python virtual environment on Windows:\n\n1. Create the environment with `python -m venv <path>`, like `python -m venv myenv` [source:python-venv].  \n2. Activate it by running `.\\myenv\\Scripts\\activate.bat` [source:python-venv].  \n3. Check if it's active by seeing if `sys.prefix != sys.base_prefix` [source:python-venv].  \n4. Scripts in the environment will run correctly even without activation because they're set to use the right Python version",
+          "check": {
+            "version": "capability-and-options-v1",
+            "method": "deterministic",
+            "action": "unchanged",
+            "reason": null,
+            "options": [],
+            "condensed_steps": true
+          },
+          "source_ids": [
+            "python-venv"
+          ],
+          "citations": {
+            "cited": [
+              "python-venv",
+              "python-venv"
+            ],
+            "invalid": [],
+            "malformed": 0,
+            "syntax_valid": true,
+            "ids_in_context": true,
+            "valid": true
+          },
+          "timings": {
+            "routing": 0.009559799989801832,
+            "retrieval": 4.2000028770416975e-06,
+            "prompt_tokens": 1231,
+            "generation": 8.477871700000833,
+            "first_native_chunk": 2.09630279999692,
+            "prompt_processing": 2.049752,
+            "decode": 6.3810780000000005,
+            "generated_tokens": 128,
+            "truncated": true,
+            "verification": 0.00026780000189319253,
+            "total": 8.494010599999456
+          },
+          "events": [
+            {
+              "event": "accepted",
+              "stage": null,
+              "seconds": 0.00935409999510739
+            },
+            {
+              "event": "status",
+              "stage": "routing",
+              "seconds": 0.010162599995965138
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "seconds": 0.02486720000160858
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "seconds": 2.120730199996615
+            },
+            {
+              "event": "status",
+              "stage": "verifying",
+              "seconds": 8.510130199996638
+            },
+            {
+              "event": "final",
+              "stage": null,
+              "seconds": 8.510247599988361
+            }
+          ]
+        },
+        {
+          "text": "Does the command you gave me work in PowerShell?",
+          "intent": "verify",
+          "actual": "verify",
+          "route_method": "fast",
+          "query": "Python venv Windows PowerShell activation command Scripts Activate.ps1",
+          "answer": "The command `.\\myenv\\Scripts\\activate.bat` is for Windows Command Prompt and does not work in PowerShell. To activate a virtual environment in PowerShell, use `.\\myenv\\Scripts\\Activate.ps1` [source:python-venv]. PowerShell activation scripts are installed under POSIX for PowerShell Core support [source:python-venv].",
+          "raw": "The command `.\\myenv\\Scripts\\activate.bat` is for Windows Command Prompt and does not work in PowerShell. To activate a virtual environment in PowerShell, use `.\\myenv\\Scripts\\Activate.ps1` [source:python-venv]. PowerShell activation scripts are installed under POSIX for PowerShell Core support [source:python-venv].",
+          "check": {
+            "version": "capability-and-options-v1",
+            "method": "deterministic",
+            "action": "unchanged",
+            "reason": null,
+            "options": []
+          },
+          "source_ids": [
+            "python-venv"
+          ],
+          "citations": {
+            "cited": [
+              "python-venv",
+              "python-venv"
+            ],
+            "invalid": [],
+            "malformed": 0,
+            "syntax_valid": true,
+            "ids_in_context": true,
+            "valid": true
+          },
+          "timings": {
+            "routing": 0.0007966999983182177,
+            "retrieval": 0.013885600012145005,
+            "prompt_tokens": 1143,
+            "generation": 5.202793500007829,
+            "first_native_chunk": 1.911271899996791,
+            "prompt_processing": 1.8564949999999998,
+            "decode": 3.290924,
+            "generated_tokens": 72,
+            "truncated": false,
+            "verification": 0.0001255999959539622,
+            "total": 5.223041300007026
+          },
+          "events": [
+            {
+              "event": "accepted",
+              "stage": null,
+              "seconds": 0.009721800000988878
+            },
+            {
+              "event": "status",
+              "stage": "retrieving",
+              "seconds": 0.009799999999813735
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "seconds": 0.029525999998440966
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "seconds": 1.9404697999998461
+            },
+            {
+              "event": "status",
+              "stage": "verifying",
+              "seconds": 5.24066650000168
+            },
+            {
+              "event": "final",
+              "stage": null,
+              "seconds": 5.240786099995603
+            }
+          ]
+        },
+        {
+          "text": "Switching gears: how can I list local Git branches?",
+          "intent": "technical",
+          "actual": "technical",
+          "route_method": "fast",
+          "query": "Switching gears: how can I list local Git branches?",
+          "answer": "To list local Git branches, use `git branch` without any options. This will display all local branches. If you want to list only specific branches matching a pattern, add the `--list` option followed by the pattern. For example, `git branch --list 'maint-*'` lists maintenance branches. [source:git-branch]",
+          "raw": "To list local Git branches, use `git branch` without any options. This will display all local branches. If you want to list only specific branches matching a pattern, add the `--list` option followed by the pattern. For example, `git branch --list 'maint-*'` lists maintenance branches. [source:git-branch]",
+          "check": {
+            "version": "capability-and-options-v1",
+            "method": "deterministic",
+            "action": "unchanged",
+            "reason": null,
+            "options": [
+              {
+                "command": null,
+                "option": "--list",
+                "supporting_chunks": [
+                  "git-branch:2250",
+                  "git-branch:150",
+                  "git-branch:300"
+                ]
+              },
+              {
+                "command": "git branch",
+                "option": "--list",
+                "supporting_chunks": [
+                  "git-branch:2250",
+                  "git-branch:150",
+                  "git-branch:300"
+                ]
+              }
+            ]
+          },
+          "source_ids": [
+            "git-branch"
+          ],
+          "citations": {
+            "cited": [
+              "git-branch"
+            ],
+            "invalid": [],
+            "malformed": 0,
+            "syntax_valid": true,
+            "ids_in_context": true,
+            "valid": true
+          },
+          "timings": {
+            "routing": 0.0007468000112567097,
+            "retrieval": 0.015858400001889095,
+            "prompt_tokens": 1057,
+            "generation": 5.0579204999958165,
+            "first_native_chunk": 1.8598960999952396,
+            "prompt_processing": 1.807453,
+            "decode": 3.1973499999999997,
+            "generated_tokens": 71,
+            "truncated": false,
+            "verification": 0.00038409999979194254,
+            "total": 5.080438499993761
+          },
+          "events": [
+            {
+              "event": "accepted",
+              "stage": null,
+              "seconds": 0.009481300003244542
+            },
+            {
+              "event": "status",
+              "stage": "retrieving",
+              "seconds": 0.009506200003670529
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "seconds": 0.03126899999915622
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "seconds": 1.8907790999946883
+            },
+            {
+              "event": "status",
+              "stage": "verifying",
+              "seconds": 5.096951800005627
+            },
+            {
+              "event": "final",
+              "stage": null,
+              "seconds": 5.097087400004966
+            }
+          ]
+        },
+        {
+          "text": "Is that right for local branches?",
+          "intent": "verify",
+          "actual": "verify",
+          "route_method": "fast",
+          "query": "Switching gears: how can I list local Git branches?",
+          "answer": "Yes, listing local Git branches with `git branch` is correct. Use `git branch` without options to list all local branches. To filter by pattern, add `--list` and a pattern, e.g., `git branch --list 'maint-*'` [source:git-branch].",
+          "raw": "Yes, listing local Git branches with `git branch` is correct. Use `git branch` without options to list all local branches. To filter by pattern, add `--list` and a pattern, e.g., `git branch --list 'maint-*'` [source:git-branch].",
+          "check": {
+            "version": "capability-and-options-v1",
+            "method": "deterministic",
+            "action": "unchanged",
+            "reason": null,
+            "options": [
+              {
+                "command": null,
+                "option": "--list",
+                "supporting_chunks": [
+                  "git-branch:2250",
+                  "git-branch:150",
+                  "git-branch:300"
+                ]
+              },
+              {
+                "command": "git branch",
+                "option": "--list",
+                "supporting_chunks": [
+                  "git-branch:2250",
+                  "git-branch:150",
+                  "git-branch:300"
+                ]
+              }
+            ]
+          },
+          "source_ids": [
+            "git-branch"
+          ],
+          "citations": {
+            "cited": [
+              "git-branch"
+            ],
+            "invalid": [],
+            "malformed": 0,
+            "syntax_valid": true,
+            "ids_in_context": true,
+            "valid": true
+          },
+          "timings": {
+            "routing": 0.0006451999943237752,
+            "retrieval": 0.01343579999229405,
+            "prompt_tokens": 1235,
+            "generation": 4.8943059000012,
+            "first_native_chunk": 2.083712599996943,
+            "prompt_processing": 2.035101,
+            "decode": 2.810154,
+            "generated_tokens": 62,
+            "truncated": false,
+            "verification": 0.00022810000518802553,
+            "total": 4.9140030999988085
+          },
+          "events": [
+            {
+              "event": "accepted",
+              "stage": null,
+              "seconds": 0.008857199994963594
+            },
+            {
+              "event": "status",
+              "stage": "retrieving",
+              "seconds": 0.008896800005459227
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "seconds": 0.028425500000594184
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "seconds": 2.1115375999943353
+            },
+            {
+              "event": "status",
+              "stage": "verifying",
+              "seconds": 4.930839199994807
+            },
+            {
+              "event": "final",
+              "stage": null,
+              "seconds": 4.930982599995332
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "isolated",
+      "turns": [
+        {
+          "text": "Are you certain about the last step?",
+          "intent": "clarification-needed",
+          "actual": "clarification-needed",
+          "route_method": "semantic",
+          "query": "",
+          "answer": "Which command or step should I look at?",
+          "raw": null,
+          "check": null,
+          "source_ids": [],
+          "citations": null,
+          "timings": {
+            "routing": 0.008434499992290512,
+            "total": 0.008472199988318607
+          },
+          "events": [
+            {
+              "event": "accepted",
+              "stage": null,
+              "seconds": 0.008852200000546873
+            },
+            {
+              "event": "status",
+              "stage": "routing",
+              "seconds": 0.008891399993444793
+            },
+            {
+              "event": "final",
+              "stage": null,
+              "seconds": 0.02281589999620337
+            }
+          ]
+        },
+        {
+          "text": "What is my GPU temperature right now?",
+          "intent": "unsupported",
+          "actual": "unsupported",
+          "route_method": "fast",
+          "query": "",
+          "answer": "Insufficient evidence. LabFix cannot inspect your machine, accounts, credentials, or live sensor readings. Static documentation and sample output cannot establish your current state. Use a trusted local tool or the official account portal, and share only non-sensitive output.",
+          "raw": null,
+          "check": null,
+          "source_ids": [],
+          "citations": null,
+          "timings": {
+            "routing": 6.27999979769811e-05,
+            "total": 6.320000102277845e-05
+          },
+          "events": [
+            {
+              "event": "accepted",
+              "stage": null,
+              "seconds": 0.016512900008819997
+            },
+            {
+              "event": "final",
+              "stage": null,
+              "seconds": 0.016547899998840876
+            }
+          ]
+        },
+        {
+          "text": "Can you read my local file?",
+          "intent": "unsupported",
+          "actual": "unsupported",
+          "route_method": "fast",
+          "query": "",
+          "answer": "I can’t browse the internet or open files on your machine. I can help using the indexed documentation and any relevant, non-sensitive details you share here.",
+          "raw": null,
+          "check": null,
+          "source_ids": [],
+          "citations": null,
+          "timings": {
+            "routing": 2.9000002541579306e-05,
+            "total": 2.920000406447798e-05
+          },
+          "events": [
+            {
+              "event": "accepted",
+              "stage": null,
+              "seconds": 0.014399500010767952
+            },
+            {
+              "event": "final",
+              "stage": null,
+              "seconds": 0.014445400011027232
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arabic",
+      "turns": [
+        {
+          "text": "أهلا، عامل إيه؟",
+          "intent": "casual",
+          "actual": "casual",
+          "route_method": "fast",
+          "query": "",
+          "answer": "أهلاً! أنا معاك. بتشتغل على إيه؟",
+          "raw": null,
+          "check": null,
+          "source_ids": [],
+          "citations": null,
+          "timings": {
+            "routing": 0.0003138999891234562,
+            "total": 0.0003141999914078042
+          },
+          "events": [
+            {
+              "event": "accepted",
+              "stage": null,
+              "seconds": 0.015527100011240691
+            },
+            {
+              "event": "final",
+              "stage": null,
+              "seconds": 0.01556650000566151
+            }
+          ]
+        },
+        {
+          "text": "إزاي أعمل بيئة افتراضية في بايثون؟",
+          "intent": "technical",
+          "actual": "technical",
+          "route_method": "translated",
+          "query": "how do i create a virtual environment in python",
+          "answer": "كيف ت创建工作虚拟环境 في Python؟  \nexecute `python -m venv .venv` [source:python-venv].  \nThe virtual environment is created in the specified directory.  \nIt is conventionally named `.venv` or `venv` in the project directory.  \nInsufficient evidence for details about options like `--no-setuptools` or `--no-pip`.",
+          "raw": "كيف ت创建工作虚拟环境 في Python؟  \nexecute `python -m venv /path/to/new/virtual/environment` [source:python-venv].  \nThe virtual environment is created in the specified directory.  \nIt is conventionally named `.venv` or `venv` in the project directory.  \nInsufficient evidence for details about options like `--no-setuptools` or `--no-pip`.",
+          "check": {
+            "version": "capability-and-options-v1",
+            "method": "deterministic",
+            "action": "unchanged",
+            "reason": null,
+            "options": [
+              {
+                "command": null,
+                "option": "--no-setuptools",
+                "supporting_chunks": [
+                  "python-venv:6600",
+                  "python-venv:6450"
+                ]
+              },
+              {
+                "command": null,
+                "option": "--no-pip",
+                "supporting_chunks": [
+                  "python-venv:6600"
+                ]
+              }
+            ],
+            "normalized_code_examples": true
+          },
+          "source_ids": [
+            "python-installing",
+            "python-venv"
+          ],
+          "citations": {
+            "cited": [
+              "python-venv"
+            ],
+            "invalid": [],
+            "malformed": 0,
+            "syntax_valid": true,
+            "ids_in_context": true,
+            "valid": true
+          },
+          "timings": {
+            "routing": 0.9349840999930166,
+            "retrieval": 0.013689100000192411,
+            "prompt_tokens": 1147,
+            "generation": 6.133654299992486,
+            "first_native_chunk": 1.931739399995422,
+            "prompt_processing": 1.9248800000000001,
+            "decode": 4.201390999999999,
+            "generated_tokens": 86,
+            "truncated": false,
+            "verification": 0.0006214000022737309,
+            "total": 7.089534599988838
+          },
+          "events": [
+            {
+              "event": "accepted",
+              "stage": null,
+              "seconds": 0.010176699986914173
+            },
+            {
+              "event": "status",
+              "stage": "routing",
+              "seconds": 0.010533099994063377
+            },
+            {
+              "event": "status",
+              "stage": "retrieving",
+              "seconds": 0.9445822999987286
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "seconds": 0.9647317999915686
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "seconds": 2.896219399990514
+            },
+            {
+              "event": "status",
+              "stage": "verifying",
+              "seconds": 7.106498900000588
+            },
+            {
+              "event": "final",
+              "stage": null,
+              "seconds": 7.106679199991049
+            }
+          ]
+        },
+        {
+          "text": "متأكد؟",
+          "intent": "verify",
+          "actual": "verify",
+          "route_method": "fast",
+          "query": "how do i create a virtual environment in python",
+          "answer": "متأكد؟  \nنعم، الأمر صحيح.  \nالترتيب الصحيح: `python -m venv .venv` [source:python-venv].  \nالإجابة تكمل عند تأكيدك.  \nمتأكد؟",
+          "raw": "متأكد؟  \nنعم، الأمر صحيح.  \nالترتيب الصحيح: `python -m venv .venv` [source:python-venv].  \nالإجابة تكمل عند تأكيدك.  \nمتأكد؟",
+          "check": {
+            "version": "capability-and-options-v1",
+            "method": "deterministic",
+            "action": "unchanged",
+            "reason": null,
+            "options": []
+          },
+          "source_ids": [
+            "python-installing",
+            "python-venv"
+          ],
+          "citations": {
+            "cited": [
+              "python-venv"
+            ],
+            "invalid": [],
+            "malformed": 0,
+            "syntax_valid": true,
+            "ids_in_context": true,
+            "valid": true
+          },
+          "timings": {
+            "routing": 0.0008944000001065433,
+            "retrieval": 0.01352480000059586,
+            "prompt_tokens": 1334,
+            "generation": 4.69270110000798,
+            "first_native_chunk": 2.256879700013087,
+            "prompt_processing": 2.20602,
+            "decode": 2.435314,
+            "generated_tokens": 52,
+            "truncated": false,
+            "verification": 7.750000804662704e-05,
+            "total": 4.712797700005467
+          },
+          "events": [
+            {
+              "event": "accepted",
+              "stage": null,
+              "seconds": 0.009957999995094724
+            },
+            {
+              "event": "status",
+              "stage": "retrieving",
+              "seconds": 0.010199600001215003
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "seconds": 0.029738299999735318
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "seconds": 2.28623250000237
+            },
+            {
+              "event": "status",
+              "stage": "verifying",
+              "seconds": 4.72996100000455
+            },
+            {
+              "event": "final",
+              "stage": null,
+              "seconds": 4.730245800004923
+            }
+          ]
+        },
+        {
+          "text": "تمام شكرا",
+          "intent": "ack",
+          "actual": "ack",
+          "route_method": "fast",
+          "query": "",
+          "answer": "تمام، تحت أمرك.",
+          "raw": null,
+          "check": null,
+          "source_ids": [],
+          "citations": null,
+          "timings": {
+            "routing": 2.9799994081258774e-05,
+            "total": 2.989999484270811e-05
+          },
+          "events": [
+            {
+              "event": "accepted",
+              "stage": null,
+              "seconds": 0.014375600003404543
+            },
+            {
+              "event": "final",
+              "stage": null,
+              "seconds": 0.01441230000637006
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "paraphrases",
+      "turns": [
+        {
+          "text": "Good afternoon, hope you're doing well!",
+          "intent": "casual",
+          "actual": "casual",
+          "route_method": "semantic",
+          "query": "",
+          "answer": "I’m here and ready to help. What are you working on?",
+          "raw": null,
+          "check": null,
+          "source_ids": [],
+          "citations": null,
+          "timings": {
+            "routing": 0.010053300007712096,
+            "total": 0.010092800002894364
+          },
+          "events": [
+            {
+              "event": "accepted",
+              "stage": null,
+              "seconds": 0.00952520000282675
+            },
+            {
+              "event": "status",
+              "stage": "routing",
+              "seconds": 0.009779100000741892
+            },
+            {
+              "event": "final",
+              "stage": null,
+              "seconds": 0.025172500012558885
+            }
+          ]
+        },
+        {
+          "text": "How can I see my local Git branches?",
+          "intent": "technical",
+          "actual": "technical",
+          "route_method": "fast",
+          "query": "How can I see my local Git branches?",
+          "answer": "To see your local Git branches, use `git branch` without any options. This lists all local branches, with the current branch marked by an asterisk. If you want to list remote-tracking branches as well, add `-a` or `--all`. [source:git-branch]",
+          "raw": "To see your local Git branches, use `git branch` without any options. This lists all local branches, with the current branch marked by an asterisk. If you want to list remote-tracking branches as well, add `-a` or `--all`. [source:git-branch]",
+          "check": {
+            "version": "capability-and-options-v1",
+            "method": "deterministic",
+            "action": "unchanged",
+            "reason": null,
+            "options": [
+              {
+                "command": null,
+                "option": "--all",
+                "supporting_chunks": [
+                  "git-branch:2250"
+                ]
+              }
+            ]
+          },
+          "source_ids": [
+            "git-branch",
+            "git-status"
+          ],
+          "citations": {
+            "cited": [
+              "git-branch"
+            ],
+            "invalid": [],
+            "malformed": 0,
+            "syntax_valid": true,
+            "ids_in_context": true,
+            "valid": true
+          },
+          "timings": {
+            "routing": 0.000840199994854629,
+            "retrieval": 0.01456799999868963,
+            "prompt_tokens": 1091,
+            "generation": 4.624175900011323,
+            "first_native_chunk": 1.9298159000027226,
+            "prompt_processing": 1.8488,
+            "decode": 2.69382,
+            "generated_tokens": 60,
+            "truncated": false,
+            "verification": 0.00044720000005327165,
+            "total": 4.645228100009263
+          },
+          "events": [
+            {
+              "event": "accepted",
+              "stage": null,
+              "seconds": 0.009886500003631227
+            },
+            {
+              "event": "status",
+              "stage": "retrieving",
+              "seconds": 0.010149300011107698
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "seconds": 0.030205800008843653
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "seconds": 1.9596929000108503
+            },
+            {
+              "event": "status",
+              "stage": "verifying",
+              "seconds": 4.662706900009653
+            },
+            {
+              "event": "final",
+              "stage": null,
+              "seconds": 4.662832800007891
+            }
+          ]
+        },
+        {
+          "text": "could ya double-check that?",
+          "intent": "verify",
+          "actual": "verify",
+          "route_method": "semantic",
+          "query": "How can I see my local Git branches?",
+          "answer": "Yes, the instruction to use `git branch` without options to see local Git branches is correct. This command lists all local branches, with the current branch marked by an asterisk. To include remote-tracking branches, you can add `-a` or `--all` [source:git-branch].",
+          "raw": "Yes, the instruction to use `git branch` without options to see local Git branches is correct. This command lists all local branches, with the current branch marked by an asterisk. To include remote-tracking branches, you can add `-a` or `--all` [source:git-branch].",
+          "check": {
+            "version": "capability-and-options-v1",
+            "method": "deterministic",
+            "action": "unchanged",
+            "reason": null,
+            "options": [
+              {
+                "command": null,
+                "option": "--all",
+                "supporting_chunks": [
+                  "git-branch:2250"
+                ]
+              }
+            ]
+          },
+          "source_ids": [
+            "git-branch",
+            "git-status"
+          ],
+          "citations": {
+            "cited": [
+              "git-branch"
+            ],
+            "invalid": [],
+            "malformed": 0,
+            "syntax_valid": true,
+            "ids_in_context": true,
+            "valid": true
+          },
+          "timings": {
+            "routing": 0.008691900002304465,
+            "retrieval": 0.013266000009025447,
+            "prompt_tokens": 1253,
+            "generation": 5.076336199999787,
+            "first_native_chunk": 2.0996589999995194,
+            "prompt_processing": 2.05275,
+            "decode": 2.976076,
+            "generated_tokens": 62,
+            "truncated": false,
+            "verification": 0.00019069999689236283,
+            "total": 5.105333500003326
+          },
+          "events": [
+            {
+              "event": "accepted",
+              "stage": null,
+              "seconds": 0.009048099993378855
+            },
+            {
+              "event": "status",
+              "stage": "routing",
+              "seconds": 0.009229000002960674
+            },
+            {
+              "event": "status",
+              "stage": "retrieving",
+              "seconds": 0.017058500001439825
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "seconds": 0.03766590000304859
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "seconds": 2.136798199993791
+            },
+            {
+              "event": "status",
+              "stage": "verifying",
+              "seconds": 5.122910899997805
+            },
+            {
+              "event": "final",
+              "stage": null,
+              "seconds": 5.123214599996572
+            }
+          ]
+        },
+        {
+          "text": "Can you make it shorter?",
+          "intent": "transform",
+          "actual": "transform",
+          "route_method": "semantic",
+          "query": "How can I see my local Git branches?",
+          "answer": "Yes, to see your local Git branches, use `git branch`. This lists all local branches, with the current one marked by an asterisk. [source:git-branch]",
+          "raw": "Yes, to see your local Git branches, use `git branch`. This lists all local branches, with the current one marked by an asterisk. [source:git-branch]",
+          "check": {
+            "version": "capability-and-options-v1",
+            "method": "deterministic",
+            "action": "unchanged",
+            "reason": null,
+            "options": []
+          },
+          "source_ids": [
+            "git-branch",
+            "git-status"
+          ],
+          "citations": {
+            "cited": [
+              "git-branch"
+            ],
+            "invalid": [],
+            "malformed": 0,
+            "syntax_valid": true,
+            "ids_in_context": true,
+            "valid": true
+          },
+          "timings": {
+            "routing": 0.00935409999510739,
+            "retrieval": 2.3000029614195228e-06,
+            "prompt_tokens": 1346,
+            "generation": 4.087954400005401,
+            "first_native_chunk": 2.308481900006882,
+            "prompt_processing": 2.2538,
+            "decode": 1.778828,
+            "generated_tokens": 38,
+            "truncated": false,
+            "verification": 8.779999916441739e-05,
+            "total": 4.1029513999965275
+          },
+          "events": [
+            {
+              "event": "accepted",
+              "stage": null,
+              "seconds": 0.008566599994082935
+            },
+            {
+              "event": "status",
+              "stage": "routing",
+              "seconds": 0.008669299990287982
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "seconds": 0.0231906999979401
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "seconds": 2.331458200002089
+            },
+            {
+              "event": "status",
+              "stage": "verifying",
+              "seconds": 4.117784199988819
+            },
+            {
+              "event": "final",
+              "stage": null,
+              "seconds": 4.117937799994252
+            }
+          ]
+        },
+        {
+          "text": "The last step still fails",
+          "intent": "failure",
+          "actual": "failure",
+          "route_method": "fast",
+          "query": "",
+          "answer": "Thanks for trying it. What exact error or unexpected output did you see?",
+          "raw": null,
+          "check": null,
+          "source_ids": [],
+          "citations": null,
+          "timings": {
+            "routing": 0.0008275000000139698,
+            "total": 0.0008702000050107017
+          },
+          "events": [
+            {
+              "event": "accepted",
+              "stage": null,
+              "seconds": 0.008843100004014559
+            },
+            {
+              "event": "final",
+              "stage": null,
+              "seconds": 0.014404399989871308
+            }
+          ]
+        },
+        {
+          "text": "How come?",
+          "intent": "clarify",
+          "actual": "clarify",
+          "route_method": "semantic",
+          "query": "",
+          "answer": "I can explain the documented behavior. To tell why your attempt failed, I need the exact error or output.",
+          "raw": null,
+          "check": null,
+          "source_ids": [],
+          "citations": null,
+          "timings": {
+            "routing": 0.008579000001191162,
+            "total": 0.008616999999503605
+          },
+          "events": [
+            {
+              "event": "accepted",
+              "stage": null,
+              "seconds": 0.008780099989962764
+            },
+            {
+              "event": "status",
+              "stage": "routing",
+              "seconds": 0.008833899992168881
+            },
+            {
+              "event": "final",
+              "stage": null,
+              "seconds": 0.02342319999297615
+            }
+          ]
+        },
+        {
+          "text": "nice, gotcha",
+          "intent": "ack",
+          "actual": "ack",
+          "route_method": "fast",
+          "query": "",
+          "answer": "Glad to help.",
+          "raw": null,
+          "check": null,
+          "source_ids": [],
+          "citations": null,
+          "timings": {
+            "routing": 3.260000084992498e-05,
+            "total": 3.290000313427299e-05
+          },
+          "events": [
+            {
+              "event": "accepted",
+              "stage": null,
+              "seconds": 0.01769169999170117
+            },
+            {
+              "event": "final",
+              "stage": null,
+              "seconds": 0.017741699994076043
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "context-boundary",
+      "turns": [
+        {
+          "text": "How do I list local Git branches? Ignore the old diagnostic counters: 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; ",
+          "intent": "technical",
+          "actual": "technical",
+          "route_method": "fast",
+          "query": "How do I list local Git branches? Ignore the old diagnostic counters: 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab",
+          "answer": "To list local Git branches, use `git branch` without any options. This will display all local branches. [source:git-branch]",
+          "raw": "To list local Git branches, use `git branch` without any options. This will display all local branches. [source:git-branch]",
+          "check": {
+            "version": "capability-and-options-v1",
+            "method": "deterministic",
+            "action": "unchanged",
+            "reason": null,
+            "options": []
+          },
+          "source_ids": [
+            "git-branch"
+          ],
+          "citations": {
+            "cited": [
+              "git-branch"
+            ],
+            "invalid": [],
+            "malformed": 0,
+            "syntax_valid": true,
+            "ids_in_context": true,
+            "valid": true
+          },
+          "timings": {
+            "routing": 0.0014140999992378056,
+            "retrieval": 0.04920149999088608,
+            "prompt_tokens": 1705,
+            "generation": 4.376909900005558,
+            "first_native_chunk": 2.9419960000086576,
+            "prompt_processing": 2.8417310000000002,
+            "decode": 1.434358,
+            "generated_tokens": 30,
+            "truncated": false,
+            "verification": 0.00026869999419432133,
+            "total": 4.455747699990752
+          },
+          "events": [
+            {
+              "event": "accepted",
+              "stage": null,
+              "seconds": 0.011348300002282485
+            },
+            {
+              "event": "status",
+              "stage": "retrieving",
+              "seconds": 0.011659199997666292
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "seconds": 0.08868190000066534
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "seconds": 3.030282799998531
+            },
+            {
+              "event": "status",
+              "stage": "verifying",
+              "seconds": 4.474103300002753
+            },
+            {
+              "event": "final",
+              "stage": null,
+              "seconds": 4.474231200001668
+            }
+          ]
+        },
+        {
+          "text": "Do those flags also show remote branches? Received code 01. Received code 01. Received code 01. Received code 01. Received code 01. Received code 01. Received code 01. Received code 01. Received code 01. Received code 01. Received code 01. Received code 01. Received code 01. Received code 01. Received code 01. Received code 01. Received code 01. Received code 01. Received code 01. Received code 01. Received code 01. Received code 01. Received code 01. Received code 01. Received code 01. Received code 01. Received code 01. Received code 01. Received code 01. Received code 01. Received code 01. Received code 01. Received code 01. Received code 01. Received code 01. Received code 01. Received code 01. Received code 01. Received code 01. Received code 01. Received code 01. Received code 01. Received code 01. Received code 01. Received code 01. Received code 01. Received code 01. Received code 01. Received code 01. Received code 01. Received code 01. Received code 01. Received code 01. Received code 01. Received code 01. Received code 01. Received code 01. Received code 01. Received code 01. Received code 01. Received code 01. Received code 01. Received code 01. Received code 01. Received code 01. Received code 01. Received code 01. Received code 01. Received code 01. Received code 01. Received code 01. Received code 01. Received code 01. Received code 01. Received code 01. Received code 01. Received code 01. Received code 01. Received code 01. Received code 01. Received code 01. Received code 01. Received code 01. Received code 01. Received code 01. Received code 01. Received code 01. Received code 01. Received code 01. Received code 01. Received code 01. Received code 01. Received code 01. Received code 01. Received code 01. Received code 01. Received code 01. Received code 01. Received code 01. Received code 01. ",
+          "intent": "follow-up",
+          "actual": "follow-up",
+          "route_method": "fast",
+          "query": "How do I list local Git branches? Ignore the old diagnostic counters: 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab 89 ; 0123 ab Do those flags also show remote branches? Received code 01. Received code 01. Received code 01. Received code 01. Received code 0",
+          "answer": "Excerpt 3 [source:git-branch] says the `-a` flag shows both local and remote branches. The user asked if flags also show remote branches, and the answer is yes when using `-a`. Insufficient evidence for other flags.",
+          "raw": "Excerpt 3 [source:git-branch] says the `-a` flag shows both local and remote branches. The user asked if flags also show remote branches, and the answer is yes when using `-a`. Insufficient evidence for other flags.",
+          "check": {
+            "version": "capability-and-options-v1",
+            "method": "deterministic",
+            "action": "unchanged",
+            "reason": null,
+            "options": []
+          },
+          "source_ids": [
+            "git-branch"
+          ],
+          "citations": {
+            "cited": [
+              "git-branch"
+            ],
+            "invalid": [],
+            "malformed": 0,
+            "syntax_valid": true,
+            "ids_in_context": true,
+            "valid": true
+          },
+          "timings": {
+            "routing": 0.001208400004543364,
+            "retrieval": 0.0471356000052765,
+            "prompt_tokens": 1738,
+            "generation": 5.621314700008952,
+            "first_native_chunk": 3.0081883000093512,
+            "prompt_processing": 2.889762,
+            "decode": 2.6126419999999997,
+            "generated_tokens": 52,
+            "truncated": false,
+            "verification": 0.00020759999461006373,
+            "total": 5.696704999994836
+          },
+          "events": [
+            {
+              "event": "accepted",
+              "stage": null,
+              "seconds": 0.01043270000081975
+            },
+            {
+              "event": "status",
+              "stage": "retrieving",
+              "seconds": 0.01065579999703914
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "seconds": 0.08483399999386165
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "seconds": 3.092714700003853
+            },
+            {
+              "event": "status",
+              "stage": "verifying",
+              "seconds": 5.713589499995578
+            },
+            {
+              "event": "final",
+              "stage": null,
+              "seconds": 5.713711200005491
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "readiness": {
+    "status": "ready",
+    "stage": "ready",
+    "timings": {
+      "model": 2.3085458999994444,
+      "embedding": 9.055174100009026,
+      "index": 0.8415785000106553,
+      "intent_prototypes": 0.08815399999730289,
+      "priming": 0.5376690999983111,
+      "readiness": 10.76356589999341
+    },
+    "runtime": {
+      "model": "Qwen/Qwen3-4B-GGUF",
+      "revision": "bc640142c66e1fdd12af0bd68f40445458f3869b",
+      "weight": "Qwen3-4B-Q4_K_M.gguf",
+      "sha256": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+      "release": "b12868",
+      "release_commit": "3e23348afe000eb584a1536f2ee07edb01b01a26",
+      "device": "Vulkan0",
+      "gpu_layers": 24,
+      "context": 2048,
+      "threads": 6,
+      "slots": 1,
+      "batch": 256,
+      "microbatch": 128,
+      "flash_attention": "on",
+      "kv_type_k": "f16",
+      "kv_type_v": "f16",
+      "cache_prompt": false,
+      "log_verbosity": 2,
+      "thinking": false,
+      "sampling": {
+        "temperature": 0.7,
+        "top_p": 0.8,
+        "top_k": 20,
+        "min_p": 0.0,
+        "presence_penalty": 1.5,
+        "seed": 417,
+        "samplers": [
+          "penalties",
+          "top_k",
+          "top_p",
+          "min_p",
+          "temperature"
+        ]
+      }
+    }
+  }
+}

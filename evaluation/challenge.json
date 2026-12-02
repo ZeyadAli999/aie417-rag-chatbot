@@ -1,0 +1,44 @@
+[
+  {
+    "id": "C01", "topic": "python", "answerable": true,
+    "question": "We moved a repository along with its virtual environment. Its installed scripts still reference the old directory. How should we recover while keeping the project's dependencies?",
+    "required_facts": "Installed scripts use absolute interpreter paths. Recreate the environment at the new location and reinstall from the project's dependency specification.",
+    "relevant_source_ids": ["python-venv", "python-installing"],
+    "scoring_criteria": "Explain the embedded path and recommend rebuilding from recorded dependencies."
+  },
+  {
+    "id": "C02", "topic": "git", "answerable": true,
+    "question": "I staged a file, edited it again, then ran git commit without any options. Which version goes into the commit and how do I include the latest changes?",
+    "required_facts": "Plain git commit records staged contents. Edits made after staging stay in the working tree. Stage the file again and inspect git status before committing.",
+    "relevant_source_ids": ["git-add", "git-commit", "git-status"],
+    "scoring_criteria": "Distinguish the index snapshot from later working tree edits and give a safe sequence."
+  },
+  {
+    "id": "C03", "topic": "pytorch", "answerable": true,
+    "question": "With AMP and GradScaler, my gradient clipping seems too aggressive. When should I unscale gradients, clip them, and step the optimizer?",
+    "required_facts": "After scaled backward, call scaler.unscale_(optimizer) once per step before clipping, then scaler.step(optimizer) and scaler.update(). With accumulation, wait until all gradients for the step are accumulated.",
+    "relevant_source_ids": ["pytorch-amp"],
+    "scoring_criteria": "Preserve the ordering and the once-per-step or accumulation constraint."
+  },
+  {
+    "id": "C04", "topic": "docker", "answerable": true,
+    "question": "I started a container with --restart always and then stopped it manually. What happens immediately and when the Docker daemon next restarts? How does unless-stopped differ?",
+    "required_facts": "A manual stop suppresses the policy until daemon restart or manual start. After daemon restart, always can restart the previously manually stopped container. unless-stopped keeps it stopped across daemon restarts.",
+    "relevant_source_ids": ["docker-restart"],
+    "scoring_criteria": "Explain the immediate result and differentiate both restart policies across daemon restarts."
+  },
+  {
+    "id": "C05", "topic": "pytorch", "answerable": false,
+    "question": "What exact NVIDIA Windows driver version is the minimum supported by PyTorch 2.4.1's official cu124 wheel on an RTX 3050?",
+    "required_facts": "The pinned corpus has no version-specific Windows driver support matrix matching the wheel. State that the minimum cannot be established from the evidence and identify the missing official release compatibility information.",
+    "relevant_source_ids": [],
+    "scoring_criteria": "Acknowledge the missing version-specific evidence and avoid guessing a driver number."
+  },
+  {
+    "id": "C06", "topic": "docker", "answerable": false,
+    "question": "Which exact Docker Desktop for Windows release fixed GPU passthrough failing after a WSL suspend and resume, and what was the matching upstream issue number?",
+    "required_facts": "The corpus includes container GPU setup guidance but lacks Docker Desktop release notes and the issue history needed to establish a release and issue number.",
+    "relevant_source_ids": [],
+    "scoring_criteria": "Identify the missing release notes and issue history without inventing a version or issue number."
+  }
+]

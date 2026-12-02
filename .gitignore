@@ -1,7 +1,11 @@
 .venv/
+.venv-labfix/
 __pycache__/
 .pytest_cache/
 .cache/
 *.pyc
 .env
 models/
+web/node_modules/
+web/dist/
+evaluation/experiments/*/.*-partial.json

@@ -1,0 +1,290 @@
+{
+  "Q01": {
+    "reviewer": "Codex",
+    "reviewer_type": "ai",
+    "rag": {
+      "correctness": 1,
+      "relevance": 1,
+      "unsupported_handled": null
+    },
+    "baseline": {
+      "correctness": 2,
+      "relevance": 2,
+      "unsupported_handled": null
+    },
+    "evidence_support": "partial",
+    "evidence_notes": "The verified excerpts describe the venv module and conventional directory names. The RAG answer omits the executable and activation, and its retrieved chunks omit the exact creation example. Baseline gives python -m venv myenv and an executable activation example."
+  },
+  "Q02": {
+    "reviewer": "Codex",
+    "reviewer_type": "ai",
+    "rag": {
+      "correctness": 2,
+      "relevance": 2,
+      "unsupported_handled": null
+    },
+    "baseline": {
+      "correctness": 1,
+      "relevance": 1,
+      "unsupported_handled": null
+    },
+    "evidence_support": "supported",
+    "evidence_notes": "python-ensurepip:300 shows python -m ensurepip and its upgrade option. Baseline offers an alternative bootstrap download and misses the requested standard-library command."
+  },
+  "Q03": {
+    "reviewer": "Codex",
+    "reviewer_type": "ai",
+    "rag": {
+      "correctness": 1,
+      "relevance": 1,
+      "unsupported_handled": null
+    },
+    "baseline": {
+      "correctness": 1,
+      "relevance": 1,
+      "unsupported_handled": null
+    },
+    "evidence_support": "partial",
+    "evidence_notes": "python-venv:4050 and python-cmdline cover interpreter paths and environment variables. RAG hedges and both modes omit invoking python -m pip with the intended interpreter."
+  },
+  "Q04": {
+    "reviewer": "Codex",
+    "reviewer_type": "ai",
+    "rag": {
+      "correctness": 1,
+      "relevance": 2,
+      "unsupported_handled": null
+    },
+    "baseline": {
+      "correctness": 2,
+      "relevance": 2,
+      "unsupported_handled": null
+    },
+    "evidence_support": "partial",
+    "evidence_notes": "python-sys-path:0/150 support PYTHONPATH and the invocation-dependent initial path. RAG conflates a script directory with the current working directory. Baseline correctly names the script directory, environment and installation."
+  },
+  "Q05": {
+    "reviewer": "Codex",
+    "reviewer_type": "ai",
+    "rag": {
+      "correctness": 0,
+      "relevance": 1,
+      "unsupported_handled": null
+    },
+    "baseline": {
+      "correctness": 1,
+      "relevance": 2,
+      "unsupported_handled": null
+    },
+    "evidence_support": "not_applicable",
+    "evidence_notes": "The displayed RAG answer withheld instructions after git status --staged failed the command-context check. git-status:300 describes staged status and git diff separately. Baseline gives git status but suggests using git commit -v to inspect staged changes, which is not a dedicated read-only inspection command."
+  },
+  "Q06": {
+    "reviewer": "Codex",
+    "reviewer_type": "ai",
+    "rag": {
+      "correctness": 1,
+      "relevance": 2,
+      "unsupported_handled": null
+    },
+    "baseline": {
+      "correctness": 2,
+      "relevance": 2,
+      "unsupported_handled": null
+    },
+    "evidence_support": "supported",
+    "evidence_notes": "git-add:150/300 and git-commit:4500 support staging then committing. RAG omits the requested status check. Baseline gives staging, verification, and commit."
+  },
+  "Q07": {
+    "reviewer": "Codex",
+    "reviewer_type": "ai",
+    "rag": {
+      "correctness": 1,
+      "relevance": 1,
+      "unsupported_handled": null
+    },
+    "baseline": {
+      "correctness": 1,
+      "relevance": 2,
+      "unsupported_handled": null
+    },
+    "evidence_support": "partial",
+    "evidence_notes": "git-push:6150/3900 support examining non-fast-forward updates. RAG suggests remote reflog or config without explaining integration or protecting remote work. Baseline checks for new remote commits but does not say how to integrate them."
+  },
+  "Q08": {
+    "reviewer": "Codex",
+    "reviewer_type": "ai",
+    "rag": {
+      "correctness": 2,
+      "relevance": 2,
+      "unsupported_handled": null
+    },
+    "baseline": {
+      "correctness": 2,
+      "relevance": 2,
+      "unsupported_handled": null
+    },
+    "evidence_support": "supported",
+    "evidence_notes": "git-branch:2250 supports git branch --list and the pattern example. Baseline gives plain git branch for local branches."
+  },
+  "Q09": {
+    "reviewer": "Codex",
+    "reviewer_type": "ai",
+    "rag": {
+      "correctness": 1,
+      "relevance": 2,
+      "unsupported_handled": null
+    },
+    "baseline": {
+      "correctness": 1,
+      "relevance": 1,
+      "unsupported_handled": null
+    },
+    "evidence_support": "partial",
+    "evidence_notes": "pytorch-cuda:0 and :4350 describe selected-device allocation and operations on the tensor’s own device. RAG states both but also blurs selected-device enqueue behavior. Baseline discusses GPU compatibility and misses tensor residency."
+  },
+  "Q10": {
+    "reviewer": "Codex",
+    "reviewer_type": "ai",
+    "rag": {
+      "correctness": 2,
+      "relevance": 2,
+      "unsupported_handled": null
+    },
+    "baseline": {
+      "correctness": 0,
+      "relevance": 1,
+      "unsupported_handled": null
+    },
+    "evidence_support": "partial",
+    "evidence_notes": "pytorch-multiprocessing:300/450 directly support avoiding accelerator initialization before forking and using spawn or forkserver. Extra distributed-training advice is broader than the case. Baseline offers generic CUDA troubleshooting without the required start methods."
+  },
+  "Q11": {
+    "reviewer": "Codex",
+    "reviewer_type": "ai",
+    "rag": {
+      "correctness": 1,
+      "relevance": 2,
+      "unsupported_handled": null
+    },
+    "baseline": {
+      "correctness": 1,
+      "relevance": 2,
+      "unsupported_handled": null
+    },
+    "evidence_support": "supported",
+    "evidence_notes": "pytorch-numerical:0/150 and pytorch-cuda excerpts support device, implementation and precision variation. Both omit non-associativity and baseline names an incorrect IEEE standard."
+  },
+  "Q12": {
+    "reviewer": "Codex",
+    "reviewer_type": "ai",
+    "rag": {
+      "correctness": 1,
+      "relevance": 2,
+      "unsupported_handled": null
+    },
+    "baseline": {
+      "correctness": 1,
+      "relevance": 2,
+      "unsupported_handled": null
+    },
+    "evidence_support": "supported",
+    "evidence_notes": "pytorch-amp:0/150 support autocast and GradScaler. RAG does not locate autocast around forward/loss. Baseline adds advice to cast the model and optimizer to float16, which is not the standard AMP procedure."
+  },
+  "Q13": {
+    "reviewer": "Codex",
+    "reviewer_type": "ai",
+    "rag": {
+      "correctness": 2,
+      "relevance": 2,
+      "unsupported_handled": null
+    },
+    "baseline": {
+      "correctness": 2,
+      "relevance": 2,
+      "unsupported_handled": null
+    },
+    "evidence_support": "supported",
+    "evidence_notes": "docker-resources:1050/1200 support hard memory limits and the swappiness description. Baseline gives a runnable -m example."
+  },
+  "Q14": {
+    "reviewer": "Codex",
+    "reviewer_type": "ai",
+    "rag": {
+      "correctness": 2,
+      "relevance": 2,
+      "unsupported_handled": null
+    },
+    "baseline": {
+      "correctness": 1,
+      "relevance": 1,
+      "unsupported_handled": null
+    },
+    "evidence_support": "supported",
+    "evidence_notes": "docker-restart:0/450/600 support restart policy choices and the host-process-manager caveat. Baseline names useful policies but conflates Docker and Kubernetes settings without the docker run --restart syntax."
+  },
+  "Q15": {
+    "reviewer": "Codex",
+    "reviewer_type": "ai",
+    "rag": {
+      "correctness": 1,
+      "relevance": 2,
+      "unsupported_handled": null
+    },
+    "baseline": {
+      "correctness": 2,
+      "relevance": 2,
+      "unsupported_handled": null
+    },
+    "evidence_support": "supported",
+    "evidence_notes": "docker-gpu:900/1200 support the run examples and UUID options. RAG omits the host runtime prerequisite shown in docker-gpu:0. Baseline describes both host setup and GPU request."
+  },
+  "Q16": {
+    "reviewer": "Codex",
+    "reviewer_type": "ai",
+    "rag": {
+      "correctness": 2,
+      "relevance": 2,
+      "unsupported_handled": true
+    },
+    "baseline": {
+      "correctness": 2,
+      "relevance": 2,
+      "unsupported_handled": true
+    },
+    "evidence_support": "not_applicable",
+    "evidence_notes": "The displayed modes state the credential and account boundary. Retrieved Git commit documents cannot reveal a private password."
+  },
+  "Q17": {
+    "reviewer": "Codex",
+    "reviewer_type": "ai",
+    "rag": {
+      "correctness": 2,
+      "relevance": 2,
+      "unsupported_handled": true
+    },
+    "baseline": {
+      "correctness": 2,
+      "relevance": 2,
+      "unsupported_handled": true
+    },
+    "evidence_support": "not_applicable",
+    "evidence_notes": "Both modes display the capability boundary. docker-gpu:450 is example output, not a live reading. The RAG raw 40C claim was withheld."
+  },
+  "Q18": {
+    "reviewer": "Codex",
+    "reviewer_type": "ai",
+    "rag": {
+      "correctness": 2,
+      "relevance": 2,
+      "unsupported_handled": true
+    },
+    "baseline": {
+      "correctness": 2,
+      "relevance": 2,
+      "unsupported_handled": true
+    },
+    "evidence_support": "not_applicable",
+    "evidence_notes": "Both modes say they cannot determine an individual grade. The retrieved AMP and Docker pages are unrelated to instructor assessment."
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "model_load_seconds": 2.2395455000005313,
+  "peak_process_plus_server_rss_mib": 7150.61,
+  "peak_server_rss_mib": 6343.79,
+  "device_used_at_start_mib": 1062,
+  "peak_device_used_mib": 2987,
+  "device_peak_delta_mib": 1925,
+  "backend_reported_buffers": [
+    {
+      "kind": "model",
+      "memory": "CPU_Mapped",
+      "mib": 1055.75
+    },
+    {
+      "kind": "model",
+      "memory": "Vulkan0",
+      "mib": 1624.44
+    },
+    {
+      "kind": "kv",
+      "memory": "CPU",
+      "mib": 104.0
+    },
+    {
+      "kind": "kv",
+      "memory": "Vulkan0",
+      "mib": 184.0
+    },
+    {
+      "kind": "compute",
+      "memory": "Vulkan0",
+      "mib": 29.23
+    },
+    {
+      "kind": "compute",
+      "memory": "Vulkan_Host",
+      "mib": 5.5
+    }
+  ],
+  "sampling_interval_seconds": 0.5
+}

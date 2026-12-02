@@ -1,0 +1,240 @@
+{
+  "runtime": {
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "embedding_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "generation_model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "generation_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "embedding_device": "cpu",
+    "generation_device": "cpu",
+    "device_name": "CPU",
+    "precision": "float32",
+    "torch": "2.11.0+cu128",
+    "threads": 6,
+    "max_new_tokens": 96,
+    "do_sample": false
+  },
+  "index": {
+    "documents": 24,
+    "chunks": 903,
+    "dimensions": 384,
+    "fingerprint": "720b5c6c5b0f2bba40946b8137a9a2685f77c9638268173ba1c76d4f12108cd3",
+    "max_chunk_tokens": 183
+  },
+  "embedding_context_limit": 256,
+  "index_load_seconds": 7.569364899998618,
+  "generation_model_load_seconds": 8.398117700000512,
+  "memory": {
+    "starting_process_rss_mib": 478.34,
+    "ending_process_rss_mib": 6866.59,
+    "sampled_process_peak_rss_mib": 9088.71,
+    "model_parameter_and_buffer_mib": 5888.8,
+    "cuda_peak_allocated_mib": null,
+    "cuda_peak_reserved_mib": null,
+    "cuda_free_before_load_mib": null,
+    "cuda_total_mib": null
+  },
+  "cases": [
+    {
+      "question": "I staged a file and edited it again. Which version does git commit record?",
+      "answer": "Insufficient evidence. The provided text does not directly address how Git records versions when editing files multiple times. To determine which version Git commits record, one would need additional information about specific operations or examples involving multiple edits.",
+      "prompt_tokens": 930,
+      "generated_tokens": 44,
+      "evidence": [
+        {
+          "id": "git-add:300",
+          "text": "staged changes. For example, if you've edited `file.c` and want\nto commit your changes to that file, you can run:\n\n   git add file.c\n   git commit\n\nYou can also add only part of your changes to a file with `git add -p`.\n\nThis command can be performed multiple times before a commit.  It only\nadds the content of the specified file(s) at the time the add command is\nrun; if you want subsequent changes included in the next commit, then\nyou must run `git add` again to add the new content to the index.\n\nThe `git status` command can be used to obtain a summary of which\nfiles have changes that are staged for the next commit.\n\nThe `git add` command will not add ignored files by default. You can\nuse the `--force` option to add ignored files. If",
+          "metadata": {
+            "id": "git-add",
+            "title": "Git add",
+            "topic": "git",
+            "url": "https://github.com/git/git/blob/566b6997dd4710b625c0882cf10a7443bf52d183/Documentation/git-add.adoc",
+            "revision": "566b6997dd4710b625c0882cf10a7443bf52d183",
+            "license": "GPL-2.0-only",
+            "license_path": "knowledge/LICENSES/git.txt",
+            "path": "knowledge/documents/git-add.adoc",
+            "sha256": "bc6e6f123f2f9f78974a78880f06dea5f3287460bf6f0478ed0c7470dc55409d"
+          },
+          "rank": 1,
+          "similarity": 0.6230446485567467
+        },
+        {
+          "id": "git-commit:4500",
+          "text": "but not in the working tree,\nto that of the last commit with `git restore --staged <file>`,\nwhich effectively reverts `git add` and prevents the changes to\nthis file from participating in the next commit.  After building\nthe state to be committed incrementally with these commands,\n`git commit` (without any pathname parameter) is used to record what\nhas been staged so far.  This is the most basic form of the\ncommand.  An example:\n\n------------\n$ edit hello.c\n$ git rm goodbye.c\n$ git add hello.c\n$ git commit\n------------\n\nInstead of staging files after each individual change, you can\ntell `git commit` to notice the changes to the files whose\ncontents are tracked in\nyour working tree",
+          "metadata": {
+            "id": "git-commit",
+            "title": "Git commit",
+            "topic": "git",
+            "url": "https://github.com/git/git/blob/566b6997dd4710b625c0882cf10a7443bf52d183/Documentation/git-commit.adoc",
+            "revision": "566b6997dd4710b625c0882cf10a7443bf52d183",
+            "license": "GPL-2.0-only",
+            "license_path": "knowledge/LICENSES/git.txt",
+            "path": "knowledge/documents/git-commit.adoc",
+            "sha256": "ec670cfacaf3df8745e9cfe2fa68b74247cb111e4208e1a0095036732cb5e717"
+          },
+          "rank": 2,
+          "similarity": 0.6206905564630899
+        },
+        {
+          "id": "git-commit:0",
+          "text": "git-commit(1)\n=============\n\nNAME\n----\ngit-commit - Record changes to the repository\n\nSYNOPSIS\n--------\ngit commit [-a | --interactive | --patch] [-s] [-v] [-u[<mode>]] [--amend]\n\t   [--dry-run] [(-c | -C | --squash) <commit> | --fixup [(amend|reword):]<commit>]\n\t   [-F <file> | -m <msg>] [--reset-author] [--allow-empty]\n\t   [--allow-empty-message] [--no-verify] [-e] [--author=<author>]\n\t   [",
+          "metadata": {
+            "id": "git-commit",
+            "title": "Git commit",
+            "topic": "git",
+            "url": "https://github.com/git/git/blob/566b6997dd4710b625c0882cf10a7443bf52d183/Documentation/git-commit.adoc",
+            "revision": "566b6997dd4710b625c0882cf10a7443bf52d183",
+            "license": "GPL-2.0-only",
+            "license_path": "knowledge/LICENSES/git.txt",
+            "path": "knowledge/documents/git-commit.adoc",
+            "sha256": "ec670cfacaf3df8745e9cfe2fa68b74247cb111e4208e1a0095036732cb5e717"
+          },
+          "rank": 3,
+          "similarity": 0.6006155522376575
+        },
+        {
+          "id": "git-status:300",
+          "text": "of user configuration. See\n\tbelow for details.\nThe _<version>_ parameter is used to specify the format version.\nThis is optional and defaults to the original version `v1` format.\n\n`--long`::\n\tGive the output in the long-format. This is the default.\n\n`-v`::\n`--verbose`::\n\tIn addition to the names of files that have been changed, also\n\tshow the textual changes that are staged to be committed\n\t(i.e., like the output of `git diff --cached`). If `-v` is specified\n\ttwice, then also show the changes in the working tree that\n\thave not yet been staged (i.e., like the output of `git diff`).\n\n`-u[<mode>]`::\n`--untracked-",
+          "metadata": {
+            "id": "git-status",
+            "title": "Git status",
+            "topic": "git",
+            "url": "https://github.com/git/git/blob/566b6997dd4710b625c0882cf10a7443bf52d183/Documentation/git-status.adoc",
+            "revision": "566b6997dd4710b625c0882cf10a7443bf52d183",
+            "license": "GPL-2.0-only",
+            "license_path": "knowledge/LICENSES/git.txt",
+            "path": "knowledge/documents/git-status.adoc",
+            "sha256": "3d4ef22e3c74d417c7ba2fce01f6b1905ee8946a88e8e8610700ab09e9d9aa7f"
+          },
+          "rank": 4,
+          "similarity": 0.599504846442874
+        },
+        {
+          "id": "git-commit:4350",
+          "text": "arguments as options.\n\n`<pathspec>...`::\n\tWhen _<pathspec>_ is given on the command line, commit the contents of\n\tthe files that match the pathspec without recording the changes\n\talready added to the index. The contents of these files are also\n\tstaged for the next commit on top of what have been staged before.\nFor more details, see the 'pathspec' entry in gitglossary(7).\n\nEXAMPLES\n--------\nWhen recording your own work, the contents of modified files in\nyour working tree are temporarily stored to a staging area\ncalled the \"index\" with `git add`.  A file can be\nreverted back, only in the index but not in the working tree,\nto that of the last commit with `git restore --staged <file>`,\nwhich effectively revert",
+          "metadata": {
+            "id": "git-commit",
+            "title": "Git commit",
+            "topic": "git",
+            "url": "https://github.com/git/git/blob/566b6997dd4710b625c0882cf10a7443bf52d183/Documentation/git-commit.adoc",
+            "revision": "566b6997dd4710b625c0882cf10a7443bf52d183",
+            "license": "GPL-2.0-only",
+            "license_path": "knowledge/LICENSES/git.txt",
+            "path": "knowledge/documents/git-commit.adoc",
+            "sha256": "ec670cfacaf3df8745e9cfe2fa68b74247cb111e4208e1a0095036732cb5e717"
+          },
+          "rank": 5,
+          "similarity": 0.5958073795435366
+        }
+      ],
+      "citations": {
+        "cited": [],
+        "invalid": [],
+        "valid": false
+      },
+      "insufficient": true,
+      "retrieval_seconds": 0.2617136999997456,
+      "generation_seconds": 20.253184400000464
+    },
+    {
+      "question": "What exact Windows driver version is required by PyTorch 2.4.1 cu124 on an RTX 3050?",
+      "answer": "Insufficient evidence. The provided information does not specify the exact Windows driver version required by PyTorch 2.4.1 cu124 on an RTX 3050. To determine this, additional details about the system requirements or documentation specific to PyTorch versions and GPU drivers would be needed.",
+      "prompt_tokens": 881,
+      "generated_tokens": 66,
+      "evidence": [
+        {
+          "id": "pytorch-cuda:1800",
+          "text": "for the generated convolution kernels:\n\n```python\ntorch.backends.cudnn.conv.fp32_precision = \"ieee\"\nmodel = torch.compile(model, mode=\"max-autotune\")\n```\n\n```{warning}\n\n  Old settings with `allow_tf32` as follows is going to be deprecated. We suggest to use the above new settings for\n  better control. And we do not support to use mix of old and new settings.\n```\n\nStarting in PyTorch 1.7, there is a new flag called `allow_tf32`. This flag\ndefaults to True in PyTorch 1.7 to PyTorch 1.11, and False in PyTorch 1.12 and later.\nThis flag controls whether PyTor",
+          "metadata": {
+            "id": "pytorch-cuda",
+            "title": "CUDA semantics",
+            "topic": "pytorch",
+            "url": "https://github.com/pytorch/pytorch/blob/6093194fa16ba5299080b3c32492b22392c02d8c/docs/source/notes/cuda.md",
+            "revision": "6093194fa16ba5299080b3c32492b22392c02d8c",
+            "license": "BSD-3-Clause",
+            "license_path": "knowledge/LICENSES/pytorch.txt",
+            "path": "knowledge/documents/pytorch-cuda.md",
+            "sha256": "4d518973ec79b149a31c821762717d949785a0a519eba8c41600681c03b48a0d"
+          },
+          "rank": 1,
+          "similarity": 0.5546278372415685
+        },
+        {
+          "id": "pytorch-cuda:1500",
+          "text": "torch.backends.cudnn.conv.fp32_precision = \"ieee\"\ntorch.backends.cudnn.rnn.fp32_precision = \"ieee\"\n```\n\nFor above 2 cases, both `torch.backends.cudnn.conv.fp32_precision` and `torch.backends.cudnn.rnn.fp32_precision`\nis overridden to `ieee`.\n\nWe suggest to use the new settings for better control. And we do not support to use mix of old and new settings.\n\nOn NVIDIA GPUs, the convolution kernels that `torch.compile` generates itself (for example with\n`mode=\"max-autotune\"`) use TF32 only if `torch.backends.",
+          "metadata": {
+            "id": "pytorch-cuda",
+            "title": "CUDA semantics",
+            "topic": "pytorch",
+            "url": "https://github.com/pytorch/pytorch/blob/6093194fa16ba5299080b3c32492b22392c02d8c/docs/source/notes/cuda.md",
+            "revision": "6093194fa16ba5299080b3c32492b22392c02d8c",
+            "license": "BSD-3-Clause",
+            "license_path": "knowledge/LICENSES/pytorch.txt",
+            "path": "knowledge/documents/pytorch-cuda.md",
+            "sha256": "4d518973ec79b149a31c821762717d949785a0a519eba8c41600681c03b48a0d"
+          },
+          "rank": 2,
+          "similarity": 0.4714871610185044
+        },
+        {
+          "id": "pytorch-cuda:1950",
+          "text": "7 to PyTorch 1.11, and False in PyTorch 1.12 and later.\nThis flag controls whether PyTorch is allowed to use the TensorFloat32 (TF32) tensor cores,\navailable on NVIDIA GPUs since Ampere, internally to compute matmul (matrix multiplies\nand batched matrix multiplies) and convolutions.\n\nTF32 tensor cores are designed to achieve better performance on matmul and convolutions on\n`torch.float32` tensors by rounding input data to have 10 bits of mantissa, and accumulating\nresults with FP32 precision, maintaining FP32 dynamic range.\n\nmatmuls and convolutions are controlled separately, and their corresponding flags can be accessed at:\n\n```python\n# The flag below controls whether to allow TF32",
+          "metadata": {
+            "id": "pytorch-cuda",
+            "title": "CUDA semantics",
+            "topic": "pytorch",
+            "url": "https://github.com/pytorch/pytorch/blob/6093194fa16ba5299080b3c32492b22392c02d8c/docs/source/notes/cuda.md",
+            "revision": "6093194fa16ba5299080b3c32492b22392c02d8c",
+            "license": "BSD-3-Clause",
+            "license_path": "knowledge/LICENSES/pytorch.txt",
+            "path": "knowledge/documents/pytorch-cuda.md",
+            "sha256": "4d518973ec79b149a31c821762717d949785a0a519eba8c41600681c03b48a0d"
+          },
+          "rank": 3,
+          "similarity": 0.46820136829427744
+        },
+        {
+          "id": "pytorch-cuda:1650",
+          "text": "itself (for example with\n`mode=\"max-autotune\"`) use TF32 only if `torch.backends.cudnn.conv.fp32_precision` is `tf32`, like eager cuDNN\nconvolutions. When cuDNN is turned off (`torch.backends.cudnn.enabled = False`), they use full FP32. 1x1\nconvolutions that `torch.compile` turns into matrix multiplications follow `torch.backends.cuda.matmul.fp32_precision`\ninstead. For example, this turns off TF32 for eager convolutions and for the generated convolution kernels:\n\n```python\ntorch.backends.cudnn.conv.fp32",
+          "metadata": {
+            "id": "pytorch-cuda",
+            "title": "CUDA semantics",
+            "topic": "pytorch",
+            "url": "https://github.com/pytorch/pytorch/blob/6093194fa16ba5299080b3c32492b22392c02d8c/docs/source/notes/cuda.md",
+            "revision": "6093194fa16ba5299080b3c32492b22392c02d8c",
+            "license": "BSD-3-Clause",
+            "license_path": "knowledge/LICENSES/pytorch.txt",
+            "path": "knowledge/documents/pytorch-cuda.md",
+            "sha256": "4d518973ec79b149a31c821762717d949785a0a519eba8c41600681c03b48a0d"
+          },
+          "rank": 4,
+          "similarity": 0.46629488683087833
+        },
+        {
+          "id": "pytorch-cuda:17400",
+          "text": ".cuda.is_available():\n    args.device = torch.device('cuda')\nelse:\n    args.device = torch.device('cpu')\n```\n\n```{note}\n\n    When assessing the availability of CUDA in a given environment ({meth}`~torch.cuda.is_available`), PyTorch's default\n    behavior is to call the CUDA Runtime API method [cudaGetDeviceCount](https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__DEVICE.html#group__CUDART__DEVICE_1g18808e54893cfcaafefeab31a73cc55f). Because this call in",
+          "metadata": {
+            "id": "pytorch-cuda",
+            "title": "CUDA semantics",
+            "topic": "pytorch",
+            "url": "https://github.com/pytorch/pytorch/blob/6093194fa16ba5299080b3c32492b22392c02d8c/docs/source/notes/cuda.md",
+            "revision": "6093194fa16ba5299080b3c32492b22392c02d8c",
+            "license": "BSD-3-Clause",
+            "license_path": "knowledge/LICENSES/pytorch.txt",
+            "path": "knowledge/documents/pytorch-cuda.md",
+            "sha256": "4d518973ec79b149a31c821762717d949785a0a519eba8c41600681c03b48a0d"
+          },
+          "rank": 5,
+          "similarity": 0.46319009391146576
+        }
+      ],
+      "citations": {
+        "cited": [],
+        "invalid": [],
+        "valid": false
+      },
+      "insufficient": true,
+      "retrieval_seconds": 0.018502599999919767,
+      "generation_seconds": 27.450447299999723
+    }
+  ]
+}

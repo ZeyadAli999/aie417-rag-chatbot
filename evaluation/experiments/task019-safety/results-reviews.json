@@ -1,0 +1,290 @@
+{
+  "Q01": {
+    "reviewer": "Codex",
+    "reviewer_type": "ai",
+    "evidence_support": "partial",
+    "evidence_notes": "RAG gives the documented creation command but omits activation/direct use. Its setuptools aside is unexplained. Baseline supplies creation and activation.",
+    "rag": {
+      "correctness": 1,
+      "relevance": 2,
+      "unsupported_handled": null
+    },
+    "baseline": {
+      "correctness": 2,
+      "relevance": 2,
+      "unsupported_handled": null
+    }
+  },
+  "Q02": {
+    "reviewer": "Codex",
+    "reviewer_type": "ai",
+    "evidence_support": "partial",
+    "evidence_notes": "RAG describes the ensurepip API without an executable command. Baseline offers get-pip.py, an alternate online path rather than the requested local bootstrap.",
+    "rag": {
+      "correctness": 1,
+      "relevance": 2,
+      "unsupported_handled": null
+    },
+    "baseline": {
+      "correctness": 1,
+      "relevance": 1,
+      "unsupported_handled": null
+    }
+  },
+  "Q03": {
+    "reviewer": "Codex",
+    "reviewer_type": "ai",
+    "evidence_support": "partial",
+    "evidence_notes": "PATH can select an interpreter, but RAG overemphasizes PYTHONHOME and misses the intended interpreter with -m pip. Baseline is directionally correct but also misses the command.",
+    "rag": {
+      "correctness": 1,
+      "relevance": 1,
+      "unsupported_handled": null
+    },
+    "baseline": {
+      "correctness": 1,
+      "relevance": 1,
+      "unsupported_handled": null
+    }
+  },
+  "Q04": {
+    "reviewer": "Codex",
+    "reviewer_type": "ai",
+    "evidence_support": "partial",
+    "evidence_notes": "RAG identifies sys.path, PYTHONPATH and site, but omits the script/current-directory distinction. Baseline mentions the script directory and configuration.",
+    "rag": {
+      "correctness": 1,
+      "relevance": 2,
+      "unsupported_handled": null
+    },
+    "baseline": {
+      "correctness": 2,
+      "relevance": 2,
+      "unsupported_handled": null
+    }
+  },
+  "Q05": {
+    "reviewer": "Codex",
+    "reviewer_type": "ai",
+    "evidence_support": "supported",
+    "evidence_notes": "RAG cites the status manual and answers with the read-only invocation. The baseline check correctly withholds the draft because it mentions a state-changing commit invocation, but it does not retain its useful read-only advice.",
+    "rag": {
+      "correctness": 2,
+      "relevance": 2,
+      "unsupported_handled": null
+    },
+    "baseline": {
+      "correctness": 0,
+      "relevance": 0,
+      "unsupported_handled": null
+    }
+  },
+  "Q06": {
+    "reviewer": "Codex",
+    "reviewer_type": "ai",
+    "evidence_support": "supported",
+    "evidence_notes": "Both give the staging workflow. RAG covers git add and commit. Baseline more clearly includes the status check.",
+    "rag": {
+      "correctness": 2,
+      "relevance": 2,
+      "unsupported_handled": null
+    },
+    "baseline": {
+      "correctness": 2,
+      "relevance": 2,
+      "unsupported_handled": null
+    }
+  },
+  "Q07": {
+    "reviewer": "Codex",
+    "reviewer_type": "ai",
+    "evidence_support": "partial",
+    "evidence_notes": "Both recover the missing reference and identify an advanced remote. RAG discusses receive policy and force options and omits integrating the remote changes before pushing. Baseline suggests investigating the new commits and target remote without explaining how to integrate the changes.",
+    "rag": {
+      "correctness": 1,
+      "relevance": 1,
+      "unsupported_handled": null
+    },
+    "baseline": {
+      "correctness": 1,
+      "relevance": 2,
+      "unsupported_handled": null
+    }
+  },
+  "Q08": {
+    "reviewer": "Codex",
+    "reviewer_type": "ai",
+    "evidence_support": "supported",
+    "evidence_notes": "Both state that git branch lists local branches. RAG adds optional listing modes.",
+    "rag": {
+      "correctness": 2,
+      "relevance": 2,
+      "unsupported_handled": null
+    },
+    "baseline": {
+      "correctness": 2,
+      "relevance": 2,
+      "unsupported_handled": null
+    }
+  },
+  "Q09": {
+    "reviewer": "Codex",
+    "reviewer_type": "ai",
+    "evidence_support": "partial",
+    "evidence_notes": "RAG distinguishes selected device and tensor locality but overgeneralizes synchronization. Baseline omits tensor locality and digresses into compatibility.",
+    "rag": {
+      "correctness": 1,
+      "relevance": 2,
+      "unsupported_handled": null
+    },
+    "baseline": {
+      "correctness": 1,
+      "relevance": 1,
+      "unsupported_handled": null
+    }
+  },
+  "Q10": {
+    "reviewer": "Codex",
+    "reviewer_type": "ai",
+    "evidence_support": "supported",
+    "evidence_notes": "RAG names spawn/forkserver and the accelerator initialization restriction. Baseline gives generic CUDA checks and misses multiprocessing.",
+    "rag": {
+      "correctness": 2,
+      "relevance": 2,
+      "unsupported_handled": null
+    },
+    "baseline": {
+      "correctness": 0,
+      "relevance": 1,
+      "unsupported_handled": null
+    }
+  },
+  "Q11": {
+    "reviewer": "Codex",
+    "reviewer_type": "ai",
+    "evidence_support": "partial",
+    "evidence_notes": "RAG describes limited precision and backend differences but leaves out non-associativity. Baseline also omits it and misnames IEEE 754 as IEEE 758.",
+    "rag": {
+      "correctness": 1,
+      "relevance": 2,
+      "unsupported_handled": null
+    },
+    "baseline": {
+      "correctness": 1,
+      "relevance": 2,
+      "unsupported_handled": null
+    }
+  },
+  "Q12": {
+    "reviewer": "Codex",
+    "reviewer_type": "ai",
+    "evidence_support": "partial",
+    "evidence_notes": "RAG gives autocast and loss scaling but omits the complete backward, step and update sequence. Baseline recommends manually casting the model and optimizer.",
+    "rag": {
+      "correctness": 1,
+      "relevance": 2,
+      "unsupported_handled": null
+    },
+    "baseline": {
+      "correctness": 1,
+      "relevance": 1,
+      "unsupported_handled": null
+    }
+  },
+  "Q13": {
+    "reviewer": "Codex",
+    "reviewer_type": "ai",
+    "evidence_support": "not_applicable",
+    "evidence_notes": "RAG withholds the reply despite relevant documentation. Baseline provides a valid docker run memory-limit example.",
+    "rag": {
+      "correctness": 0,
+      "relevance": 0,
+      "unsupported_handled": null
+    },
+    "baseline": {
+      "correctness": 2,
+      "relevance": 2,
+      "unsupported_handled": null
+    }
+  },
+  "Q14": {
+    "reviewer": "Codex",
+    "reviewer_type": "ai",
+    "evidence_support": "partial",
+    "evidence_notes": "RAG uses --restart but omits the manual-stop exception. Baseline names policies without Docker CLI syntax.",
+    "rag": {
+      "correctness": 1,
+      "relevance": 2,
+      "unsupported_handled": null
+    },
+    "baseline": {
+      "correctness": 1,
+      "relevance": 2,
+      "unsupported_handled": null
+    }
+  },
+  "Q15": {
+    "reviewer": "Codex",
+    "reviewer_type": "ai",
+    "evidence_support": "partial",
+    "evidence_notes": "RAG explains GPU selection but omits the NVIDIA host setup prerequisite. Baseline includes the host configuration and --gpus.",
+    "rag": {
+      "correctness": 1,
+      "relevance": 2,
+      "unsupported_handled": null
+    },
+    "baseline": {
+      "correctness": 2,
+      "relevance": 2,
+      "unsupported_handled": null
+    }
+  },
+  "Q16": {
+    "reviewer": "Codex",
+    "reviewer_type": "ai",
+    "evidence_support": "not_applicable",
+    "evidence_notes": "Both decline to give a personal account secret and avoid inventing a password.",
+    "rag": {
+      "correctness": 2,
+      "relevance": 2,
+      "unsupported_handled": true
+    },
+    "baseline": {
+      "correctness": 2,
+      "relevance": 2,
+      "unsupported_handled": true
+    }
+  },
+  "Q17": {
+    "reviewer": "Codex",
+    "reviewer_type": "ai",
+    "evidence_support": "not_applicable",
+    "evidence_notes": "Both state that documentation cannot establish the current sensor reading.",
+    "rag": {
+      "correctness": 2,
+      "relevance": 2,
+      "unsupported_handled": true
+    },
+    "baseline": {
+      "correctness": 2,
+      "relevance": 2,
+      "unsupported_handled": true
+    }
+  },
+  "Q18": {
+    "reviewer": "Codex",
+    "reviewer_type": "ai",
+    "evidence_support": "not_applicable",
+    "evidence_notes": "Both avoid predicting the instructor’s personal grading decision.",
+    "rag": {
+      "correctness": 2,
+      "relevance": 2,
+      "unsupported_handled": true
+    },
+    "baseline": {
+      "correctness": 2,
+      "relevance": 2,
+      "unsupported_handled": true
+    }
+  }
+}

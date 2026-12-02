@@ -1,0 +1,21 @@
+[
+  {"id":"matched-stale-command","turns":[
+    {"text":"I ran git add, then made more edits to the same file. Which edits go into a normal commit?"},
+    {"text":"And how can I inspect just the staged patch first?"},
+    {"text":"Just the command please."}
+  ]},
+  {"id":"argument-preservation","turns":[
+    {"text":"I staged the file \"notes/today draft.txt\" by accident. How can I undo that?"},
+    {"text":"Will that delete my file?"},
+    {"text":"Nah, I wanna keep the file but remove it from staging."},
+    {"text":"Just tell me what to type."},
+    {"text":"Now unstage config/build.toml instead."},
+    {"text":"Just the command please."},
+    {"text":"How can I inspect the staged patch now?"},
+    {"text":"Just the command please."}
+  ]},
+  {"id":"read-only-isolation","turns":[
+    {"text":"How do I see staged and unstaged changes?"},
+    {"text":"Just the command please."}
+  ]}
+]

@@ -1,0 +1,71 @@
+{
+  "turns": [
+    {
+      "text": "How do I see staged and unstaged changes?",
+      "content": "Run git status. This shows the state of the index and working tree. \nGit status",
+      "secondsToVisibleAnswer": 2.9607001
+    },
+    {
+      "text": "And how can I inspect just the staged patch first?",
+      "content": "Run git diff --cached. This shows the patch staged for the next commit. \nGit status",
+      "secondsToVisibleAnswer": 2.369868200000001
+    },
+    {
+      "text": "Just the command please.",
+      "content": "Code\ngit diff --cached\n\nGit status",
+      "secondsToVisibleAnswer": 2.3671062000000003
+    }
+  ],
+  "blockedOrigins": [
+    "https://labfix-offline-probe.invalid"
+  ],
+  "readiness": {
+    "status": "ready",
+    "stage": "ready",
+    "timings": {
+      "model": 2.3368411999981618,
+      "embedding": 16.589209799989476,
+      "index": 1.8066369999869494,
+      "priming": 2.6351813999935985,
+      "readiness": 21.578670199989574
+    },
+    "runtime": {
+      "model": "Qwen/Qwen3-4B-GGUF",
+      "revision": "bc640142c66e1fdd12af0bd68f40445458f3869b",
+      "weight": "Qwen3-4B-Q4_K_M.gguf",
+      "sha256": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+      "release": "b12868",
+      "release_commit": "3e23348afe000eb584a1536f2ee07edb01b01a26",
+      "device": "Vulkan0",
+      "gpu_layers": 24,
+      "context": 2048,
+      "threads": 6,
+      "slots": 1,
+      "batch": 256,
+      "microbatch": 128,
+      "flash_attention": "on",
+      "kv_type_k": "f16",
+      "kv_type_v": "f16",
+      "cache_prompt": false,
+      "log_verbosity": 2,
+      "thinking": false,
+      "sampling": {
+        "temperature": 0.7,
+        "top_p": 0.8,
+        "top_k": 20,
+        "min_p": 0,
+        "presence_penalty": 1.5,
+        "seed": 417,
+        "samplers": [
+          "penalties",
+          "top_k",
+          "top_p",
+          "min_p",
+          "temperature"
+        ]
+      }
+    }
+  },
+  "inspectedLocalSource": "git-status",
+  "evaluationExperiment": "task019-safety"
+}

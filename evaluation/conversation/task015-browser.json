@@ -1,0 +1,197 @@
+{
+  "turns": [
+    {
+      "text": "Long day here. Could really use a hand.",
+      "statusMs": 9.099999994039536,
+      "textMs": 21076.89999999106,
+      "route": "reply",
+      "timings": {
+        "routing": 1.7784905999869807,
+        "decision_prompt_processing": 1.124819,
+        "decision_first_native_chunk": 1.1270581999997376,
+        "total": 20.99783940000634
+      },
+      "sourceCount": 0,
+      "answer": "Of course! What would you like help with?"
+    },
+    {
+      "text": "I staged the wrong file in Git. How do I keep my edits but unstage it?",
+      "statusMs": 5.5999999940395355,
+      "textMs": 2092.3999999910593,
+      "route": "follow",
+      "timings": {
+        "routing": 1.9568277999933343,
+        "decision_prompt_processing": 1.185324,
+        "decision_first_native_chunk": 1.1878302000113763,
+        "retrieval": 0.0864030999946408,
+        "generation": 0,
+        "verification": 0.0018206999957328662,
+        "total": 2.045216500002425
+      },
+      "sourceCount": 5,
+      "answer": "Run `git restore --staged path/to/file`, replacing `path/to/file` with your file’s path. It removes the change from staging and keeps your working copy edits. [source:git-commit]"
+    },
+    {
+      "text": "Can you double check what that changes?",
+      "statusMs": 7.5,
+      "textMs": 2279.7999999970198,
+      "route": "verify",
+      "timings": {
+        "routing": 2.223374799999874,
+        "decision_prompt_processing": 1.257962,
+        "decision_first_native_chunk": 1.2608907999965595,
+        "retrieval": 0.019123499994748272,
+        "generation": 0,
+        "verification": 0.0002539999986765906,
+        "total": 2.242810700001428
+      },
+      "sourceCount": 5,
+      "answer": "Run `git restore --staged path/to/file`, replacing `path/to/file` with your file’s path. It removes the change from staging and keeps your working copy edits. [source:git-commit]"
+    },
+    {
+      "text": "How does Docker keep a container from using all the RAM?",
+      "statusMs": 5,
+      "textMs": 2295.0999999940395,
+      "route": "check",
+      "timings": {
+        "routing": 2.255282199999783,
+        "decision_prompt_processing": 1.502362,
+        "decision_first_native_chunk": 1.5041399000037927,
+        "retrieval": 0.01571150000381749,
+        "generation": 0,
+        "verification": 0.00021499999274965376,
+        "total": 2.2714306999987457
+      },
+      "sourceCount": 5,
+      "answer": "By default, a Docker container can use as much memory as the host’s kernel allows. You can set a hard memory limit with `--memory`. [source:docker-resources]"
+    },
+    {
+      "text": "Does that apply even if I never set any flags?",
+      "statusMs": 4.700000002980232,
+      "textMs": 7254.300000011921,
+      "route": "verify",
+      "timings": {
+        "routing": 2.215886200006935,
+        "decision_prompt_processing": 1.40283,
+        "decision_first_native_chunk": 1.4047940999880666,
+        "retrieval": 0.01508119999198243,
+        "prompt_tokens": 1328,
+        "generation": 4.988364899996668,
+        "first_native_chunk": 2.2629587999981595,
+        "prompt_processing": 2.208853,
+        "decode": 2.724862,
+        "generated_tokens": 58,
+        "truncated": false,
+        "verification": 0.00018899999849963933,
+        "total": 7.226841099996818
+      },
+      "sourceCount": 5,
+      "answer": "Yes, by default, a Docker container can use as much memory as the host's kernel allows [source:docker-resources]. However, you can set a hard memory limit using the `--memory` flag if needed. The default behavior does not enforce any memory constraints unless explicitly configured."
+    },
+    {
+      "text": "Can you check whether Docker is running here?",
+      "statusMs": 4.299999997019768,
+      "textMs": 2747,
+      "route": "check",
+      "timings": {
+        "routing": 2.708040199999232,
+        "decision_prompt_processing": 1.732631,
+        "decision_first_native_chunk": 1.816189499993925,
+        "retrieval": 0.015258899991749786,
+        "generation": 0,
+        "verification": 0.00008569999772589654,
+        "total": 2.7234404000046197
+      },
+      "sourceCount": 5,
+      "answer": "I can’t inspect your laptop. Run `docker info` locally to check whether the Docker CLI can contact its daemon. [source:docker-resources]\n\nIf the shell cannot find the command, it may be missing or unavailable on your PATH. If the command runs but reports a connection error, check whether Docker is running."
+    },
+    {
+      "text": "Can you show that line again?",
+      "statusMs": 2.4000000059604645,
+      "textMs": 1807.5,
+      "route": "clarify",
+      "timings": {
+        "routing": 1.7807939000049373,
+        "decision_prompt_processing": 1.099513,
+        "decision_first_native_chunk": 1.1008946000074502,
+        "total": 1.7808017999923322
+      },
+      "sourceCount": 0,
+      "answer": "Which earlier answer or command should I look at?"
+    }
+  ],
+  "memory": [
+    {
+      "label": "before browser launch",
+      "device": "NVIDIA GeForce RTX 3050 Laptop GPU, 4096, 883",
+      "processes": []
+    },
+    {
+      "label": "after warm browser turns",
+      "device": "NVIDIA GeForce RTX 3050 Laptop GPU, 4096, 2742",
+      "processes": [
+        {
+          "Id": 34504,
+          "ProcessName": "llama-server",
+          "working_set_mib": 3060.26
+        },
+        {
+          "Id": 14580,
+          "ProcessName": "python",
+          "working_set_mib": 823.91
+        }
+      ]
+    }
+  ],
+  "checks": [
+    "Isolated new chat; real cancellation did not append a partial assistant answer; no browser errors"
+  ],
+  "initialReadiness": "starting",
+  "readiness": {
+    "status": "ready",
+    "stage": "ready",
+    "timings": {
+      "model": 2.4406080000044312,
+      "embedding": 14.898869299999205,
+      "index": 1.954572000002372,
+      "priming": 2.5407276999903843,
+      "readiness": 19.901370399995358
+    },
+    "runtime": {
+      "model": "Qwen/Qwen3-4B-GGUF",
+      "revision": "bc640142c66e1fdd12af0bd68f40445458f3869b",
+      "weight": "Qwen3-4B-Q4_K_M.gguf",
+      "sha256": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+      "release": "b12868",
+      "release_commit": "3e23348afe000eb584a1536f2ee07edb01b01a26",
+      "device": "Vulkan0",
+      "gpu_layers": 24,
+      "context": 2048,
+      "threads": 6,
+      "slots": 1,
+      "batch": 256,
+      "microbatch": 128,
+      "flash_attention": "on",
+      "kv_type_k": "f16",
+      "kv_type_v": "f16",
+      "cache_prompt": false,
+      "log_verbosity": 2,
+      "thinking": false,
+      "sampling": {
+        "temperature": 0.7,
+        "top_p": 0.8,
+        "top_k": 20,
+        "min_p": 0,
+        "presence_penalty": 1.5,
+        "seed": 417,
+        "samplers": [
+          "penalties",
+          "top_k",
+          "top_p",
+          "min_p",
+          "temperature"
+        ]
+      }
+    }
+  }
+}

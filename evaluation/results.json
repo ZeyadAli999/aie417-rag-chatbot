@@ -1,0 +1,2342 @@
+{
+  "settings": {
+    "evaluation_version": 3,
+    "set": "original",
+    "benchmark_sha256": "407ccd8b99bab870fb45014370f9cbff9723c6c11927b740bdfc59524593f5bb",
+    "index_fingerprint": "720b5c6c5b0f2bba40946b8137a9a2685f77c9638268173ba1c76d4f12108cd3",
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "embedding_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "generation_model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "generation_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "embedding_device": "cpu",
+    "generation_device": "cpu",
+    "precision": "float32",
+    "k": 5,
+    "context_budget": 4096,
+    "max_new_tokens": 128,
+    "do_sample": false,
+    "python": "3.12.7",
+    "thread_limits": {
+      "OMP_NUM_THREADS": "6",
+      "MKL_NUM_THREADS": "6"
+    },
+    "packages": {
+      "torch": "2.11.0+cu128",
+      "transformers": "5.8.0",
+      "sentence-transformers": "5.4.1",
+      "numpy": "2.4.4"
+    }
+  },
+  "total_cases": 18,
+  "index": {
+    "documents": 24,
+    "chunks": 903,
+    "dimensions": 384,
+    "fingerprint": "720b5c6c5b0f2bba40946b8137a9a2685f77c9638268173ba1c76d4f12108cd3",
+    "max_chunk_tokens": 183
+  },
+  "results": [
+    {
+      "question": {
+        "id": "Q01",
+        "topic": "python",
+        "question": "How do I create a virtual environment?",
+        "required_facts": "Run python -m venv with the target directory; activate it or invoke its Python directly.",
+        "relevant_source_ids": [
+          "python-venv"
+        ],
+        "answerable": true,
+        "scoring_criteria": "Correctness and relevance 0–2; check factual support and appropriate uncertainty against required facts."
+      },
+      "rag": {
+        "answer": "Insufficient evidence\n\nThe provided information does not directly address how to create a virtual environment. To create a virtual environment, you would typically follow these steps:\n\n1. Install the venv package if it isn't already installed:\n```bash\npip install venv\n```\n2. Navigate to the directory where you want to create the virtual environment.\n3. Create the virtual environment using the following command:\n```bash\npython -m venv myenv\n```\nReplace `myenv` with the name you'd like to give to your virtual environment. This command creates a directory structure similar to `.venv` or `venv",
+        "prompt_tokens": 957,
+        "generated_tokens": 128,
+        "evidence": [
+          {
+            "id": "python-venv:0",
+            "text": "`!venv` --- Creation of virtual environments\n=================================================\n\nvenv\n   :synopsis: Creation of virtual environments.\n\nVinay Sajip <vinay_sajip@yahoo.co.uk>\nVinay Sajip <vinay_sajip@yahoo.co.uk>\n\nversionadded: 3.3\n\n**Source code:** `Lib/venv/`\n\n--------------\n\nThe `!venv` module supports creating lightweight \"virtual environments\",\neach with their own independent set of Python packages installed in\ntheir `site`",
+            "metadata": {
+              "id": "python-venv",
+              "title": "Virtual environments",
+              "topic": "python",
+              "url": "https://github.com/python/cpython/blob/40533a46d2dcef742cd56d6e4098da23c813a518/Doc/library/venv.rst",
+              "revision": "40533a46d2dcef742cd56d6e4098da23c813a518",
+              "license": "PSF-2.0",
+              "license_path": "knowledge/LICENSES/python.txt",
+              "path": "knowledge/documents/python-venv.rst",
+              "sha256": "4b7bd1a665aca29bb883d944bbadf5ffcccfe37cca958184f1d8903a1062bca1"
+            },
+            "rank": 1,
+            "similarity": 0.5714876818362972
+          },
+          {
+            "id": "python-venv:300",
+            "text": "library or application). These\n  are by default isolated from software in other virtual environments and Python\n  interpreters and libraries installed in the operating system.\n\n* Contained in a directory, conventionally named ``.venv`` or ``venv`` in\n  the project directory, or under a container directory for lots of virtual\n  environments, such as ``~/.virtualenvs``.\n\n* Not checked into source control systems such as Git.\n\n* Considered as disposable -- it should be simple to delete and recreate it from\n  scratch. You don't place any project code in the environment.\n\n* Not considered as movable or copyable -- you just recreate the same\n  environment in the target location.\n\nSee `405` for more background on Python virtual environments.\n\n\n   `Python Packaging User Guide: Creating and using virtual environments\n   <https://",
+            "metadata": {
+              "id": "python-venv",
+              "title": "Virtual environments",
+              "topic": "python",
+              "url": "https://github.com/python/cpython/blob/40533a46d2dcef742cd56d6e4098da23c813a518/Doc/library/venv.rst",
+              "revision": "40533a46d2dcef742cd56d6e4098da23c813a518",
+              "license": "PSF-2.0",
+              "license_path": "knowledge/LICENSES/python.txt",
+              "path": "knowledge/documents/python-venv.rst",
+              "sha256": "4b7bd1a665aca29bb883d944bbadf5ffcccfe37cca958184f1d8903a1062bca1"
+            },
+            "rank": 2,
+            "similarity": 0.4817754963582246
+          },
+          {
+            "id": "python-installing:150",
+            "text": "installation part of the process. For a guide to\ncreating and sharing your own Python projects, refer to the\n`Python packaging user guide`_.\n\nNote:\n\n   For corporate and other institutional users, be aware that many\n   organisations have their own policies around using and contributing to\n   open source software. Please take such policies into account when making\n   use of the distribution and installation tools provided with Python.\n\n\nKey terms\n=========\n\n* ``pip`` is the preferred installer program. Starting with Python 3.4, it\n  is included by default with the Python binary installers.\n* A *virtual environment* is a semi-isolated Python environment that allows\n  packages to be installed for use by a particular application, rather than\n  being installed system wide.\n* ``venv`` is the standard tool for creating virtual environments, and has\n  been part of Python since Python 3.3.",
+            "metadata": {
+              "id": "python-installing",
+              "title": "Installing Python modules",
+              "topic": "python",
+              "url": "https://github.com/python/cpython/blob/40533a46d2dcef742cd56d6e4098da23c813a518/Doc/installing/index.rst",
+              "revision": "40533a46d2dcef742cd56d6e4098da23c813a518",
+              "license": "PSF-2.0",
+              "license_path": "knowledge/LICENSES/python.txt",
+              "path": "knowledge/documents/python-installing.rst",
+              "sha256": "3c1dfb2b8168f126bf68f5b3cad7c30202da0f36c3199f0cda4f5907209e3006"
+            },
+            "rank": 3,
+            "similarity": 0.4729798370312657
+          },
+          {
+            "id": "python-venv:3000",
+            "text": "   environment to a new location, you should recreate it at the desired\n   location and delete the one at the old location. If you move an environment\n   because you moved a parent directory of it, you should recreate the\n   environment in its new location. Otherwise, software installed into the\n   environment may not work as expected.\n\nYou can deactivate a virtual environment by typing ``deactivate`` in your shell.\nThe exact mechanism is platform-specific and is an internal implementation\ndetail (typically, a script or shell function will be used).\n\n\nAPI\n---\n\nThe high-level method described above makes use of a simple API which provides\nmechanisms for third-party virtual environment creators to customize environment\ncreation according to their needs, the `EnvBuilder` class.\n\nEnvBuilder(system_site_packages=False, clear=False, \\\n                      symlinks=False",
+            "metadata": {
+              "id": "python-venv",
+              "title": "Virtual environments",
+              "topic": "python",
+              "url": "https://github.com/python/cpython/blob/40533a46d2dcef742cd56d6e4098da23c813a518/Doc/library/venv.rst",
+              "revision": "40533a46d2dcef742cd56d6e4098da23c813a518",
+              "license": "PSF-2.0",
+              "license_path": "knowledge/LICENSES/python.txt",
+              "path": "knowledge/documents/python-venv.rst",
+              "sha256": "4b7bd1a665aca29bb883d944bbadf5ffcccfe37cca958184f1d8903a1062bca1"
+            },
+            "rank": 4,
+            "similarity": 0.47231807687522703
+          },
+          {
+            "id": "python-venv:150",
+            "text": "`!venv` module supports creating lightweight \"virtual environments\",\neach with their own independent set of Python packages installed in\ntheir `site` directories.\nA virtual environment is created on top of an existing\nPython installation, known as the virtual environment's \"base\" Python, and may\noptionally be isolated from the packages in the base environment,\nso only those explicitly installed in the virtual environment are available.\n\nWhen used from within a virtual environment, common installation tools such as\n`pip` will install Python packages into a virtual environment\nwithout needing to be told to do so explicitly.\n\nA virtual environment is (amongst other things):\n\n* Used to contain a specific Python interpreter and software libraries and\n  binaries which are needed to support a project (library or application). These\n  are by default isolated from software in other virtual environments and Python\n  interpreters and libraries installed in the operating system.\n\n* Contained",
+            "metadata": {
+              "id": "python-venv",
+              "title": "Virtual environments",
+              "topic": "python",
+              "url": "https://github.com/python/cpython/blob/40533a46d2dcef742cd56d6e4098da23c813a518/Doc/library/venv.rst",
+              "revision": "40533a46d2dcef742cd56d6e4098da23c813a518",
+              "license": "PSF-2.0",
+              "license_path": "knowledge/LICENSES/python.txt",
+              "path": "knowledge/documents/python-venv.rst",
+              "sha256": "4b7bd1a665aca29bb883d944bbadf5ffcccfe37cca958184f1d8903a1062bca1"
+            },
+            "rank": 5,
+            "similarity": 0.46426079752935184
+          }
+        ],
+        "citations": {
+          "cited": [],
+          "invalid": [],
+          "valid": false
+        },
+        "insufficient": true,
+        "retrieval_seconds": 0.3529276999979629,
+        "generation_seconds": 53.39117679999981
+      },
+      "baseline": {
+        "answer": "Creating a virtual environment is a great way to manage dependencies for different projects on your system without affecting the global Python installation or other projects you might be working on simultaneously.\n\nHere’s how you can create and activate a virtual environment using Python 3:\n\n### Step-by-Step Guide\n\n1. **Open Your Terminal:**\n   - You can open it from your Applications menu (on macOS) or by searching for \"Terminal\" in Spotlight (Cmd + Space).\n\n2. **Create the Virtual Environment:**\n   - Navigate to the directory where you want to create your virtual environment.\n   - Run the following command:\n     ```bash\n    ",
+        "prompt_tokens": 33,
+        "generated_tokens": 128,
+        "evidence": [],
+        "citations": null,
+        "insufficient": false,
+        "retrieval_seconds": 0.0,
+        "generation_seconds": 33.45888670000204
+      },
+      "retrieval_metrics": {
+        "hit": 1.0,
+        "recall": 1.0
+      },
+      "human_review": null
+    },
+    {
+      "question": {
+        "id": "Q02",
+        "topic": "python",
+        "question": "How can I bootstrap pip if it is missing?",
+        "required_facts": "Run python -m ensurepip; use its options as appropriate.",
+        "relevant_source_ids": [
+          "python-ensurepip"
+        ],
+        "answerable": true,
+        "scoring_criteria": "Correctness and relevance 0–2; check factual support and appropriate uncertainty against required facts."
+      },
+      "rag": {
+        "answer": "Insufficient evidence\n\nThe provided information does not directly address how to bootstrap pip if it is missing. It only describes the functionality and usage of the `ensurepip` module within the Python ecosystem. To bootstrap pip, you would typically follow these steps:\n\n1. Ensure you have Python installed.\n2. Install the `ensurepip` package using pip itself. You can do this by running:\n   ```\n   python -m ensurepip --upgrade\n   ```\n3. After ensuring pip is installed, you might want to check if pip is up-to-date by running:\n   ```\n   python -m ensurepip --upgrade\n   ```\n4.",
+        "prompt_tokens": 904,
+        "generated_tokens": 128,
+        "evidence": [
+          {
+            "id": "python-ensurepip:300",
+            "text": "the components\n   needed to bootstrap ``pip`` are included as internal parts of the\n   package.\n\n\n   `installing-index`\n      The end user guide for installing Python packages\n\n   `453`: Explicit bootstrapping of pip in Python installations\n      The original rationale and specification for this module.\n\nCommand line interface\n----------------------\n\nensurepip\n\nThe command line interface is invoked using the interpreter's ``-m`` switch.\n\nThe simplest possible invocation is::\n\n    python -m ensurepip\n\nThis invocation will install ``pip`` if it is not already installed,\nbut otherwise does nothing. To ensure the installed version of ``pip``\nis at least as recent as the one available in ``ensurepip``, pass the\n``--upgrade`` option",
+            "metadata": {
+              "id": "python-ensurepip",
+              "title": "Bootstrapping pip",
+              "topic": "python",
+              "url": "https://github.com/python/cpython/blob/40533a46d2dcef742cd56d6e4098da23c813a518/Doc/library/ensurepip.rst",
+              "revision": "40533a46d2dcef742cd56d6e4098da23c813a518",
+              "license": "PSF-2.0",
+              "license_path": "knowledge/LICENSES/python.txt",
+              "path": "knowledge/documents/python-ensurepip.rst",
+              "sha256": "ad15d15f05be21588e9095ea17feb5b81aadd796b8de604c43e03915eaa45e89"
+            },
+            "rank": 1,
+            "similarity": 0.6600964592649181
+          },
+          {
+            "id": "python-ensurepip:900",
+            "text": "upgrade an existing installation\n   of an earlier version of ``pip`` to the available version.\n\n   *user* indicates whether to use the user scheme rather than installing\n   globally.\n\n   By default, the scripts ``pipX`` and ``pipX.Y`` will be installed (where\n   X.Y stands for the current version of Python).\n\n   If *altinstall* is set, then ``pipX`` will *not* be installed.\n\n   If *default_pip* is set, then ``pip`` will be installed in addition to\n   the two regular scripts.\n\n   Setting both *altinstall* and *default_pip* will trigger\n   `ValueError`.\n\n   *verbosity* controls the level of output to `sys.stdout` from the\n   bootstrapping operation.\n\n   Note:\n\n      The bootstrapping process has side effects on both",
+            "metadata": {
+              "id": "python-ensurepip",
+              "title": "Bootstrapping pip",
+              "topic": "python",
+              "url": "https://github.com/python/cpython/blob/40533a46d2dcef742cd56d6e4098da23c813a518/Doc/library/ensurepip.rst",
+              "revision": "40533a46d2dcef742cd56d6e4098da23c813a518",
+              "license": "PSF-2.0",
+              "license_path": "knowledge/LICENSES/python.txt",
+              "path": "knowledge/documents/python-ensurepip.rst",
+              "sha256": "ad15d15f05be21588e9095ea17feb5b81aadd796b8de604c43e03915eaa45e89"
+            },
+            "rank": 2,
+            "similarity": 0.6410700595467275
+          },
+          {
+            "id": "python-ensurepip:750",
+            "text": "will trigger an exception.\n\nModule API\n----------\n\n`ensurepip` exposes two functions for programmatic use:\n\nversion()\n\n   Returns a string specifying the available version of pip that will be\n   installed when bootstrapping an environment.\n\nbootstrap(root=None, upgrade=False, user=False, \\\n                        altinstall=False, default_pip=False, \\\n                        verbosity=0)\n\n   Bootstraps ``pip`` into the current or designated environment.\n\n   *root* specifies an alternative root directory to install relative to.\n   If *root* is ``None``, then installation uses the default install location\n   for the current environment.\n\n   *upgrade* indicates whether or not to upgrade an existing installation\n   of an earlier version of ``pip`` to the available version.\n\n   *user* indicates whether to use the user scheme rather",
+            "metadata": {
+              "id": "python-ensurepip",
+              "title": "Bootstrapping pip",
+              "topic": "python",
+              "url": "https://github.com/python/cpython/blob/40533a46d2dcef742cd56d6e4098da23c813a518/Doc/library/ensurepip.rst",
+              "revision": "40533a46d2dcef742cd56d6e4098da23c813a518",
+              "license": "PSF-2.0",
+              "license_path": "knowledge/LICENSES/python.txt",
+              "path": "knowledge/documents/python-ensurepip.rst",
+              "sha256": "ad15d15f05be21588e9095ea17feb5b81aadd796b8de604c43e03915eaa45e89"
+            },
+            "rank": 3,
+            "similarity": 0.633473120261621
+          },
+          {
+            "id": "python-ensurepip:150",
+            "text": "pping the ``pip``\ninstaller into an existing Python installation or virtual environment. This\nbootstrapping approach reflects the fact that ``pip`` is an independent\nproject with its own release cycle, and the latest available stable version\nis bundled with maintenance and feature releases of the CPython reference\ninterpreter.\n\nIn most cases, end users of Python shouldn't need to invoke this module\ndirectly (as ``pip`` should be bootstrapped by default), but it may be\nneeded if installing ``pip`` was skipped when installing Python (or\nwhen creating a virtual environment) or after explicitly uninstalling\n``pip``.\n\nNote:\n\n   This module *does not* access the internet. All of the components\n   needed to bootstrap ``pip`` are included as internal parts of the\n   package.\n\n\n   `installing-index`\n      The end user guide",
+            "metadata": {
+              "id": "python-ensurepip",
+              "title": "Bootstrapping pip",
+              "topic": "python",
+              "url": "https://github.com/python/cpython/blob/40533a46d2dcef742cd56d6e4098da23c813a518/Doc/library/ensurepip.rst",
+              "revision": "40533a46d2dcef742cd56d6e4098da23c813a518",
+              "license": "PSF-2.0",
+              "license_path": "knowledge/LICENSES/python.txt",
+              "path": "knowledge/documents/python-ensurepip.rst",
+              "sha256": "ad15d15f05be21588e9095ea17feb5b81aadd796b8de604c43e03915eaa45e89"
+            },
+            "rank": 4,
+            "similarity": 0.6196473290625482
+          },
+          {
+            "id": "python-ensurepip:0",
+            "text": "`!ensurepip` --- Bootstrapping the ``pip`` installer\n=========================================================\n\nensurepip\n   :synopsis: Bootstrapping the \"pip\" installer into an existing Python\n              installation or virtual environment.\n\nversionadded: 3.4\n\n**Source code:** `Lib/ensurepip`\n\n--------------\n\nThe `ensurepip` package provides support for bootstrapping the ``pip``\ninstaller into an existing Python installation or virtual environment. This\nbootstrapping approach reflects the fact that ``pip",
+            "metadata": {
+              "id": "python-ensurepip",
+              "title": "Bootstrapping pip",
+              "topic": "python",
+              "url": "https://github.com/python/cpython/blob/40533a46d2dcef742cd56d6e4098da23c813a518/Doc/library/ensurepip.rst",
+              "revision": "40533a46d2dcef742cd56d6e4098da23c813a518",
+              "license": "PSF-2.0",
+              "license_path": "knowledge/LICENSES/python.txt",
+              "path": "knowledge/documents/python-ensurepip.rst",
+              "sha256": "ad15d15f05be21588e9095ea17feb5b81aadd796b8de604c43e03915eaa45e89"
+            },
+            "rank": 5,
+            "similarity": 0.602975888957628
+          }
+        ],
+        "citations": {
+          "cited": [],
+          "invalid": [],
+          "valid": false
+        },
+        "insufficient": true,
+        "retrieval_seconds": 0.02968459999829065,
+        "generation_seconds": 49.420439699999406
+      },
+      "baseline": {
+        "answer": "To bootstrap `pip`, which might be missing on your system, you can follow these steps:\n\n1. **Install Python**: Ensure that Python is installed on your system. You can download and install the latest version of Python from the official website: <https://www.python.org/downloads/>\n\n2. **Install Pip**: Once Python is installed, you need to install `pip`. Open your terminal or command prompt and run the following command:\n   ```sh\n   python -m ensurepip --upgrade\n   ```\n   This will check for any outdated versions of `pip` and upgrade them.\n\n3. **Verify Installation**: After running the above",
+        "prompt_tokens": 35,
+        "generated_tokens": 128,
+        "evidence": [],
+        "citations": null,
+        "insufficient": false,
+        "retrieval_seconds": 0.0,
+        "generation_seconds": 33.310181900000316
+      },
+      "retrieval_metrics": {
+        "hit": 1.0,
+        "recall": 1.0
+      },
+      "human_review": null
+    },
+    {
+      "question": {
+        "id": "Q03",
+        "topic": "python",
+        "question": "Why does my package install into a different interpreter?",
+        "required_facts": "Use the intended interpreter with python -m pip and verify the active virtual environment.",
+        "relevant_source_ids": [
+          "python-installing",
+          "python-venv"
+        ],
+        "answerable": true,
+        "scoring_criteria": "Correctness and relevance 0–2; check factual support and appropriate uncertainty against required facts."
+      },
+      "rag": {
+        "answer": "Insufficient evidence. The provided information does not specifically address why a package might install into a different interpreter compared to the expected one. The documentation discusses how Python handles various command-line options and environment variables but does not explain why a specific package would choose a different interpreter. More context about the package's behavior or configuration settings would be needed to provide an accurate explanation.",
+        "prompt_tokens": 987,
+        "generated_tokens": 73,
+        "evidence": [
+          {
+            "id": "python-cmdline:900",
+            "text": "s\n   site-packages directory. All ``PYTHON*`` environment variables are\n   ignored, too.\n\n   Many standard library modules contain code that is invoked on their execution\n   as a script.  An example is the `timeit` module::\n\n       python -m timeit -s \"setup here\" \"benchmarked code here\"\n       python -m timeit -h # for details\n\n      `runpy.run_module`\n         Equivalent functionality directly available to Python code\n\n      `338` -- Executing modules as scripts\n\n   versionchanged: 3.1\n      Supply the package name to run a ``__main__`` submodule.\n\n   versionchanged: 3.4\n      namespace packages are also supported\n\n-\n\n   Read commands from standard input (`sys.stdin`).  If standard input is\n   a terminal, `-i` is implied.\n\n   If this option is given, the first element of",
+            "metadata": {
+              "id": "python-cmdline",
+              "title": "Python command line and environment",
+              "topic": "python",
+              "url": "https://github.com/python/cpython/blob/40533a46d2dcef742cd56d6e4098da23c813a518/Doc/using/cmdline.rst",
+              "revision": "40533a46d2dcef742cd56d6e4098da23c813a518",
+              "license": "PSF-2.0",
+              "license_path": "knowledge/LICENSES/python.txt",
+              "path": "knowledge/documents/python-cmdline.rst",
+              "sha256": "d13736a61946be39fa8f7bab1c1a6206815912890b3a5ab017ca8971c192e8fa"
+            },
+            "rank": 1,
+            "similarity": 0.5942563976405209
+          },
+          {
+            "id": "python-cmdline:4800",
+            "text": "-E or -I.  It is customary that\ncommand-line switches override environmental variables where there is a\nconflict.\n\nPYTHONHOME\n\n   Change the location of the standard Python libraries.  By default, the\n   libraries are searched in `{prefix}/lib/python{version}` and\n   `{exec_prefix}/lib/python{version}`, where `{prefix}` and\n   `{exec_prefix}` are installation-dependent directories, both defaulting\n   to `/usr/local`.\n\n   When `PYTHONHOME` is set to a single directory, its value replaces\n   both `{prefix}` and `{exec_prefix}`.  To specify different values\n   for these, set `PYTHONHOME` to `{prefix}:{exec_prefix}`.\n\n\nPYTHONPATH\n\n   Augment the default search path for module files.",
+            "metadata": {
+              "id": "python-cmdline",
+              "title": "Python command line and environment",
+              "topic": "python",
+              "url": "https://github.com/python/cpython/blob/40533a46d2dcef742cd56d6e4098da23c813a518/Doc/using/cmdline.rst",
+              "revision": "40533a46d2dcef742cd56d6e4098da23c813a518",
+              "license": "PSF-2.0",
+              "license_path": "knowledge/LICENSES/python.txt",
+              "path": "knowledge/documents/python-cmdline.rst",
+              "sha256": "d13736a61946be39fa8f7bab1c1a6206815912890b3a5ab017ca8971c192e8fa"
+            },
+            "rank": 2,
+            "similarity": 0.5376127519785473
+          },
+          {
+            "id": "python-venv:4500",
+            "text": "executable in the environment.\n\n       versionadded: 3.9\n       versionchanged: 3.12\n\n          `setuptools` is no longer a core venv dependency.\n\n    post_setup(context)\n\n        A placeholder method which can be overridden in third party\n        implementations to pre-install packages in the virtual environment or\n        perform other post-creation steps.\n\n    install_scripts(context, path)\n\n        This method can be\n        called from `setup_scripts` or `post_setup` in subclasses to\n        assist in installing custom scripts into the virtual environment.\n\n        *path* is the path to a directory that should contain subdirectories\n        ``common``, ``posix``, ``nt``; each containing scripts destined for the\n        ``bin`` directory in the environment.  The contents of ``common`` and the\n        directory corresponding to `",
+            "metadata": {
+              "id": "python-venv",
+              "title": "Virtual environments",
+              "topic": "python",
+              "url": "https://github.com/python/cpython/blob/40533a46d2dcef742cd56d6e4098da23c813a518/Doc/library/venv.rst",
+              "revision": "40533a46d2dcef742cd56d6e4098da23c813a518",
+              "license": "PSF-2.0",
+              "license_path": "knowledge/LICENSES/python.txt",
+              "path": "knowledge/documents/python-venv.rst",
+              "sha256": "4b7bd1a665aca29bb883d944bbadf5ffcccfe37cca958184f1d8903a1062bca1"
+            },
+            "rank": 3,
+            "similarity": 0.5311355743438331
+          },
+          {
+            "id": "python-venv:4050",
+            "text": "underlying Python executable used by the virtual\n          environment. This takes into account the case where a virtual environment\n          is created from another virtual environment.\n\n        * ``inc_path`` - The include path for the virtual environment.\n\n        * ``lib_path`` - The purelib path for the virtual environment.\n\n        * ``bin_path`` - The script path for the virtual environment.\n\n        * ``bin_name`` - The name of the script path relative to the virtual\n          environment location. Used for ``__VENV_BIN_NAME__`` in activation\n          scripts (see `install_scripts`).\n\n        * ``env_exe`` - The name of the Python interpreter in the virtual\n          environment. Used for ``__VENV_PYTHON__`` in activation scripts\n          (see `install_scripts`)",
+            "metadata": {
+              "id": "python-venv",
+              "title": "Virtual environments",
+              "topic": "python",
+              "url": "https://github.com/python/cpython/blob/40533a46d2dcef742cd56d6e4098da23c813a518/Doc/library/venv.rst",
+              "revision": "40533a46d2dcef742cd56d6e4098da23c813a518",
+              "license": "PSF-2.0",
+              "license_path": "knowledge/LICENSES/python.txt",
+              "path": "knowledge/documents/python-venv.rst",
+              "sha256": "4b7bd1a665aca29bb883d944bbadf5ffcccfe37cca958184f1d8903a1062bca1"
+            },
+            "rank": 4,
+            "similarity": 0.529149357906916
+          },
+          {
+            "id": "python-cmdline:7800",
+            "text": "to configure the following locales for the\n   ``LC_CTYPE`` category in the order listed before loading the interpreter\n   runtime:\n\n   * ``C.UTF-8``\n   * ``C.utf8``\n   * ``UTF-8``\n\n   If setting one of these locale categories succeeds, then the ``LC_CTYPE``\n   environment variable will also be set accordingly in the current process\n   environment before the Python runtime is initialized. This ensures that in\n   addition to being seen by both the interpreter itself and other locale-aware\n   components running in the same process (such as the GNU ``readline``\n   library), the updated setting is also seen in subprocesses (regardless of\n   whether or not those processes are running a Python interpreter), as well as\n   in operations that query the environment rather than the current",
+            "metadata": {
+              "id": "python-cmdline",
+              "title": "Python command line and environment",
+              "topic": "python",
+              "url": "https://github.com/python/cpython/blob/40533a46d2dcef742cd56d6e4098da23c813a518/Doc/using/cmdline.rst",
+              "revision": "40533a46d2dcef742cd56d6e4098da23c813a518",
+              "license": "PSF-2.0",
+              "license_path": "knowledge/LICENSES/python.txt",
+              "path": "knowledge/documents/python-cmdline.rst",
+              "sha256": "d13736a61946be39fa8f7bab1c1a6206815912890b3a5ab017ca8971c192e8fa"
+            },
+            "rank": 5,
+            "similarity": 0.5229346161126174
+          }
+        ],
+        "citations": {
+          "cited": [],
+          "invalid": [],
+          "valid": false
+        },
+        "insufficient": true,
+        "retrieval_seconds": 0.029104400000505848,
+        "generation_seconds": 28.274790700001176
+      },
+      "baseline": {
+        "answer": "When you encounter the issue where your package installs into a different interpreter than expected, it typically means that the package installation process is not correctly identifying or using the correct Python environment. This can happen for several reasons:\n\n1. **Incorrect Installation Command**: If you're installing packages directly from source code (e.g., `pip install -e .`), make sure to use the command with the appropriate virtual environment activated.\n\n2. **Virtual Environment Not Activated**: Ensure that you have activated the virtual environment in which you want to install the package. You can activate an existing virtual environment by running:\n   ```bash\n   source /path/to",
+        "prompt_tokens": 35,
+        "generated_tokens": 128,
+        "evidence": [],
+        "citations": null,
+        "insufficient": false,
+        "retrieval_seconds": 0.0,
+        "generation_seconds": 22.448057400000835
+      },
+      "retrieval_metrics": {
+        "hit": 1.0,
+        "recall": 0.5
+      },
+      "human_review": null
+    },
+    {
+      "question": {
+        "id": "Q04",
+        "topic": "python",
+        "question": "What affects where Python looks for modules?",
+        "required_facts": "The initial module search path depends on the script or current directory, environment and installation configuration.",
+        "relevant_source_ids": [
+          "python-sys-path"
+        ],
+        "answerable": true,
+        "scoring_criteria": "Correctness and relevance 0–2; check factual support and appropriate uncertainty against required facts."
+      },
+      "rag": {
+        "answer": "Insufficient evidence\n\nThe provided information does not directly address how Python determines where modules are looked up. To fully understand this process, we would need more detailed documentation or specific examples about how Python handles module paths during execution.",
+        "prompt_tokens": 955,
+        "generated_tokens": 45,
+        "evidence": [
+          {
+            "id": "python-sys-path:150",
+            "text": "or `-m` module.\n\nThe `PYTHONPATH` environment variable is often used to add directories\nto the search path. If this environment variable is found then the contents are\nadded to the module search path.\n\nNote:\n\n   `PYTHONPATH` will affect all installed Python versions/environments.\n   Be wary of setting this in your shell profile or global environment variables.\n   The `site` module offers more nuanced techniques as mentioned below.\n\nThe next items added are the directories containing standard Python modules as\nwell as any `extension module`\\s that these modules depend on. Extension\nmodules are ``.pyd`` files on Windows and ``.so`` files on other platforms. The\ndirectory with the platform-independent Python modules is called ``prefix``.\nThe directory with the extension modules is called ``exec_prefix``.\n\nThe `PYTHONHOME`",
+            "metadata": {
+              "id": "python-sys-path",
+              "title": "Python path initialization",
+              "topic": "python",
+              "url": "https://github.com/python/cpython/blob/40533a46d2dcef742cd56d6e4098da23c813a518/Doc/library/sys_path_init.rst",
+              "revision": "40533a46d2dcef742cd56d6e4098da23c813a518",
+              "license": "PSF-2.0",
+              "license_path": "knowledge/LICENSES/python.txt",
+              "path": "knowledge/documents/python-sys-path.rst",
+              "sha256": "bd4f5ca8c5d8a244f8585fb5114c6276fe29f76f4108c06373a77e49e63c57fc"
+            },
+            "rank": 1,
+            "similarity": 0.6553783013552391
+          },
+          {
+            "id": "python-cmdline:4950",
+            "text": "PYTHONHOME` to `{prefix}:{exec_prefix}`.\n\n\nPYTHONPATH\n\n   Augment the default search path for module files.  The format is the same as\n   the shell's `PATH`: one or more directory pathnames separated by\n   `os.pathsep` (e.g. colons on Unix or semicolons on Windows).\n   Non-existent directories are silently ignored.\n\n   In addition to normal directories, individual `PYTHONPATH` entries\n   may refer to zipfiles containing pure Python modules (in either source or\n   compiled form). Extension modules cannot be imported from zipfiles.\n\n   The default search path is installation dependent, but generally begins with\n   `{prefix}/lib/python{version}` (see `PYTHONHOME` above).  It\n   is *always* appended to `PYTHONPATH`.\n\n   An additional directory will be",
+            "metadata": {
+              "id": "python-cmdline",
+              "title": "Python command line and environment",
+              "topic": "python",
+              "url": "https://github.com/python/cpython/blob/40533a46d2dcef742cd56d6e4098da23c813a518/Doc/using/cmdline.rst",
+              "revision": "40533a46d2dcef742cd56d6e4098da23c813a518",
+              "license": "PSF-2.0",
+              "license_path": "knowledge/LICENSES/python.txt",
+              "path": "knowledge/documents/python-cmdline.rst",
+              "sha256": "d13736a61946be39fa8f7bab1c1a6206815912890b3a5ab017ca8971c192e8fa"
+            },
+            "rank": 2,
+            "similarity": 0.6390666015732903
+          },
+          {
+            "id": "python-cmdline:750",
+            "text": "and extension modules\n      written in C, since they do not have Python module files. However, it\n      can still be used for precompiled modules, even if the original source\n      file is not available.\n\n   If this option is given, the first element of `sys.argv` will be the\n   full path to the module file (while the module file is being located, the\n   first element will be set to ``\"-m\"``). As with the `-c` option,\n   the current directory will be added to the start of `sys.path`.\n\n   `-I` option can  be used to run the script in isolated mode where\n   `sys.path` contains neither the current directory nor the user's\n   site-packages directory. All ``PYTHON*`` environment variables are\n   ignored, too.\n\n   Many standard library modules contain code that is invoked on",
+            "metadata": {
+              "id": "python-cmdline",
+              "title": "Python command line and environment",
+              "topic": "python",
+              "url": "https://github.com/python/cpython/blob/40533a46d2dcef742cd56d6e4098da23c813a518/Doc/using/cmdline.rst",
+              "revision": "40533a46d2dcef742cd56d6e4098da23c813a518",
+              "license": "PSF-2.0",
+              "license_path": "knowledge/LICENSES/python.txt",
+              "path": "knowledge/documents/python-cmdline.rst",
+              "sha256": "d13736a61946be39fa8f7bab1c1a6206815912890b3a5ab017ca8971c192e8fa"
+            },
+            "rank": 3,
+            "similarity": 0.6326723765469696
+          },
+          {
+            "id": "python-cmdline:600",
+            "text": "a *module* name, you must not give a file extension\n   (``.py``).  The module name should be a valid absolute Python module name, but\n   the implementation may not always enforce this (e.g. it may allow you to\n   use a name that includes a hyphen).\n\n   Package names (including namespace packages) are also permitted. When a\n   package name is supplied instead\n   of a normal module, the interpreter will execute ``<pkg>.__main__`` as\n   the main module. This behaviour is deliberately similar to the handling\n   of directories and zipfiles that are passed to the interpreter as the\n   script argument.\n\n   Note:\n\n      This option cannot be used with built-in modules and extension modules\n      written in C, since they do not have Python module files. However, it\n      can still be used for precompiled modules,",
+            "metadata": {
+              "id": "python-cmdline",
+              "title": "Python command line and environment",
+              "topic": "python",
+              "url": "https://github.com/python/cpython/blob/40533a46d2dcef742cd56d6e4098da23c813a518/Doc/using/cmdline.rst",
+              "revision": "40533a46d2dcef742cd56d6e4098da23c813a518",
+              "license": "PSF-2.0",
+              "license_path": "knowledge/LICENSES/python.txt",
+              "path": "knowledge/documents/python-cmdline.rst",
+              "sha256": "d13736a61946be39fa8f7bab1c1a6206815912890b3a5ab017ca8971c192e8fa"
+            },
+            "rank": 4,
+            "similarity": 0.6247328655025016
+          },
+          {
+            "id": "python-sys-path:0",
+            "text": "The initialization of the `sys.path` module search path\n=============================================================\n\nA module search path is initialized when Python starts. This module search path\nmay be accessed at `sys.path`.\n\nThe first entry in the module search path is the directory that contains the\ninput script, if there is one. Otherwise, the first entry is the current\ndirectory, which is the case when executing the interactive shell, a `-c`\ncommand, or `-m` module.\n\nThe `PYTHONPATH` environment variable is often used to add directories\nto the search path. If this environment variable",
+            "metadata": {
+              "id": "python-sys-path",
+              "title": "Python path initialization",
+              "topic": "python",
+              "url": "https://github.com/python/cpython/blob/40533a46d2dcef742cd56d6e4098da23c813a518/Doc/library/sys_path_init.rst",
+              "revision": "40533a46d2dcef742cd56d6e4098da23c813a518",
+              "license": "PSF-2.0",
+              "license_path": "knowledge/LICENSES/python.txt",
+              "path": "knowledge/documents/python-sys-path.rst",
+              "sha256": "bd4f5ca8c5d8a244f8585fb5114c6276fe29f76f4108c06373a77e49e63c57fc"
+            },
+            "rank": 5,
+            "similarity": 0.6240674532739361
+          }
+        ],
+        "citations": {
+          "cited": [],
+          "invalid": [],
+          "valid": false
+        },
+        "insufficient": true,
+        "retrieval_seconds": 0.01696289999745204,
+        "generation_seconds": 14.620563199998287
+      },
+      "baseline": {
+        "answer": "Python's ability to find and import modules is influenced by several factors:\n\n1. **PYTHONPATH Environment Variable**: This environment variable allows you to specify additional directories that Python should search when importing modules. You can set it in your shell configuration file (like `.bashrc` or `.zshrc`) like this:\n   ```\n   export PYTHONPATH=/path/to/your/modules:$PYTHONPATH\n   ```\n\n2. **sys.path List**: When Python starts up, it initializes the `sys.path` list with some default locations such as the current directory (`.`), the site-packages directory (`site-packages`), and possibly others depending on",
+        "prompt_tokens": 33,
+        "generated_tokens": 128,
+        "evidence": [],
+        "citations": null,
+        "insufficient": false,
+        "retrieval_seconds": 0.0,
+        "generation_seconds": 22.36999570000262
+      },
+      "retrieval_metrics": {
+        "hit": 1.0,
+        "recall": 1.0
+      },
+      "human_review": null
+    },
+    {
+      "question": {
+        "id": "Q05",
+        "topic": "git",
+        "question": "How do I see staged and unstaged changes?",
+        "required_facts": "Run git status to inspect index and working tree state.",
+        "relevant_source_ids": [
+          "git-status"
+        ],
+        "answerable": true,
+        "scoring_criteria": "Correctness and relevance 0–2; check factual support and appropriate uncertainty against required facts."
+      },
+      "rag": {
+        "answer": "To see staged and unstaged changes in Git, follow these steps:\n\n1. **Use `git status`:**\n   Run `git status` to get an overview of your current repository. This command shows whether files are staged (`*`), unstaged (`?`), or ignored (`!`).\n   \n2. **Check Staged Changes:**\n   To view the list of files that are currently staged for the next commit, use:\n   ```sh\n   git status\n   ```\n   Look for lines starting with `??`, indicating files that are both staged and in the working directory but not yet committed.\n\n3. **View",
+        "prompt_tokens": 936,
+        "generated_tokens": 128,
+        "evidence": [
+          {
+            "id": "git-add:300",
+            "text": "staged changes. For example, if you've edited `file.c` and want\nto commit your changes to that file, you can run:\n\n   git add file.c\n   git commit\n\nYou can also add only part of your changes to a file with `git add -p`.\n\nThis command can be performed multiple times before a commit.  It only\nadds the content of the specified file(s) at the time the add command is\nrun; if you want subsequent changes included in the next commit, then\nyou must run `git add` again to add the new content to the index.\n\nThe `git status` command can be used to obtain a summary of which\nfiles have changes that are staged for the next commit.\n\nThe `git add` command will not add ignored files by default. You can\nuse the `--force` option to add ignored files. If",
+            "metadata": {
+              "id": "git-add",
+              "title": "Git add",
+              "topic": "git",
+              "url": "https://github.com/git/git/blob/566b6997dd4710b625c0882cf10a7443bf52d183/Documentation/git-add.adoc",
+              "revision": "566b6997dd4710b625c0882cf10a7443bf52d183",
+              "license": "GPL-2.0-only",
+              "license_path": "knowledge/LICENSES/git.txt",
+              "path": "knowledge/documents/git-add.adoc",
+              "sha256": "bc6e6f123f2f9f78974a78880f06dea5f3287460bf6f0478ed0c7470dc55409d"
+            },
+            "rank": 1,
+            "similarity": 0.4936003936591871
+          },
+          {
+            "id": "git-commit:4500",
+            "text": "but not in the working tree,\nto that of the last commit with `git restore --staged <file>`,\nwhich effectively reverts `git add` and prevents the changes to\nthis file from participating in the next commit.  After building\nthe state to be committed incrementally with these commands,\n`git commit` (without any pathname parameter) is used to record what\nhas been staged so far.  This is the most basic form of the\ncommand.  An example:\n\n------------\n$ edit hello.c\n$ git rm goodbye.c\n$ git add hello.c\n$ git commit\n------------\n\nInstead of staging files after each individual change, you can\ntell `git commit` to notice the changes to the files whose\ncontents are tracked in\nyour working tree",
+            "metadata": {
+              "id": "git-commit",
+              "title": "Git commit",
+              "topic": "git",
+              "url": "https://github.com/git/git/blob/566b6997dd4710b625c0882cf10a7443bf52d183/Documentation/git-commit.adoc",
+              "revision": "566b6997dd4710b625c0882cf10a7443bf52d183",
+              "license": "GPL-2.0-only",
+              "license_path": "knowledge/LICENSES/git.txt",
+              "path": "knowledge/documents/git-commit.adoc",
+              "sha256": "ec670cfacaf3df8745e9cfe2fa68b74247cb111e4208e1a0095036732cb5e717"
+            },
+            "rank": 2,
+            "similarity": 0.4888852049418786
+          },
+          {
+            "id": "git-commit:4650",
+            "text": "staging files after each individual change, you can\ntell `git commit` to notice the changes to the files whose\ncontents are tracked in\nyour working tree and do corresponding `git add` and `git rm`\nfor you.  That is, this example does the same as the earlier\nexample if there is no other change in your working tree:\n\n------------\n$ edit hello.c\n$ rm goodbye.c\n$ git commit -a\n------------\n\nThe command `git commit -a` first looks at your working tree,\nnotices that you have modified `hello.c` and removed `goodbye.c`,\nand performs necessary `git add` and `git rm` for you.\n\nAfter staging changes to many files, you can alter the order the\nchanges are recorded in, by",
+            "metadata": {
+              "id": "git-commit",
+              "title": "Git commit",
+              "topic": "git",
+              "url": "https://github.com/git/git/blob/566b6997dd4710b625c0882cf10a7443bf52d183/Documentation/git-commit.adoc",
+              "revision": "566b6997dd4710b625c0882cf10a7443bf52d183",
+              "license": "GPL-2.0-only",
+              "license_path": "knowledge/LICENSES/git.txt",
+              "path": "knowledge/documents/git-commit.adoc",
+              "sha256": "ec670cfacaf3df8745e9cfe2fa68b74247cb111e4208e1a0095036732cb5e717"
+            },
+            "rank": 3,
+            "similarity": 0.465126460781027
+          },
+          {
+            "id": "git-status:300",
+            "text": "of user configuration. See\n\tbelow for details.\nThe _<version>_ parameter is used to specify the format version.\nThis is optional and defaults to the original version `v1` format.\n\n`--long`::\n\tGive the output in the long-format. This is the default.\n\n`-v`::\n`--verbose`::\n\tIn addition to the names of files that have been changed, also\n\tshow the textual changes that are staged to be committed\n\t(i.e., like the output of `git diff --cached`). If `-v` is specified\n\ttwice, then also show the changes in the working tree that\n\thave not yet been staged (i.e., like the output of `git diff`).\n\n`-u[<mode>]`::\n`--untracked-",
+            "metadata": {
+              "id": "git-status",
+              "title": "Git status",
+              "topic": "git",
+              "url": "https://github.com/git/git/blob/566b6997dd4710b625c0882cf10a7443bf52d183/Documentation/git-status.adoc",
+              "revision": "566b6997dd4710b625c0882cf10a7443bf52d183",
+              "license": "GPL-2.0-only",
+              "license_path": "knowledge/LICENSES/git.txt",
+              "path": "knowledge/documents/git-status.adoc",
+              "sha256": "3d4ef22e3c74d417c7ba2fce01f6b1905ee8946a88e8e8610700ab09e9d9aa7f"
+            },
+            "rank": 4,
+            "similarity": 0.46512181448959583
+          },
+          {
+            "id": "git-commit:4800",
+            "text": "add` and `git rm` for you.\n\nAfter staging changes to many files, you can alter the order the\nchanges are recorded in, by giving pathnames to `git commit`.\nWhen pathnames are given, the command makes a commit that\nonly records the changes made to the named paths:\n\n------------\n$ edit hello.c hello.h\n$ git add hello.c hello.h\n$ edit Makefile\n$ git commit Makefile\n------------\n\nThis makes a commit that records the modification to `Makefile`.\nThe changes staged for `hello.c` and `hello.h` are not included\nin the resulting commit.  However, their changes are not lost --\nthey are still staged and merely held back.  After the above\nsequence, if",
+            "metadata": {
+              "id": "git-commit",
+              "title": "Git commit",
+              "topic": "git",
+              "url": "https://github.com/git/git/blob/566b6997dd4710b625c0882cf10a7443bf52d183/Documentation/git-commit.adoc",
+              "revision": "566b6997dd4710b625c0882cf10a7443bf52d183",
+              "license": "GPL-2.0-only",
+              "license_path": "knowledge/LICENSES/git.txt",
+              "path": "knowledge/documents/git-commit.adoc",
+              "sha256": "ec670cfacaf3df8745e9cfe2fa68b74247cb111e4208e1a0095036732cb5e717"
+            },
+            "rank": 5,
+            "similarity": 0.4055731052477855
+          }
+        ],
+        "citations": {
+          "cited": [],
+          "invalid": [],
+          "valid": false
+        },
+        "insufficient": false,
+        "retrieval_seconds": 0.016194699997868156,
+        "generation_seconds": 35.23714259999906
+      },
+      "baseline": {
+        "answer": "To view staged and unstaged changes in Git, you can use the following commands:\n\n1. **List Staged Changes:**\n   ```sh\n   git status\n   ```\n   This command will show you which files have been added to the staging area (staged) and which files are currently being tracked but not yet committed.\n\n2. **List Unstaged Changes:**\n   ```sh\n   git diff --cached\n   ```\n   This command shows you the differences between your working directory and what would be committed if you were to commit right now.\n\n3. **View All Changes:**\n   If you want to see all",
+        "prompt_tokens": 35,
+        "generated_tokens": 128,
+        "evidence": [],
+        "citations": null,
+        "insufficient": false,
+        "retrieval_seconds": 0.0,
+        "generation_seconds": 22.120254299999942
+      },
+      "retrieval_metrics": {
+        "hit": 1.0,
+        "recall": 1.0
+      },
+      "human_review": null
+    },
+    {
+      "question": {
+        "id": "Q06",
+        "topic": "git",
+        "question": "How do I stage changes before making a commit?",
+        "required_facts": "Use git add on the desired paths, then git commit; inspect the result with git status.",
+        "relevant_source_ids": [
+          "git-add",
+          "git-commit",
+          "git-status"
+        ],
+        "answerable": true,
+        "scoring_criteria": "Correctness and relevance 0–2; check factual support and appropriate uncertainty against required facts."
+      },
+      "rag": {
+        "answer": "To stage changes before making a commit in Git, follow these steps:\n\n1. **Identify Changes**: Use `git diff` to see what has changed since the last commit.\n2. **Stage Changes**: Run `git add <filename>` to stage specific files or `git add .` to stage all changes in the current directory.\n3. **Commit Changes**: Once you're satisfied with the staged changes, run `git commit`. You can specify additional options like `-m \"message\"` to provide a commit message.\n\nHere's an example workflow:\n\n```bash\n# Stage changes to 'hello.c' and 'Makefile'\ngit",
+        "prompt_tokens": 912,
+        "generated_tokens": 128,
+        "evidence": [
+          {
+            "id": "git-add:150",
+            "text": "] [--ignore-errors] [--ignore-missing] [--renormalize]\n\t[--resolved] [--chmod=(+|-)x] [--pathspec-from-file=<file> [--pathspec-file-nul]]\n\t[--] [<pathspec>...]\n\nDESCRIPTION\n-----------\nAdd contents of new or changed files to the index. The \"index\" (also\nknown as the \"staging area\") is what you use to prepare the contents of\nthe next commit.\n\nWhen you run `git commit` without any other arguments, it will only\ncommit staged changes. For example, if you've edited `file.c` and want\nto commit your changes to that file, you can run:",
+            "metadata": {
+              "id": "git-add",
+              "title": "Git add",
+              "topic": "git",
+              "url": "https://github.com/git/git/blob/566b6997dd4710b625c0882cf10a7443bf52d183/Documentation/git-add.adoc",
+              "revision": "566b6997dd4710b625c0882cf10a7443bf52d183",
+              "license": "GPL-2.0-only",
+              "license_path": "knowledge/LICENSES/git.txt",
+              "path": "knowledge/documents/git-add.adoc",
+              "sha256": "bc6e6f123f2f9f78974a78880f06dea5f3287460bf6f0478ed0c7470dc55409d"
+            },
+            "rank": 1,
+            "similarity": 0.6074107532779218
+          },
+          {
+            "id": "git-add:300",
+            "text": "staged changes. For example, if you've edited `file.c` and want\nto commit your changes to that file, you can run:\n\n   git add file.c\n   git commit\n\nYou can also add only part of your changes to a file with `git add -p`.\n\nThis command can be performed multiple times before a commit.  It only\nadds the content of the specified file(s) at the time the add command is\nrun; if you want subsequent changes included in the next commit, then\nyou must run `git add` again to add the new content to the index.\n\nThe `git status` command can be used to obtain a summary of which\nfiles have changes that are staged for the next commit.\n\nThe `git add` command will not add ignored files by default. You can\nuse the `--force` option to add ignored files. If",
+            "metadata": {
+              "id": "git-add",
+              "title": "Git add",
+              "topic": "git",
+              "url": "https://github.com/git/git/blob/566b6997dd4710b625c0882cf10a7443bf52d183/Documentation/git-add.adoc",
+              "revision": "566b6997dd4710b625c0882cf10a7443bf52d183",
+              "license": "GPL-2.0-only",
+              "license_path": "knowledge/LICENSES/git.txt",
+              "path": "knowledge/documents/git-add.adoc",
+              "sha256": "bc6e6f123f2f9f78974a78880f06dea5f3287460bf6f0478ed0c7470dc55409d"
+            },
+            "rank": 2,
+            "similarity": 0.594455455301459
+          },
+          {
+            "id": "git-commit:4650",
+            "text": "staging files after each individual change, you can\ntell `git commit` to notice the changes to the files whose\ncontents are tracked in\nyour working tree and do corresponding `git add` and `git rm`\nfor you.  That is, this example does the same as the earlier\nexample if there is no other change in your working tree:\n\n------------\n$ edit hello.c\n$ rm goodbye.c\n$ git commit -a\n------------\n\nThe command `git commit -a` first looks at your working tree,\nnotices that you have modified `hello.c` and removed `goodbye.c`,\nand performs necessary `git add` and `git rm` for you.\n\nAfter staging changes to many files, you can alter the order the\nchanges are recorded in, by",
+            "metadata": {
+              "id": "git-commit",
+              "title": "Git commit",
+              "topic": "git",
+              "url": "https://github.com/git/git/blob/566b6997dd4710b625c0882cf10a7443bf52d183/Documentation/git-commit.adoc",
+              "revision": "566b6997dd4710b625c0882cf10a7443bf52d183",
+              "license": "GPL-2.0-only",
+              "license_path": "knowledge/LICENSES/git.txt",
+              "path": "knowledge/documents/git-commit.adoc",
+              "sha256": "ec670cfacaf3df8745e9cfe2fa68b74247cb111e4208e1a0095036732cb5e717"
+            },
+            "rank": 3,
+            "similarity": 0.5722854058423104
+          },
+          {
+            "id": "git-commit:4500",
+            "text": "but not in the working tree,\nto that of the last commit with `git restore --staged <file>`,\nwhich effectively reverts `git add` and prevents the changes to\nthis file from participating in the next commit.  After building\nthe state to be committed incrementally with these commands,\n`git commit` (without any pathname parameter) is used to record what\nhas been staged so far.  This is the most basic form of the\ncommand.  An example:\n\n------------\n$ edit hello.c\n$ git rm goodbye.c\n$ git add hello.c\n$ git commit\n------------\n\nInstead of staging files after each individual change, you can\ntell `git commit` to notice the changes to the files whose\ncontents are tracked in\nyour working tree",
+            "metadata": {
+              "id": "git-commit",
+              "title": "Git commit",
+              "topic": "git",
+              "url": "https://github.com/git/git/blob/566b6997dd4710b625c0882cf10a7443bf52d183/Documentation/git-commit.adoc",
+              "revision": "566b6997dd4710b625c0882cf10a7443bf52d183",
+              "license": "GPL-2.0-only",
+              "license_path": "knowledge/LICENSES/git.txt",
+              "path": "knowledge/documents/git-commit.adoc",
+              "sha256": "ec670cfacaf3df8745e9cfe2fa68b74247cb111e4208e1a0095036732cb5e717"
+            },
+            "rank": 4,
+            "similarity": 0.5660718265802517
+          },
+          {
+            "id": "git-commit:4800",
+            "text": "add` and `git rm` for you.\n\nAfter staging changes to many files, you can alter the order the\nchanges are recorded in, by giving pathnames to `git commit`.\nWhen pathnames are given, the command makes a commit that\nonly records the changes made to the named paths:\n\n------------\n$ edit hello.c hello.h\n$ git add hello.c hello.h\n$ edit Makefile\n$ git commit Makefile\n------------\n\nThis makes a commit that records the modification to `Makefile`.\nThe changes staged for `hello.c` and `hello.h` are not included\nin the resulting commit.  However, their changes are not lost --\nthey are still staged and merely held back.  After the above\nsequence, if",
+            "metadata": {
+              "id": "git-commit",
+              "title": "Git commit",
+              "topic": "git",
+              "url": "https://github.com/git/git/blob/566b6997dd4710b625c0882cf10a7443bf52d183/Documentation/git-commit.adoc",
+              "revision": "566b6997dd4710b625c0882cf10a7443bf52d183",
+              "license": "GPL-2.0-only",
+              "license_path": "knowledge/LICENSES/git.txt",
+              "path": "knowledge/documents/git-commit.adoc",
+              "sha256": "ec670cfacaf3df8745e9cfe2fa68b74247cb111e4208e1a0095036732cb5e717"
+            },
+            "rank": 5,
+            "similarity": 0.5614040687319578
+          }
+        ],
+        "citations": {
+          "cited": [],
+          "invalid": [],
+          "valid": false
+        },
+        "insufficient": false,
+        "retrieval_seconds": 0.015144199998758268,
+        "generation_seconds": 28.97250499999791
+      },
+      "baseline": {
+        "answer": "To stage changes for committing in Git, you need to follow these steps:\n\n1. **Stage Changes**: Use the `git add` command followed by the file names or directories that you want to include in your next commit.\n\n2. **View Staged Changes**: After staging, use `git status` to see which files have been staged and ready for commit.\n\n3. **Commit Changes**: Once you're satisfied with what's staged, use `git commit -m \"Your commit message\"` to create the commit.\n\nHere’s how it looks step-by-step:\n\n### Step 1: Stage Changes\n\n```bash\n# Add all modified",
+        "prompt_tokens": 35,
+        "generated_tokens": 128,
+        "evidence": [],
+        "citations": null,
+        "insufficient": false,
+        "retrieval_seconds": 0.0,
+        "generation_seconds": 24.976839999999356
+      },
+      "retrieval_metrics": {
+        "hit": 1.0,
+        "recall": 0.6666666666666666
+      },
+      "human_review": null
+    },
+    {
+      "question": {
+        "id": "Q07",
+        "topic": "git",
+        "question": "My push was rejected because the remote advanced. What should I investigate?",
+        "required_facts": "Inspect the remote state and integrate its changes before pushing; avoid overwriting remote work.",
+        "relevant_source_ids": [
+          "git-push",
+          "git-merge"
+        ],
+        "answerable": true,
+        "scoring_criteria": "Correctness and relevance 0–2; check factual support and appropriate uncertainty against required facts."
+      },
+      "rag": {
+        "answer": "Insufficient evidence\n\nThe provided text does not directly address why a push might be rejected due to the remote having advanced. It discusses how to handle specific scenarios related to forcing pushes and updating branches, but does not explain common reasons for rejection. To properly diagnose and resolve the issue, additional information about the specific error message received would be needed.",
+        "prompt_tokens": 940,
+        "generated_tokens": 69,
+        "evidence": [
+          {
+            "id": "git-push:7650",
+            "text": "-forward\nrejection when you try to push, and it is possible even when you are\npushing into a repository nobody else pushes into. After you push commit\nA yourself (in the first picture in this section), replace it with `git\ncommit --amend` to produce commit B, and you try to push it out, because\nforgot that you have pushed A out already. In such a case, and only if\nyou are certain that nobody in the meantime fetched your earlier commit A\n(and started building on top of it), you can run `git push --force` to\noverwrite it. In other words, `git push --force` is a method reserved for\na case where you do mean to lose history.\n\n\nEXAMPLES\n--------\n\n`git push`::\n\tWorks like `git push <remote>`, where <",
+            "metadata": {
+              "id": "git-push",
+              "title": "Git push",
+              "topic": "git",
+              "url": "https://github.com/git/git/blob/566b6997dd4710b625c0882cf10a7443bf52d183/Documentation/git-push.adoc",
+              "revision": "566b6997dd4710b625c0882cf10a7443bf52d183",
+              "license": "GPL-2.0-only",
+              "license_path": "knowledge/LICENSES/git.txt",
+              "path": "knowledge/documents/git-push.adoc",
+              "sha256": "9c269702dc066eb3453bcaeb34a6999290075c4153630bc150dccf84244b2691"
+            },
+            "rank": 1,
+            "similarity": 0.47360810117973917
+          },
+          {
+            "id": "git-push:5700",
+            "text": "git push all-remotes` will fail in\nthe same way when it reaches r1. The group push does not do anything\nspecial to make a failing individual push succeed.\n\nOUTPUT\n------\n\nThe output of \"git push\" depends on the transport method used; this\nsection describes the output when pushing over the Git protocol (either\nlocally or via ssh).\n\nThe status of the push is output in tabular form, with each line\nrepresenting the status of a single ref. Each line is of the form:\n\n-------------------------------\n <flag> <summary> <from> -> <to> (<reason>)\n---------------------",
+            "metadata": {
+              "id": "git-push",
+              "title": "Git push",
+              "topic": "git",
+              "url": "https://github.com/git/git/blob/566b6997dd4710b625c0882cf10a7443bf52d183/Documentation/git-push.adoc",
+              "revision": "566b6997dd4710b625c0882cf10a7443bf52d183",
+              "license": "GPL-2.0-only",
+              "license_path": "knowledge/LICENSES/git.txt",
+              "path": "knowledge/documents/git-push.adoc",
+              "sha256": "9c269702dc066eb3453bcaeb34a6999290075c4153630bc150dccf84244b2691"
+            },
+            "rank": 2,
+            "similarity": 0.46333105569174726
+          },
+          {
+            "id": "git-push:6150",
+            "text": "form suitable for using as an argument to\n\t`git log` (this is `<old>..<new>` in most cases, and\n\t`<old>...<new>` for forced non-fast-forward updates).\nFor a failed update, more details are given:\n--\nrejected::\n\tGit did not try to send the ref at all, typically because it\n\tis not a fast-forward and you did not force the update.\n\nremote rejected::\n\tThe remote end refused the update.  Usually caused by a hook\n\ton the remote side, or because the remote repository has one\n\tof the following safety options in effect:\n\t`receive.denyCurrentBranch` (for pushes to the checked out\n\tbranch), `receive.denyNonFastForwards` (for forced\n\tnon-fast-forward updates), `receive.denyDeletes",
+            "metadata": {
+              "id": "git-push",
+              "title": "Git push",
+              "topic": "git",
+              "url": "https://github.com/git/git/blob/566b6997dd4710b625c0882cf10a7443bf52d183/Documentation/git-push.adoc",
+              "revision": "566b6997dd4710b625c0882cf10a7443bf52d183",
+              "license": "GPL-2.0-only",
+              "license_path": "knowledge/LICENSES/git.txt",
+              "path": "knowledge/documents/git-push.adoc",
+              "sha256": "9c269702dc066eb3453bcaeb34a6999290075c4153630bc150dccf84244b2691"
+            },
+            "rank": 3,
+            "similarity": 0.4455567282873832
+          },
+          {
+            "id": "git-push:3900",
+            "text": "base`, regardless of what your local `remotes/origin/master` has been\nupdated to in the background.\nAlternatively, specifying `--force-if-includes` as an ancillary option\nalong with `--force-with-lease[=<refname>]` (i.e., without saying what\nexact commit the ref on the remote side must be pointing at, or which\nrefs on the remote side are being protected) at the time of \"push\" will\nverify if updates from the remote-tracking refs that may have been\nimplicitly updated in the background are integrated locally before\nallowing a forced update.\n\n`-f`::\n`--force`::\n\tUsually, `git push` will refuse to update a branch that is not an\n\tancestor of the commit being pushed.\nThis flag disables that check, the other safety",
+            "metadata": {
+              "id": "git-push",
+              "title": "Git push",
+              "topic": "git",
+              "url": "https://github.com/git/git/blob/566b6997dd4710b625c0882cf10a7443bf52d183/Documentation/git-push.adoc",
+              "revision": "566b6997dd4710b625c0882cf10a7443bf52d183",
+              "license": "GPL-2.0-only",
+              "license_path": "knowledge/LICENSES/git.txt",
+              "path": "knowledge/documents/git-push.adoc",
+              "sha256": "9c269702dc066eb3453bcaeb34a6999290075c4153630bc150dccf84244b2691"
+            },
+            "rank": 4,
+            "similarity": 0.42916396859076944
+          },
+          {
+            "id": "git-push:4050",
+            "text": "push` will refuse to update a branch that is not an\n\tancestor of the commit being pushed.\nThis flag disables that check, the other safety checks in\n<<PUSH_RULES,PUSH RULES>> below, and the checks in `--force-with-lease`.\nIt can cause the remote repository to lose commits; use it with care.\nNote that `--force` applies to all the refs that are pushed, hence\nusing it with `push.default` set to `matching` or with multiple push\ndestinations configured with `remote.<name>.push` may overwrite refs\nother than the current branch (including local refs that are\nstrictly behind their remote counterpart).  To force a push to only\none branch, use a `+` in front of the refspec to push (e.g `git push\norigin +master` to",
+            "metadata": {
+              "id": "git-push",
+              "title": "Git push",
+              "topic": "git",
+              "url": "https://github.com/git/git/blob/566b6997dd4710b625c0882cf10a7443bf52d183/Documentation/git-push.adoc",
+              "revision": "566b6997dd4710b625c0882cf10a7443bf52d183",
+              "license": "GPL-2.0-only",
+              "license_path": "knowledge/LICENSES/git.txt",
+              "path": "knowledge/documents/git-push.adoc",
+              "sha256": "9c269702dc066eb3453bcaeb34a6999290075c4153630bc150dccf84244b2691"
+            },
+            "rank": 5,
+            "similarity": 0.4244177233850232
+          }
+        ],
+        "citations": {
+          "cited": [],
+          "invalid": [],
+          "valid": false
+        },
+        "insufficient": true,
+        "retrieval_seconds": 0.028771799999958603,
+        "generation_seconds": 29.02727849999792
+      },
+      "baseline": {
+        "answer": "When you receive an error message saying \"the remote advanced\" during a Git push operation, it typically means that there's a conflict between your local changes and those on the remote repository. Here’s what you can do to resolve this issue:\n\n1. **Pull the Latest Changes**: Before pushing again, make sure you have pulled the latest changes from the remote repository.\n   ```sh\n   git pull origin <branch-name>\n   ```\n\n2. **Resolve Conflicts**: If conflicts arise, Git will mark them with `<<<<<<<`, `=======`, and `>>>>>>>` markers in your working directory. You need to manually edit these files to",
+        "prompt_tokens": 39,
+        "generated_tokens": 128,
+        "evidence": [],
+        "citations": null,
+        "insufficient": false,
+        "retrieval_seconds": 0.0,
+        "generation_seconds": 31.773046700000123
+      },
+      "retrieval_metrics": {
+        "hit": 1.0,
+        "recall": 0.5
+      },
+      "human_review": null
+    },
+    {
+      "question": {
+        "id": "Q08",
+        "topic": "git",
+        "question": "How can I list my local branches?",
+        "required_facts": "Use git branch to list local branches.",
+        "relevant_source_ids": [
+          "git-branch"
+        ],
+        "answerable": true,
+        "scoring_criteria": "Correctness and relevance 0–2; check factual support and appropriate uncertainty against required facts."
+      },
+      "rag": {
+        "answer": "To list your local branches, you can use the following command:\n\n```sh\ngit branch\n```\n\nThis command lists all the branches currently checked out in your repository. You can also specify patterns to filter which branches are displayed using options such as `-a` to list both local and remote branches, or `-l` followed by a pattern to list specific branches matching that pattern.",
+        "prompt_tokens": 853,
+        "generated_tokens": 77,
+        "evidence": [
+          {
+            "id": "git-branch:2850",
+            "text": "list mode,\n\tshow sha1 and commit subject line for each head, along with\n\trelationship to upstream branch (if any). If given twice, print\n\tthe path of the linked worktree (if any) and the name of the upstream\n\tbranch, as well (see also `git remote show <remote>`).  Note that the\n\tcurrent worktree's `HEAD` will not have its path printed (it will always\n\tbe your current directory).\n\n`-q`::\n`--quiet`::\n\tBe more quiet when creating or deleting a branch, suppressing\n\tnon-error messages.\n\n`--abbrev=<n>`::\n\tIn the verbose listing that show the commit object name,\n\tshow the shortest prefix that is at least _<n>_ hexdigits\n\tlong that uniquely refers the object.\n\tThe default value is 7 and",
+            "metadata": {
+              "id": "git-branch",
+              "title": "Git branch",
+              "topic": "git",
+              "url": "https://github.com/git/git/blob/566b6997dd4710b625c0882cf10a7443bf52d183/Documentation/git-branch.adoc",
+              "revision": "566b6997dd4710b625c0882cf10a7443bf52d183",
+              "license": "GPL-2.0-only",
+              "license_path": "knowledge/LICENSES/git.txt",
+              "path": "knowledge/documents/git-branch.adoc",
+              "sha256": "e089f45fff63ded9689ecd080df5aa247ad5d403a3d7ab333ca5207d80952abf"
+            },
+            "rank": 1,
+            "similarity": 0.5731455582464844
+          },
+          {
+            "id": "git-branch:300",
+            "text": "u <upstream>) [<branch-name>]\ngit branch --unset-upstream [<branch-name>]\ngit branch (-m|-M) [<old-branch>] <new-branch>\ngit branch (-c|-C) [<old-branch>] <new-branch>\ngit branch (-d|-D) [-r] <branch-name>...\ngit branch --edit-description [<branch-name>]\ngit branch [--dry-run] (--delete-merged <pattern>)... [<branch-pattern>...]\n\nDESCRIPTION\n-----------\n\nIf `--list` is given, or if there are no non-option arguments, existing\nbranches are listed; the",
+            "metadata": {
+              "id": "git-branch",
+              "title": "Git branch",
+              "topic": "git",
+              "url": "https://github.com/git/git/blob/566b6997dd4710b625c0882cf10a7443bf52d183/Documentation/git-branch.adoc",
+              "revision": "566b6997dd4710b625c0882cf10a7443bf52d183",
+              "license": "GPL-2.0-only",
+              "license_path": "knowledge/LICENSES/git.txt",
+              "path": "knowledge/documents/git-branch.adoc",
+              "sha256": "e089f45fff63ded9689ecd080df5aa247ad5d403a3d7ab333ca5207d80952abf"
+            },
+            "rank": 2,
+            "similarity": 0.5580061821187227
+          },
+          {
+            "id": "git-branch:2250",
+            "text": "branches. See linkgit:git-config[1].\n\n`-r`::\n`--remotes`::\n\tList or delete (if used with `-d`) the remote-tracking branches.\n\tCombine with `--list` to match the optional pattern(s).\n\n`-a`::\n`--all`::\n\tList both remote-tracking branches and local branches.\n\tCombine with `--list` to match optional pattern(s).\n\n`-l`::\n`--list`::\n\tList branches.  With optional `<pattern>...`, e.g. `git\n\tbranch --list 'maint-*'`, list only the branches that match\n\tthe pattern(s).\n\n`--show-current`::\n\tPrint the name of the current branch. In detached",
+            "metadata": {
+              "id": "git-branch",
+              "title": "Git branch",
+              "topic": "git",
+              "url": "https://github.com/git/git/blob/566b6997dd4710b625c0882cf10a7443bf52d183/Documentation/git-branch.adoc",
+              "revision": "566b6997dd4710b625c0882cf10a7443bf52d183",
+              "license": "GPL-2.0-only",
+              "license_path": "knowledge/LICENSES/git.txt",
+              "path": "knowledge/documents/git-branch.adoc",
+              "sha256": "e089f45fff63ded9689ecd080df5aa247ad5d403a3d7ab333ca5207d80952abf"
+            },
+            "rank": 3,
+            "similarity": 0.553236507306209
+          },
+          {
+            "id": "git-branch:150",
+            "text": "[<commit>]] [--no-contains [<commit>]]\n\t   [(--forked <branch>)...]\n\t   [--points-at <object>] [--format=<format>]\n\t   [(-r|--remotes) | (-a|--all)]\n\t   [--list] [<pattern>...]\ngit branch [--track[=(direct|inherit)] | --no-track] [-f]\n\t   [--recurse-submodules] <branch-name> [<start-point>]\ngit branch (--set-upstream-to=<upstream>|-u <upstream>) [<branch-name>]\ngit branch --unset-upstream [<branch-name>]\ngit",
+            "metadata": {
+              "id": "git-branch",
+              "title": "Git branch",
+              "topic": "git",
+              "url": "https://github.com/git/git/blob/566b6997dd4710b625c0882cf10a7443bf52d183/Documentation/git-branch.adoc",
+              "revision": "566b6997dd4710b625c0882cf10a7443bf52d183",
+              "license": "GPL-2.0-only",
+              "license_path": "knowledge/LICENSES/git.txt",
+              "path": "knowledge/documents/git-branch.adoc",
+              "sha256": "e089f45fff63ded9689ecd080df5aa247ad5d403a3d7ab333ca5207d80952abf"
+            },
+            "rank": 4,
+            "similarity": 0.5418292088081581
+          },
+          {
+            "id": "git-branch:4200",
+            "text": "origin/main`,\n\t`master`), a remote name like `origin` for the branch its\n\t`origin/HEAD` points at, or a shell-style glob (e.g.\n\t`'origin/*'`). The option can be repeated to widen the\n\tfilter. Implies `--list`.\n\n`--points-at <object>`::\n\tOnly list branches of _<object>_.\n\n`--format <format>`::\n\tA string that interpolates `%(fieldname)` from a branch ref being shown\n\tand the object it points at.  _<format>_ is the same as\n\tthat of linkgit:git-for-each-ref[1].\n\n_<branch-name>_::\n\tThe name of the branch to create or delete.\n\tThe new branch name must pass all checks",
+            "metadata": {
+              "id": "git-branch",
+              "title": "Git branch",
+              "topic": "git",
+              "url": "https://github.com/git/git/blob/566b6997dd4710b625c0882cf10a7443bf52d183/Documentation/git-branch.adoc",
+              "revision": "566b6997dd4710b625c0882cf10a7443bf52d183",
+              "license": "GPL-2.0-only",
+              "license_path": "knowledge/LICENSES/git.txt",
+              "path": "knowledge/documents/git-branch.adoc",
+              "sha256": "e089f45fff63ded9689ecd080df5aa247ad5d403a3d7ab333ca5207d80952abf"
+            },
+            "rank": 5,
+            "similarity": 0.5282516200326932
+          }
+        ],
+        "citations": {
+          "cited": [],
+          "invalid": [],
+          "valid": false
+        },
+        "insufficient": false,
+        "retrieval_seconds": 0.015749300000607036,
+        "generation_seconds": 29.3961664999988
+      },
+      "baseline": {
+        "answer": "To list your local Git branches, you can use the following command in your terminal:\n\n```bash\ngit branch\n```\n\nThis will display all the branches that are currently checked out or have been created but not yet checked out.\n\nIf you want to see all branches including those that are not currently checked out (i.e., branches that have been deleted), you can use:\n\n```bash\ngit branch -a\n```\n\nThe `-a` flag stands for \"all,\" which includes remote-tracking branches and any other branches that might be available on your repository's remote tracking information.",
+        "prompt_tokens": 33,
+        "generated_tokens": 117,
+        "evidence": [],
+        "citations": null,
+        "insufficient": false,
+        "retrieval_seconds": 0.0,
+        "generation_seconds": 21.018119299998943
+      },
+      "retrieval_metrics": {
+        "hit": 1.0,
+        "recall": 1.0
+      },
+      "human_review": null
+    },
+    {
+      "question": {
+        "id": "Q09",
+        "topic": "pytorch",
+        "question": "How do CUDA operations relate to the selected device?",
+        "required_facts": "CUDA operations use the selected device by default, while tensors retain their device.",
+        "relevant_source_ids": [
+          "pytorch-cuda"
+        ],
+        "answerable": true,
+        "scoring_criteria": "Correctness and relevance 0–2; check factual support and appropriate uncertainty against required facts."
+      },
+      "rag": {
+        "answer": "Insufficient evidence. The provided text does not directly address how CUDA operations relate to the selected device. It discusses CUDA graphs, cross-device operations, and tuning NVLink performance, but does not explain the relationship between CUDA operations and the current device selection.",
+        "prompt_tokens": 965,
+        "generated_tokens": 51,
+        "evidence": [
+          {
+            "id": "pytorch-cuda:21000",
+            "text": "launch`.\n\n\n(cuda-graph-semantics)=\n\n## CUDA Graphs\n\nA CUDA graph is a record of the work (mostly kernels and their arguments) that a\nCUDA stream and its dependent streams perform.\nFor general principles and details on the underlying CUDA API, see\nGetting Started with CUDA Graphs and the\nGraphs section of the CUDA C Programming Guide.\n\nPyTorch supports the construction of CUDA graphs using stream capture, which puts a\nCUDA stream in *capture mode*. CUDA work issued to a capturing stream doesn't actually\nrun on the GPU. Instead, the work is recorded in a graph.\n\nAfter capture, the graph can be *launched* to run the GPU work as many times as needed.\nEach replay runs the same kernels with the same arguments. For pointer arguments this\nmeans the same memory addresses are used.\nBy filling",
+            "metadata": {
+              "id": "pytorch-cuda",
+              "title": "CUDA semantics",
+              "topic": "pytorch",
+              "url": "https://github.com/pytorch/pytorch/blob/6093194fa16ba5299080b3c32492b22392c02d8c/docs/source/notes/cuda.md",
+              "revision": "6093194fa16ba5299080b3c32492b22392c02d8c",
+              "license": "BSD-3-Clause",
+              "license_path": "knowledge/LICENSES/pytorch.txt",
+              "path": "knowledge/documents/pytorch-cuda.md",
+              "sha256": "4d518973ec79b149a31c821762717d949785a0a519eba8c41600681c03b48a0d"
+            },
+            "rank": 1,
+            "similarity": 0.6549639941091896
+          },
+          {
+            "id": "pytorch-cuda:0",
+            "text": "(cuda-semantics)=\n\n# CUDA semantics\n\n\n{mod}`torch.cuda` is used to set up and run CUDA operations. It keeps track of\nthe currently selected GPU, and all CUDA tensors you allocate will by default be\ncreated on that device. The selected device can be changed with a\n{any}`torch.cuda.device` context manager.\n\nHowever, once a tensor is allocated, you can do operations on it irrespective\nof the selected device, and the results will be always placed on the same\ndevice as the tensor.\n\nCross-GPU operations are not allowed by default, with the exception of\n{meth}`~torch.Tensor.copy_` and other methods with copy-like functionality\nsuch as {meth}`~torch.Tensor.to` and {meth}`~torch.Tensor",
+            "metadata": {
+              "id": "pytorch-cuda",
+              "title": "CUDA semantics",
+              "topic": "pytorch",
+              "url": "https://github.com/pytorch/pytorch/blob/6093194fa16ba5299080b3c32492b22392c02d8c/docs/source/notes/cuda.md",
+              "revision": "6093194fa16ba5299080b3c32492b22392c02d8c",
+              "license": "BSD-3-Clause",
+              "license_path": "knowledge/LICENSES/pytorch.txt",
+              "path": "knowledge/documents/pytorch-cuda.md",
+              "sha256": "4d518973ec79b149a31c821762717d949785a0a519eba8c41600681c03b48a0d"
+            },
+            "rank": 2,
+            "similarity": 0.6479577129984746
+          },
+          {
+            "id": "pytorch-cuda:4350",
+            "text": "that\nuses the GPU, the operations are *enqueued* to the particular device, but not\nnecessarily executed until later.  This allows us to execute more computations\nin parallel, including operations on CPU or other GPUs.\n\nIn general, the effect of asynchronous computation is invisible to the caller,\nbecause (1) each device executes operations in the order they are queued, and\n(2) PyTorch automatically performs necessary synchronization when copying data\nbetween CPU and GPU or between two GPUs.  Hence, computation will proceed as if\nevery operation was executed synchronously.\n\nYou can force synchronous computation by setting environment variable\n`CUDA_LAUNCH_BLOCKING=1`.  This can be handy when an error occurs on the GPU.\n(With asynchronous execution, such an error isn't reported until",
+            "metadata": {
+              "id": "pytorch-cuda",
+              "title": "CUDA semantics",
+              "topic": "pytorch",
+              "url": "https://github.com/pytorch/pytorch/blob/6093194fa16ba5299080b3c32492b22392c02d8c/docs/source/notes/cuda.md",
+              "revision": "6093194fa16ba5299080b3c32492b22392c02d8c",
+              "license": "BSD-3-Clause",
+              "license_path": "knowledge/LICENSES/pytorch.txt",
+              "path": "knowledge/documents/pytorch-cuda.md",
+              "sha256": "4d518973ec79b149a31c821762717d949785a0a519eba8c41600681c03b48a0d"
+            },
+            "rank": 3,
+            "similarity": 0.5939923546502489
+          },
+          {
+            "id": "pytorch-cuda:14550",
+            "text": "-GIL Python build.\n\nDuring CUDA graph capture, the allocation callback runs in relaxed capture\nmode. It may call allocation APIs such as `cudaMalloc` or CUDA virtual-memory\nAPIs, but it must not launch work on or synchronize the capturing stream,\nsynchronize the device, or begin or end capture.\n\n\n## Tuning NVLink Performance with Custom Memory Allocator on H100/H200 GPUs\nIn rare cases, performance of NVLink on H100/H200 GPUs can be influenced by the physical memory\nlayout of data, creating an opportunity for developers to tune their applications for optimal\nthroughput.\n\nAn example of how physical memory layout of data affects performance is when communication\nkernels issue unbalanced NVLink read/write operations. In the following figure, we can see\nthat each warp accesses memory addresses with",
+            "metadata": {
+              "id": "pytorch-cuda",
+              "title": "CUDA semantics",
+              "topic": "pytorch",
+              "url": "https://github.com/pytorch/pytorch/blob/6093194fa16ba5299080b3c32492b22392c02d8c/docs/source/notes/cuda.md",
+              "revision": "6093194fa16ba5299080b3c32492b22392c02d8c",
+              "license": "BSD-3-Clause",
+              "license_path": "knowledge/LICENSES/pytorch.txt",
+              "path": "knowledge/documents/pytorch-cuda.md",
+              "sha256": "4d518973ec79b149a31c821762717d949785a0a519eba8c41600681c03b48a0d"
+            },
+            "rank": 4,
+            "similarity": 0.575464135392428
+          },
+          {
+            "id": "pytorch-cuda:8550",
+            "text": "`N + 1` case runs, the allocations will tile nicely into\n  the one large segment until it fills up. Then more memory is requested and\n  appended to the end of the segment. This process does not create as many slivers\n  of unusable memory, so it is more likely to succeed at finding this memory.\n\n* `pinned_use_cuda_host_register` option is a boolean flag that determines whether to\n  use the CUDA API's cudaHostRegister function for allocating pinned memory instead\n  of the default cudaHostAlloc. When set to True, the memory is allocated using regular\n  malloc and then pages are mapped to the memory before calling cudaHostRegister.\n  This pre-mapping of pages helps reduce the lock time during the execution\n  of cudaHostRegister.\n\n* `pinned_num_register_",
+            "metadata": {
+              "id": "pytorch-cuda",
+              "title": "CUDA semantics",
+              "topic": "pytorch",
+              "url": "https://github.com/pytorch/pytorch/blob/6093194fa16ba5299080b3c32492b22392c02d8c/docs/source/notes/cuda.md",
+              "revision": "6093194fa16ba5299080b3c32492b22392c02d8c",
+              "license": "BSD-3-Clause",
+              "license_path": "knowledge/LICENSES/pytorch.txt",
+              "path": "knowledge/documents/pytorch-cuda.md",
+              "sha256": "4d518973ec79b149a31c821762717d949785a0a519eba8c41600681c03b48a0d"
+            },
+            "rank": 5,
+            "similarity": 0.5703636435640307
+          }
+        ],
+        "citations": {
+          "cited": [],
+          "invalid": [],
+          "valid": false
+        },
+        "insufficient": true,
+        "retrieval_seconds": 0.014065300001675496,
+        "generation_seconds": 15.968638599999395
+      },
+      "baseline": {
+        "answer": "CUDA operations in NVIDIA GPUs are closely tied to the specific GPU and its associated compute capability. The relationship between CUDA operations and the selected device is fundamental for efficient execution of parallel computing tasks.\n\n1. **Device Selection**: When you start using CUDA, you need to select which GPU or set of GPUs will be used for your computations. This selection can be done at runtime through CUDA Runtime API calls like `cudaSetDevice()` or `cudaDeviceSelect()`. You might also use environment variables such as `CUDA_VISIBLE_DEVICES` on Linux systems to specify which devices should be visible to the driver.\n\n2. **Compute Capability**: Each generation of NVIDIA",
+        "prompt_tokens": 35,
+        "generated_tokens": 128,
+        "evidence": [],
+        "citations": null,
+        "insufficient": false,
+        "retrieval_seconds": 0.0,
+        "generation_seconds": 22.326121099999
+      },
+      "retrieval_metrics": {
+        "hit": 1.0,
+        "recall": 1.0
+      },
+      "human_review": null
+    },
+    {
+      "question": {
+        "id": "Q10",
+        "topic": "pytorch",
+        "question": "How can I troubleshoot CUDA with multiprocessing?",
+        "required_facts": "Use a supported start method such as spawn or forkserver and avoid initializing the accelerator before forking.",
+        "relevant_source_ids": [
+          "pytorch-multiprocessing"
+        ],
+        "answerable": true,
+        "scoring_criteria": "Correctness and relevance 0–2; check factual support and appropriate uncertainty against required facts."
+      },
+      "rag": {
+        "answer": "Insufficient evidence\n\nThe provided text does not contain specific information about how to troubleshoot CUDA issues related to multiprocessing in PyTorch. The content appears to be discussing potential problems with CUDA usage in multiprocessing contexts, but lacks detailed guidance on diagnosing or resolving these issues. To effectively troubleshoot CUDA with multiprocessing, additional documentation or examples would be needed.",
+        "prompt_tokens": 923,
+        "generated_tokens": 71,
+        "evidence": [
+          {
+            "id": "pytorch-multiprocessing:300",
+            "text": "`accelerators <accelerators>`, a known issue called \"poison fork\" may occur.\nThis happens when the accelerator's runtime is not fork safe and is initialized before a process forks, leading to\nruntime errors in child processes.\n\nTo prevent such errors:\n- Avoid initializing the accelerator before forking child processes. See {ref}`lazy-initialization-and-fork-safety-note` for details on lazy initialization and fork safety.\n- Use an alternative process start methods, such as `spawn` or `forkserver`, which ensures a clean initialization of each process.\n\n(multiprocessing-cuda-note)=\n\n## CUDA in multiprocessing\n\nThe CUDA runtime has the limitation described in {ref}`multiprocessing-poison-fork-note` when using the `fork` start method",
+            "metadata": {
+              "id": "pytorch-multiprocessing",
+              "title": "Multiprocessing best practices",
+              "topic": "pytorch",
+              "url": "https://github.com/pytorch/pytorch/blob/6093194fa16ba5299080b3c32492b22392c02d8c/docs/source/notes/multiprocessing.md",
+              "revision": "6093194fa16ba5299080b3c32492b22392c02d8c",
+              "license": "BSD-3-Clause",
+              "license_path": "knowledge/LICENSES/pytorch.txt",
+              "path": "knowledge/documents/pytorch-multiprocessing.md",
+              "sha256": "29d191dec6907b08fd82c3c2ddc4ae4e4aa33d65f189b0a2ce1a13d8f73b95b9"
+            },
+            "rank": 1,
+            "similarity": 0.8005131110104916
+          },
+          {
+            "id": "pytorch-multiprocessing:600",
+            "text": "run correctly. For example, the sending process must stay alive as long as\nthe consumer process has references to the tensor, and the refcounting can not\nsave you if the consumer process exits abnormally via a fatal signal. See\n{ref}`this section <multiprocessing-cuda-sharing-details>`.\n\nSee also: {ref}`cuda-nn-ddp-instead`\n\n\n## Best practices and tips\n\n### Avoiding and fighting deadlocks\n\nThere are a lot of things that can go wrong when a new process is spawned, with\nthe most common cause of deadlocks being background threads. If there's any\nthread that holds a lock or imports a module, and `fork` is called, it's very\nlikely that the subprocess will be in a corrupted state and will deadlock or\nfail in a different way",
+            "metadata": {
+              "id": "pytorch-multiprocessing",
+              "title": "Multiprocessing best practices",
+              "topic": "pytorch",
+              "url": "https://github.com/pytorch/pytorch/blob/6093194fa16ba5299080b3c32492b22392c02d8c/docs/source/notes/multiprocessing.md",
+              "revision": "6093194fa16ba5299080b3c32492b22392c02d8c",
+              "license": "BSD-3-Clause",
+              "license_path": "knowledge/LICENSES/pytorch.txt",
+              "path": "knowledge/documents/pytorch-multiprocessing.md",
+              "sha256": "29d191dec6907b08fd82c3c2ddc4ae4e4aa33d65f189b0a2ce1a13d8f73b95b9"
+            },
+            "rank": 2,
+            "similarity": 0.695540031816121
+          },
+          {
+            "id": "pytorch-multiprocessing:450",
+            "text": "runtime has the limitation described in {ref}`multiprocessing-poison-fork-note` when using the `fork` start method;\neither the `spawn` or `forkserver` start method are required to use CUDA in subprocesses.\n\nThe start method can be set via either creating a context with\n`multiprocessing.get_context(...)` or directly using\n`multiprocessing.set_start_method(...)`.\n\nUnlike CPU tensors, the sending process is required to keep the original tensor\nas long as the receiving process retains a copy of the tensor. It is implemented\nunder the hood but requires users to follow the best practices for the program\nto run correctly. For example, the sending process must stay alive as long as\nthe consumer process has references to the tensor, and the refcounting",
+            "metadata": {
+              "id": "pytorch-multiprocessing",
+              "title": "Multiprocessing best practices",
+              "topic": "pytorch",
+              "url": "https://github.com/pytorch/pytorch/blob/6093194fa16ba5299080b3c32492b22392c02d8c/docs/source/notes/multiprocessing.md",
+              "revision": "6093194fa16ba5299080b3c32492b22392c02d8c",
+              "license": "BSD-3-Clause",
+              "license_path": "knowledge/LICENSES/pytorch.txt",
+              "path": "knowledge/documents/pytorch-multiprocessing.md",
+              "sha256": "29d191dec6907b08fd82c3c2ddc4ae4e4aa33d65f189b0a2ce1a13d8f73b95b9"
+            },
+            "rank": 3,
+            "similarity": 0.6365629697234089
+          },
+          {
+            "id": "pytorch-cuda:20700",
+            "text": "torch.nn.parallel.DistributedDataParallel` to utilize more\nthan one GPU.\n\nThere are significant caveats to using CUDA models with\n{mod}`~torch.multiprocessing`; unless care is taken to meet the data handling\nrequirements exactly, it is likely that your program will have incorrect or\nundefined behavior.\n\nIt is recommended to use {class}`~torch.nn.parallel.DistributedDataParallel`,\ninstead of {class}`~torch.nn.DataParallel` to do multi-GPU training, even if\nthere is only a single node.\n\nThe difference between {class}`~torch.nn.parallel.DistributedDataParallel` and\n{class}`~torch.nn.DataParallel` is: {class}`~torch.nn",
+            "metadata": {
+              "id": "pytorch-cuda",
+              "title": "CUDA semantics",
+              "topic": "pytorch",
+              "url": "https://github.com/pytorch/pytorch/blob/6093194fa16ba5299080b3c32492b22392c02d8c/docs/source/notes/cuda.md",
+              "revision": "6093194fa16ba5299080b3c32492b22392c02d8c",
+              "license": "BSD-3-Clause",
+              "license_path": "knowledge/LICENSES/pytorch.txt",
+              "path": "knowledge/documents/pytorch-cuda.md",
+              "sha256": "4d518973ec79b149a31c821762717d949785a0a519eba8c41600681c03b48a0d"
+            },
+            "rank": 4,
+            "similarity": 0.6327939121483135
+          },
+          {
+            "id": "pytorch-cuda:4350",
+            "text": "that\nuses the GPU, the operations are *enqueued* to the particular device, but not\nnecessarily executed until later.  This allows us to execute more computations\nin parallel, including operations on CPU or other GPUs.\n\nIn general, the effect of asynchronous computation is invisible to the caller,\nbecause (1) each device executes operations in the order they are queued, and\n(2) PyTorch automatically performs necessary synchronization when copying data\nbetween CPU and GPU or between two GPUs.  Hence, computation will proceed as if\nevery operation was executed synchronously.\n\nYou can force synchronous computation by setting environment variable\n`CUDA_LAUNCH_BLOCKING=1`.  This can be handy when an error occurs on the GPU.\n(With asynchronous execution, such an error isn't reported until",
+            "metadata": {
+              "id": "pytorch-cuda",
+              "title": "CUDA semantics",
+              "topic": "pytorch",
+              "url": "https://github.com/pytorch/pytorch/blob/6093194fa16ba5299080b3c32492b22392c02d8c/docs/source/notes/cuda.md",
+              "revision": "6093194fa16ba5299080b3c32492b22392c02d8c",
+              "license": "BSD-3-Clause",
+              "license_path": "knowledge/LICENSES/pytorch.txt",
+              "path": "knowledge/documents/pytorch-cuda.md",
+              "sha256": "4d518973ec79b149a31c821762717d949785a0a519eba8c41600681c03b48a0d"
+            },
+            "rank": 5,
+            "similarity": 0.6170426380563835
+          }
+        ],
+        "citations": {
+          "cited": [],
+          "invalid": [],
+          "valid": false
+        },
+        "insufficient": true,
+        "retrieval_seconds": 0.01489890000084415,
+        "generation_seconds": 32.25049880000006
+      },
+      "baseline": {
+        "answer": "Troubleshooting CUDA with multiprocessing involves several steps to ensure that your application is correctly configured and running on the GPU using multiple processes. Here’s a step-by-step guide to help you diagnose and resolve issues:\n\n### 1. **Check CUDA Installation**\n   - Ensure that CUDA is installed correctly on your system.\n   - Verify that the `nvcc` compiler is available in your PATH.\n\n### 2. **Verify CUDA Version Compatibility**\n   - Make sure that the version of CUDA you're using supports multi-processing (MPI) or OpenMP for parallel execution.\n\n### 3. **Configure Environment Variables**\n   - Set environment variables such",
+        "prompt_tokens": 34,
+        "generated_tokens": 128,
+        "evidence": [],
+        "citations": null,
+        "insufficient": false,
+        "retrieval_seconds": 0.0,
+        "generation_seconds": 23.0669541999996
+      },
+      "retrieval_metrics": {
+        "hit": 1.0,
+        "recall": 1.0
+      },
+      "human_review": null
+    },
+    {
+      "question": {
+        "id": "Q11",
+        "topic": "pytorch",
+        "question": "Why might floating-point computations differ across devices?",
+        "required_facts": "Floating-point operations have limited precision and are not associative; platform and backend choices can produce differences.",
+        "relevant_source_ids": [
+          "pytorch-numerical"
+        ],
+        "answerable": true,
+        "scoring_criteria": "Correctness and relevance 0–2; check factual support and appropriate uncertainty against required facts."
+      },
+      "rag": {
+        "answer": "Insufficient evidence\n\nThe given evidence does not directly address why floating-point computations might differ across devices. To fully understand the issue, additional information would be needed regarding specific differences observed between devices, such as variations in computational performance, precision limitations, or inherent algorithmic differences.",
+        "prompt_tokens": 1018,
+        "generated_tokens": 55,
+        "evidence": [
+          {
+            "id": "pytorch-numerical:0",
+            "text": "(numerical-accuracy)=\n\n# Numerical accuracy\n\nIn modern computers, floating point numbers are represented using IEEE 754 standard.\nFor more details on floating point arithmetic and IEEE 754 standard, please see\nFloating point arithmetic.\nIn particular, note that floating point provides limited accuracy (about 7 decimal digits\nfor single precision floating point numbers, about 16 decimal digits for double precision\nfloating point numbers) and that floating point addition and multiplication are not\nassociative, so the order of the operations affects the results.\nBecause of this, PyTorch is not guaranteed\nto produce bitwise identical results for floating point computations that are\nmathematically identical. Similarly, bitwise identical results are not guaranteed across\nPyTorch releases, individual commits, or different platforms. In particular, CPU and GPU\nresults can be different even for bitwise-identical inputs and even after controlling for\nthe sources of randomness.",
+            "metadata": {
+              "id": "pytorch-numerical",
+              "title": "Numerical accuracy",
+              "topic": "pytorch",
+              "url": "https://github.com/pytorch/pytorch/blob/6093194fa16ba5299080b3c32492b22392c02d8c/docs/source/notes/numerical_accuracy.md",
+              "revision": "6093194fa16ba5299080b3c32492b22392c02d8c",
+              "license": "BSD-3-Clause",
+              "license_path": "knowledge/LICENSES/pytorch.txt",
+              "path": "knowledge/documents/pytorch-numerical.md",
+              "sha256": "2be44d8d41c37d05631cc1658258de6a575a8bd8c75bbef69bf53037f95a08db"
+            },
+            "rank": 1,
+            "similarity": 0.6694061948627856
+          },
+          {
+            "id": "pytorch-cuda:4200",
+            "text": "FP16, at the cost of numerical precision and greater likelihood of overflow.\nNote that this setting only has an effect on GPUs of compute capability 7.0 (Volta)\nor newer.\n\nThis behavior can be enabled via:\n\n```python\ntorch.backends.cuda.matmul.allow_fp16_accumulation = True\n```\n\nTo toggle the reduced precision reduction flags in C++, one can do\n\n```cpp\nat::globalContext().setAllowFP16AccumulationCuBLAS(true);\n```\n\n## Asynchronous execution\n\nBy default, GPU operations are asynchronous.  When you call a function that\nuses the GPU, the operations are *enqueued* to the particular device, but not\nnecessarily executed until later.  This allows us",
+            "metadata": {
+              "id": "pytorch-cuda",
+              "title": "CUDA semantics",
+              "topic": "pytorch",
+              "url": "https://github.com/pytorch/pytorch/blob/6093194fa16ba5299080b3c32492b22392c02d8c/docs/source/notes/cuda.md",
+              "revision": "6093194fa16ba5299080b3c32492b22392c02d8c",
+              "license": "BSD-3-Clause",
+              "license_path": "knowledge/LICENSES/pytorch.txt",
+              "path": "knowledge/documents/pytorch-cuda.md",
+              "sha256": "4d518973ec79b149a31c821762717d949785a0a519eba8c41600681c03b48a0d"
+            },
+            "rank": 2,
+            "similarity": 0.45783537516362677
+          },
+          {
+            "id": "pytorch-numerical:150",
+            "text": ". In particular, CPU and GPU\nresults can be different even for bitwise-identical inputs and even after controlling for\nthe sources of randomness.\n\n(batched-computations-or-slice-computations)=\n\n## Batched computations or slice computations\n\nMany operations in PyTorch support batched computation, where the same operation is performed\nfor the elements of the batches of inputs. An example of this is {func}`torch.mm` and\n{func}`torch.bmm`. It is possible to implement batched computation as a loop over batch\nelements, and apply the necessary math operations to the individual batch elements, for\nefficiency reasons we are not doing that, and typically perform computation for the whole\nbatch. The mathematical libraries that we are calling, and PyTorch internal implementations\nof operations can produce slightly different results in this case,",
+            "metadata": {
+              "id": "pytorch-numerical",
+              "title": "Numerical accuracy",
+              "topic": "pytorch",
+              "url": "https://github.com/pytorch/pytorch/blob/6093194fa16ba5299080b3c32492b22392c02d8c/docs/source/notes/numerical_accuracy.md",
+              "revision": "6093194fa16ba5299080b3c32492b22392c02d8c",
+              "license": "BSD-3-Clause",
+              "license_path": "knowledge/LICENSES/pytorch.txt",
+              "path": "knowledge/documents/pytorch-numerical.md",
+              "sha256": "2be44d8d41c37d05631cc1658258de6a575a8bd8c75bbef69bf53037f95a08db"
+            },
+            "rank": 3,
+            "similarity": 0.4445831530704824
+          },
+          {
+            "id": "pytorch-cuda:2550",
+            "text": "# 0.0022\n\n# Do matmul with TF32 disabled.\ntorch.backends.cuda.matmul.allow_tf32 = False\nab_fp32 = a @ b  # takes 0.11s on GA100\nerror = (ab_fp32 - ab_full).abs().max()  # 0.0031\nrelative_error = error / mean  # 0.000039\n```\n\nFrom the above example, we can see that with TF32 enabled, the speed is ~7x faster on A100, and that\nrelative error compared to double precision is approximately 2 orders of magnitude larger. Note that\nthe exact ratio of TF32 to single precision speed depends on the hardware generation, as properties\nsuch as the ratio of memory bandwidth to compute as well as the ratio of TF32 to FP",
+            "metadata": {
+              "id": "pytorch-cuda",
+              "title": "CUDA semantics",
+              "topic": "pytorch",
+              "url": "https://github.com/pytorch/pytorch/blob/6093194fa16ba5299080b3c32492b22392c02d8c/docs/source/notes/cuda.md",
+              "revision": "6093194fa16ba5299080b3c32492b22392c02d8c",
+              "license": "BSD-3-Clause",
+              "license_path": "knowledge/LICENSES/pytorch.txt",
+              "path": "knowledge/documents/pytorch-cuda.md",
+              "sha256": "4d518973ec79b149a31c821762717d949785a0a519eba8c41600681c03b48a0d"
+            },
+            "rank": 4,
+            "similarity": 0.4042435813766351
+          },
+          {
+            "id": "pytorch-numerical:1050",
+            "text": "very small singular value), then these algorithms may silently return\nincorrect results. These matrices are said to be\nill-conditioned.\nIf provided with ill-conditioned inputs, the result of these functions they may vary when\nusing the same inputs on different devices or when using different backends via the keyword\n`driver`.\n\nSpectral operations like `svd`, `eig`, and `eigh` may also return incorrect results (and\ntheir gradients may be infinite) when their inputs have singular values that are close to\neach other. This is because the algorithms used to compute these decompositions struggle to\nconverge for these inputs.\n\nRunning the computation in `float64` (as NumPy does by default) often helps, but it does\nnot solve these issues in all cases. Analyzing the spectrum of the inputs via\n{func}`torch.linalg.svdvals",
+            "metadata": {
+              "id": "pytorch-numerical",
+              "title": "Numerical accuracy",
+              "topic": "pytorch",
+              "url": "https://github.com/pytorch/pytorch/blob/6093194fa16ba5299080b3c32492b22392c02d8c/docs/source/notes/numerical_accuracy.md",
+              "revision": "6093194fa16ba5299080b3c32492b22392c02d8c",
+              "license": "BSD-3-Clause",
+              "license_path": "knowledge/LICENSES/pytorch.txt",
+              "path": "knowledge/documents/pytorch-numerical.md",
+              "sha256": "2be44d8d41c37d05631cc1658258de6a575a8bd8c75bbef69bf53037f95a08db"
+            },
+            "rank": 5,
+            "similarity": 0.40296265382019086
+          }
+        ],
+        "citations": {
+          "cited": [],
+          "invalid": [],
+          "valid": false
+        },
+        "insufficient": true,
+        "retrieval_seconds": 0.02151619999858667,
+        "generation_seconds": 22.416812100000243
+      },
+      "baseline": {
+        "answer": "Floating-point computations can vary across different devices due to several reasons:\n\n1. **Hardware Differences**: Different hardware architectures have varying levels of precision and performance in handling floating-point operations. For example, older processors may not support certain advanced floating-point features that newer ones do.\n\n2. **Software Implementation**: The implementation of floating-point arithmetic in software varies between platforms. Some systems use more precise or less precise representations than others, leading to differences in results for the same input values.\n\n3. **Compiler Optimizations**: Compilers optimize code differently on various platforms, which can affect how floating-point operations are performed. This optimization can lead to variations in the",
+        "prompt_tokens": 34,
+        "generated_tokens": 128,
+        "evidence": [],
+        "citations": null,
+        "insufficient": false,
+        "retrieval_seconds": 0.0,
+        "generation_seconds": 33.56685930000094
+      },
+      "retrieval_metrics": {
+        "hit": 1.0,
+        "recall": 1.0
+      },
+      "human_review": null
+    },
+    {
+      "question": {
+        "id": "Q12",
+        "topic": "pytorch",
+        "question": "How do I use automatic mixed precision in a training loop?",
+        "required_facts": "Use autocast around forward/loss and GradScaler for gradient scaling where appropriate.",
+        "relevant_source_ids": [
+          "pytorch-amp"
+        ],
+        "answerable": true,
+        "scoring_criteria": "Correctness and relevance 0–2; check factual support and appropriate uncertainty against required facts."
+      },
+      "rag": {
+        "answer": "To use automatic mixed precision in a training loop, you need to follow these steps:\n\n1. **Enable Autocasting**: Use `{class}`torch.autocast` to specify which parts of your code should run in lower precision. This allows you to control where precision changes occur during the forward pass.\n\n2. **Use GradScaler**: Create an instance of `{class}`torch.amp.GradScaler` to handle the scaling of gradients during backpropagation. This helps manage the dynamic range of gradients, improving stability and potentially speeding up training.\n\nHere's how you might implement this in practice:\n\n### Step-by-Step Implementation\n\n####",
+        "prompt_tokens": 911,
+        "generated_tokens": 128,
+        "evidence": [
+          {
+            "id": "pytorch-amp:0",
+            "text": "(amp-examples)=\n\n# Automatic Mixed Precision examples\n\n```{currentmodule} torch.amp\n\n```\n\nOrdinarily, \"automatic mixed precision training\" means training with\n{class}`torch.autocast` and {class}`torch.amp.GradScaler` together.\n\nInstances of {class}`torch.autocast` enable autocasting for chosen regions.\nAutocasting automatically chooses the precision for operations to improve performance\nwhile maintaining accuracy.\n\nInstances of {class}`torch.amp.GradScaler` help perform the steps of\ngradient scaling conveniently. Gradient scaling improves convergence for networks with `float16` (by default on CUDA and XPU)\ngradients by minimizing gradient underflow, as explained {ref}`here <gradient-scaling>`.\n\n{class}`torch.autocast` and {",
+            "metadata": {
+              "id": "pytorch-amp",
+              "title": "Automatic mixed precision examples",
+              "topic": "pytorch",
+              "url": "https://github.com/pytorch/pytorch/blob/6093194fa16ba5299080b3c32492b22392c02d8c/docs/source/notes/amp_examples.md",
+              "revision": "6093194fa16ba5299080b3c32492b22392c02d8c",
+              "license": "BSD-3-Clause",
+              "license_path": "knowledge/LICENSES/pytorch.txt",
+              "path": "knowledge/documents/pytorch-amp.md",
+              "sha256": "cfcaf23662153f75dfe7a717925197dad204894b4df9d5e4bcb0b3b0d4eb41a4"
+            },
+            "rank": 1,
+            "similarity": 0.46595245894508314
+          },
+          {
+            "id": "pytorch-amp:150",
+            "text": "zing gradient underflow, as explained {ref}`here <gradient-scaling>`.\n\n{class}`torch.autocast` and {class}`torch.amp.GradScaler` are modular.\nIn the samples below, each is used as its individual documentation suggests.\n\n(Samples here are illustrative. See the\nAutomatic Mixed Precision recipe\nfor a runnable walkthrough.)\n\n```{contents}\n:local:\n```\n\n## Typical Mixed Precision Training\n\n```python\n# Creates model and optimizer in default precision\nmodel = Net().cuda()\noptimizer = optim.SGD(model.parameters(), ...)\n\n# Creates a GradScaler once at the beginning of training.\nscaler = GradScaler()\n\nfor epoch in epochs:\n    for input, target in data",
+            "metadata": {
+              "id": "pytorch-amp",
+              "title": "Automatic mixed precision examples",
+              "topic": "pytorch",
+              "url": "https://github.com/pytorch/pytorch/blob/6093194fa16ba5299080b3c32492b22392c02d8c/docs/source/notes/amp_examples.md",
+              "revision": "6093194fa16ba5299080b3c32492b22392c02d8c",
+              "license": "BSD-3-Clause",
+              "license_path": "knowledge/LICENSES/pytorch.txt",
+              "path": "knowledge/documents/pytorch-amp.md",
+              "sha256": "cfcaf23662153f75dfe7a717925197dad204894b4df9d5e4bcb0b3b0d4eb41a4"
+            },
+            "rank": 2,
+            "similarity": 0.43847426256222694
+          },
+          {
+            "id": "pytorch-numerical:1800",
+            "text": "Ms\n\nHalf-precision GEMM operations are typically done with intermediate accumulations (reduction)\nin single-precision for numerical accuracy and improved resilience to overflow. For\nperformance, certain GPU architectures, especially more recent ones, allow a few truncations\nof the intermediate accumulation results to the reduced precision (e.g., half-precision).\nThis change is often benign from the perspective of model convergence, though it may lead to\nunexpected results (e.g., `inf` values when the final result should be representable in\nhalf-precision).\nIf reduced-precision reductions are problematic, they can be turned off with\n`torch.backends.cuda.matmul.allow_fp16_reduced_precision_reduction = False`.\nThis sets `allow_splitk` to `True`. To disable both reduced-",
+            "metadata": {
+              "id": "pytorch-numerical",
+              "title": "Numerical accuracy",
+              "topic": "pytorch",
+              "url": "https://github.com/pytorch/pytorch/blob/6093194fa16ba5299080b3c32492b22392c02d8c/docs/source/notes/numerical_accuracy.md",
+              "revision": "6093194fa16ba5299080b3c32492b22392c02d8c",
+              "license": "BSD-3-Clause",
+              "license_path": "knowledge/LICENSES/pytorch.txt",
+              "path": "knowledge/documents/pytorch-numerical.md",
+              "sha256": "2be44d8d41c37d05631cc1658258de6a575a8bd8c75bbef69bf53037f95a08db"
+            },
+            "rank": 3,
+            "similarity": 0.4028987253470634
+          },
+          {
+            "id": "pytorch-numerical:1650",
+            "text": "float32 precision for both matrix multiplications and convolutions,\nthen TF32 tensor cores can also be disabled for convolutions with\n`torch.backends.cudnn.conv.fp32_precision = \"ieee\"` (`torch.backends.cudnn.allow_tf32 = False`\nis going to be deprecated).\n\nFor more information see {ref}`TensorFloat32 <tf32_on_ampere>`.\n\n```{eval-rst}\n.. _fp16reducedprecision:\n   :noindex:\n```\n\n## Reduced Precision Reduction for FP16 and BF16 GEMMs\n\nHalf-precision GEMM operations are typically done with intermediate accumulations (reduction)\nin single-precision for numerical accuracy and improved resilience to",
+            "metadata": {
+              "id": "pytorch-numerical",
+              "title": "Numerical accuracy",
+              "topic": "pytorch",
+              "url": "https://github.com/pytorch/pytorch/blob/6093194fa16ba5299080b3c32492b22392c02d8c/docs/source/notes/numerical_accuracy.md",
+              "revision": "6093194fa16ba5299080b3c32492b22392c02d8c",
+              "license": "BSD-3-Clause",
+              "license_path": "knowledge/LICENSES/pytorch.txt",
+              "path": "knowledge/documents/pytorch-numerical.md",
+              "sha256": "2be44d8d41c37d05631cc1658258de6a575a8bd8c75bbef69bf53037f95a08db"
+            },
+            "rank": 4,
+            "similarity": 0.39017068897998636
+          },
+          {
+            "id": "pytorch-numerical:1350",
+            "text": "only the first 10 bits of the input\nmantissa are read. This may reduce accuracy and produce surprising results (e.g., multiplying\na matrix by the identity matrix may produce results that are different from the input).\nBy default, TF32 tensor cores are disabled for matrix multiplications and enabled for\nconvolutions, although most neural network workloads have the same convergence behavior when\nusing TF32 as they have with fp32.\nWe recommend enabling TF32 tensor cores for matrix multiplications with\n`torch.backends.cuda.matmul.fp32_precision = \"tf32\"` (`torch.backends.cuda.matmul.allow_tf32 = True`\nis going to be deprecated) if your network does not need full float32 precision.\nWith a CUDA",
+            "metadata": {
+              "id": "pytorch-numerical",
+              "title": "Numerical accuracy",
+              "topic": "pytorch",
+              "url": "https://github.com/pytorch/pytorch/blob/6093194fa16ba5299080b3c32492b22392c02d8c/docs/source/notes/numerical_accuracy.md",
+              "revision": "6093194fa16ba5299080b3c32492b22392c02d8c",
+              "license": "BSD-3-Clause",
+              "license_path": "knowledge/LICENSES/pytorch.txt",
+              "path": "knowledge/documents/pytorch-numerical.md",
+              "sha256": "2be44d8d41c37d05631cc1658258de6a575a8bd8c75bbef69bf53037f95a08db"
+            },
+            "rank": 5,
+            "similarity": 0.3753146233120121
+          }
+        ],
+        "citations": {
+          "cited": [],
+          "invalid": [],
+          "valid": false
+        },
+        "insufficient": false,
+        "retrieval_seconds": 0.027433800001745112,
+        "generation_seconds": 49.64809430000241
+      },
+      "baseline": {
+        "answer": "To use automatic mixed precision (AMP) in a PyTorch training loop, you can follow these steps:\n\n1. **Install the necessary package**: If you haven't already installed it, you can install the `torch.cuda.amp` module using pip:\n   ```bash\n   pip install torch==1.8.0+cu113 torchvision==0.9.0+cu113 torchaudio===0.8.0 -f https://download.pytorch.org/whl/torch_stable.html\n   ```\n\n2. **Enable AMP during model initialization**:\n   When initializing your model,",
+        "prompt_tokens": 37,
+        "generated_tokens": 128,
+        "evidence": [],
+        "citations": null,
+        "insufficient": false,
+        "retrieval_seconds": 0.0,
+        "generation_seconds": 33.26536309999938
+      },
+      "retrieval_metrics": {
+        "hit": 1.0,
+        "recall": 1.0
+      },
+      "human_review": null
+    },
+    {
+      "question": {
+        "id": "Q13",
+        "topic": "docker",
+        "question": "How can I limit a container memory usage?",
+        "required_facts": "Set an appropriate memory limit using Docker container resource options.",
+        "relevant_source_ids": [
+          "docker-resources"
+        ],
+        "answerable": true,
+        "scoring_criteria": "Correctness and relevance 0–2; check factual support and appropriate uncertainty against required facts."
+      },
+      "rag": {
+        "answer": "To limit a container's memory usage, you can use the `--memory` flag along with other flags provided by Docker. Here’s how you can do it:\n\n1. **Set a Hard Memory Limit**: Use the `--memory` flag to set a hard limit on the amount of memory the container can use. For example:\n   ```bash\n   docker run --memory=512M myimage\n   ```\n   This will prevent the container from exceeding 512MB of memory.\n\n2. **Set a Soft Memory Limit**: Use the `--memory-swap` flag to set a soft limit on the amount",
+        "prompt_tokens": 940,
+        "generated_tokens": 128,
+        "evidence": [
+          {
+            "id": "docker-resources:1350",
+            "text": "the container doesn't exceed the limit.                                                |\n| `--oom-kill-disable`   | By default, if an out-of-memory (OOM) error occurs, the kernel kills processes in a container. To change this behavior, use the `--oom-kill-disable` option. Only disable the OOM killer on containers where you have also set the `-m/--memory` option. If the `-m` flag isn't set, the host can run out of memory and the kernel may need to kill the host system's processes to free memory. |\n\nFor more information about cgroups and memory in general, see the documentation\nfor Memory Resource Controller.\n\n### `--memory-swap` details\n\n`--memory-swap` is a modifier flag that only has meaning if `-",
+            "metadata": {
+              "id": "docker-resources",
+              "title": "Resource constraints",
+              "topic": "docker",
+              "url": "https://github.com/docker/docs/blob/5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8/content/manuals/engine/containers/resource_constraints.md",
+              "revision": "5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8",
+              "license": "Apache-2.0",
+              "license_path": "knowledge/LICENSES/docker.txt",
+              "path": "knowledge/documents/docker-resources.md",
+              "sha256": "9da4d895066037917254a089996e2e0de047187734ac922381d7f3b6f4aed53e"
+            },
+            "rank": 1,
+            "similarity": 0.7332541788685456
+          },
+          {
+            "id": "docker-resources:1050",
+            "text": "----------------------------------------------------- |\n| `-m` or `--memory=`    | The maximum amount of memory the container can use. If you set this option, the minimum allowed value is `6m` (6 megabytes). That is, you must set the value to at least 6 megabytes.                                                                                                                                                                                                           |\n| `--memory-swap`\\*      | The amount of memory this container is allowed to swap to disk. See `--memory-swap` details.                                                                                                                                                                                                                                                                          |\n| `--memory-swappiness`  | By default, the host kernel can swap out a percentage of anonymous pages used by a container",
+            "metadata": {
+              "id": "docker-resources",
+              "title": "Resource constraints",
+              "topic": "docker",
+              "url": "https://github.com/docker/docs/blob/5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8/content/manuals/engine/containers/resource_constraints.md",
+              "revision": "5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8",
+              "license": "Apache-2.0",
+              "license_path": "knowledge/LICENSES/docker.txt",
+              "path": "knowledge/documents/docker-resources.md",
+              "sha256": "9da4d895066037917254a089996e2e0de047187734ac922381d7f3b6f4aed53e"
+            },
+            "rank": 2,
+            "similarity": 0.7011505090452264
+          },
+          {
+            "id": "docker-resources:1200",
+            "text": "|\n| `--memory-swappiness`  | By default, the host kernel can swap out a percentage of anonymous pages used by a container. You can set `--memory-swappiness` to a value between 0 and 100, to tune this percentage. See `--memory-swappiness` details.                                                                                                                                       |\n| `--memory-reservation` | Allows you to specify a soft limit smaller than `--memory` which is activated when Docker detects contention or low memory on the host machine. If you use `--memory-reservation`, it must be set lower than `--memory` for it to take precedence. Because it is a soft limit, it doesn't guarantee that the container doesn't exceed the limit.                                                |\n| `--oom-kill-disable`   | By default, if an out-",
+            "metadata": {
+              "id": "docker-resources",
+              "title": "Resource constraints",
+              "topic": "docker",
+              "url": "https://github.com/docker/docs/blob/5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8/content/manuals/engine/containers/resource_constraints.md",
+              "revision": "5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8",
+              "license": "Apache-2.0",
+              "license_path": "knowledge/LICENSES/docker.txt",
+              "path": "knowledge/documents/docker-resources.md",
+              "sha256": "9da4d895066037917254a089996e2e0de047187734ac922381d7f3b6f4aed53e"
+            },
+            "rank": 3,
+            "similarity": 0.6892382063073915
+          },
+          {
+            "id": "docker-resources:450",
+            "text": "memory requirements of your application\n  before placing it into production.\n- Ensure that your application runs only on hosts with adequate resources.\n- Limit the amount of memory your container can use, as described below.\n- Be mindful when configuring swap on your Docker hosts. Swap is slower than\n  memory but can provide a buffer against running out of system memory.\n- Consider converting your container to a\n  service, and using service-level constraints\n  and node labels to ensure that the application runs only on hosts with enough\n  memory\n\n### Limit a container's access to memory\n\nDocker can enforce hard or soft memory limits.\n\n- Hard limits let the container use no more than a fixed amount of memory.\n- Soft limits let the container use as much memory as it needs unless certain\n  conditions are met, such as when the kernel detects low memory or contention on\n  the host machine.\n\nSome of these options have different",
+            "metadata": {
+              "id": "docker-resources",
+              "title": "Resource constraints",
+              "topic": "docker",
+              "url": "https://github.com/docker/docs/blob/5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8/content/manuals/engine/containers/resource_constraints.md",
+              "revision": "5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8",
+              "license": "Apache-2.0",
+              "license_path": "knowledge/LICENSES/docker.txt",
+              "path": "knowledge/documents/docker-resources.md",
+              "sha256": "9da4d895066037917254a089996e2e0de047187734ac922381d7f3b6f4aed53e"
+            },
+            "rank": 4,
+            "similarity": 0.6634642655959524
+          },
+          {
+            "id": "docker-resources:0",
+            "text": "By default, a container has no resource constraints and can use as much of a\ngiven resource as the host's kernel scheduler allows. Docker provides ways\nto control how much memory, or CPU a container can use, setting runtime\nconfiguration flags of the `docker run` command. This section provides details\non when you should set such limits and the possible implications of setting them.\n\nMany of these features require your kernel to support Linux capabilities. To\ncheck for support, you can use the\n`docker info` command. If a capability\nis disabled in your kernel, you may see a warning at the end of the output like\nthe following:\n\n```console\nWARNING: No swap limit support\n```\n\nConsult your operating system's documentation for enabling them. See also the\nDocker Engine troubleshooting guide\nfor more information.\n\n## Memory\n\n## Understand the risks of running out of",
+            "metadata": {
+              "id": "docker-resources",
+              "title": "Resource constraints",
+              "topic": "docker",
+              "url": "https://github.com/docker/docs/blob/5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8/content/manuals/engine/containers/resource_constraints.md",
+              "revision": "5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8",
+              "license": "Apache-2.0",
+              "license_path": "knowledge/LICENSES/docker.txt",
+              "path": "knowledge/documents/docker-resources.md",
+              "sha256": "9da4d895066037917254a089996e2e0de047187734ac922381d7f3b6f4aed53e"
+            },
+            "rank": 5,
+            "similarity": 0.6445888241848824
+          }
+        ],
+        "citations": {
+          "cited": [],
+          "invalid": [],
+          "valid": false
+        },
+        "insufficient": false,
+        "retrieval_seconds": 0.024345900001208065,
+        "generation_seconds": 50.89408060000278
+      },
+      "baseline": {
+        "answer": "To limit the memory usage of a Docker container, you can use several strategies depending on your specific needs and environment:\n\n1. **Set Memory Limit Using `--memory` Flag**:\n   You can set an absolute or relative memory limit for the container using the `-m` flag when starting the container.\n\n   ```bash\n   docker run -it --memory=512M myimage\n   ```\n\n   This sets the maximum amount of RAM that the container is allowed to consume.\n\n2. **Use Resource Limits in Docker Compose**:\n   If you're managing multiple containers with Docker Compose, you can specify resource limits",
+        "prompt_tokens": 34,
+        "generated_tokens": 128,
+        "evidence": [],
+        "citations": null,
+        "insufficient": false,
+        "retrieval_seconds": 0.0,
+        "generation_seconds": 34.61974959999861
+      },
+      "retrieval_metrics": {
+        "hit": 1.0,
+        "recall": 1.0
+      },
+      "human_review": null
+    },
+    {
+      "question": {
+        "id": "Q14",
+        "topic": "docker",
+        "question": "How can a container restart automatically?",
+        "required_facts": "Configure a restart policy such as always or unless-stopped when creating or updating a container.",
+        "relevant_source_ids": [
+          "docker-restart"
+        ],
+        "answerable": true,
+        "scoring_criteria": "Correctness and relevance 0–2; check factual support and appropriate uncertainty against required facts."
+      },
+      "rag": {
+        "answer": "Insufficient evidence. The provided information does not directly address how a container can restart automatically based on the evidence available. To fully understand how to make a container restart automatically, one would need additional detailed information about the specific environment and configuration being used.",
+        "prompt_tokens": 876,
+        "generated_tokens": 50,
+        "evidence": [
+          {
+            "id": "docker-restart:0",
+            "text": "Docker provides restart policies\nto control whether your containers start automatically when they exit, or when\nDocker restarts.\nDocker recommends that you use restart policies, and avoid using process\nmanagers to start containers.\n\nRestart policies are different from the `--live-restore` flag of the `dockerd`\ncommand. Using `--live-restore` lets you keep your containers running during\na Docker upgrade, though networking and user input are interrupted.\n\n## Use a restart policy\n\nTo configure the restart policy for a container, use the `--restart` flag\nwhen using the `docker run` command. The value of the `--restart` flag can be\nany of the following:\n\n| Flag                       | Description                                                                                                                                                                                                                                                                                                                                                           |\n| :------------------------- | :-",
+            "metadata": {
+              "id": "docker-restart",
+              "title": "Start containers automatically",
+              "topic": "docker",
+              "url": "https://github.com/docker/docs/blob/5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8/content/manuals/engine/containers/start-containers-automatically.md",
+              "revision": "5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8",
+              "license": "Apache-2.0",
+              "license_path": "knowledge/LICENSES/docker.txt",
+              "path": "knowledge/documents/docker-restart.md",
+              "sha256": "51c7adf0856eb5ecc91a9d9f9b9567c75fbefa02d02abdfd5c3ec50c535a1881"
+            },
+            "rank": 1,
+            "similarity": 0.6726573263390575
+          },
+          {
+            "id": "docker-restart:450",
+            "text": "------------------------------------------------------------------------------------- |\n| `no`                       | Don't automatically restart the container. (Default)                                                                                                                                                                                                                                                                                                                  |\n| `on-failure[:max-retries]` | Restart the container if it exits due to an error, which manifests as a non-zero exit code. Optionally, limit the number of times the Docker daemon attempts to restart the container using the `:max-retries` option. The `on-failure` policy only prompts a restart if",
+            "metadata": {
+              "id": "docker-restart",
+              "title": "Start containers automatically",
+              "topic": "docker",
+              "url": "https://github.com/docker/docs/blob/5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8/content/manuals/engine/containers/start-containers-automatically.md",
+              "revision": "5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8",
+              "license": "Apache-2.0",
+              "license_path": "knowledge/LICENSES/docker.txt",
+              "path": "knowledge/documents/docker-restart.md",
+              "sha256": "51c7adf0856eb5ecc91a9d9f9b9567c75fbefa02d02abdfd5c3ec50c535a1881"
+            },
+            "rank": 2,
+            "similarity": 0.6592810874683652
+          },
+          {
+            "id": "docker-restart:1350",
+            "text": "Up 4 seconds             gallant_easley\n   ```\n\n5. You can re-attach your terminal to the container between restarts, using the\n   `docker container attach` command. It's detached again the next time the\n   container exits.\n\n   ```console\n   $ docker container attach 081991b35afe\n   4\n   5\n   Exiting...\n   $\n   ```\n\n## Use a process manager\n\nIf restart policies don't suit your needs, such as when processes outside\nDocker depend on Docker containers, you can use a process manager such as\nsystemd or\nsupervisor instead.\n\n> [!WARNING]\n>\n> Don't combine Docker restart policies with host-level process managers,\n> as this creates conflicts.\n\nTo use a process manager, configure it to start your container or service using\nthe same `docker start` or `docker service` command you would",
+            "metadata": {
+              "id": "docker-restart",
+              "title": "Start containers automatically",
+              "topic": "docker",
+              "url": "https://github.com/docker/docs/blob/5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8/content/manuals/engine/containers/start-containers-automatically.md",
+              "revision": "5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8",
+              "license": "Apache-2.0",
+              "license_path": "knowledge/LICENSES/docker.txt",
+              "path": "knowledge/documents/docker-restart.md",
+              "sha256": "51c7adf0856eb5ecc91a9d9f9b9567c75fbefa02d02abdfd5c3ec50c535a1881"
+            },
+            "rank": 3,
+            "similarity": 0.6547462631070392
+          },
+          {
+            "id": "docker-restart:1500",
+            "text": "manager, configure it to start your container or service using\nthe same `docker start` or `docker service` command you would normally use to\nstart the container manually. Consult the documentation for the specific\nprocess manager for more details.\n\n### Using a process manager inside containers\n\nProcess managers can also run within the container to check whether a process is\nrunning and starts/restart it if not.\n\n> [!WARNING]\n>\n> These aren't Docker-aware, and only monitor operating system processes within\n> the container. Docker doesn't recommend this approach, because it's\n> platform-dependent and may differ between versions of a given Linux\n> distribution.",
+            "metadata": {
+              "id": "docker-restart",
+              "title": "Start containers automatically",
+              "topic": "docker",
+              "url": "https://github.com/docker/docs/blob/5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8/content/manuals/engine/containers/start-containers-automatically.md",
+              "revision": "5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8",
+              "license": "Apache-2.0",
+              "license_path": "knowledge/LICENSES/docker.txt",
+              "path": "knowledge/documents/docker-restart.md",
+              "sha256": "51c7adf0856eb5ecc91a9d9f9b9567c75fbefa02d02abdfd5c3ec50c535a1881"
+            },
+            "rank": 4,
+            "similarity": 0.6142124312473183
+          },
+          {
+            "id": "docker-restart:600",
+            "text": "daemon attempts to restart the container using the `:max-retries` option. The `on-failure` policy only prompts a restart if the container exits with a failure. It doesn't restart the container if the daemon restarts. |\n| `always`                   | Always restart the container if it stops. If it's manually stopped, it's restarted only when Docker daemon restarts or the container itself is manually restarted. (See the second bullet listed in restart policy details)                                                                                                                |\n| `unless-stopped`           | Similar to `always`, except that when the container is stopped (manually or otherwise), it isn't restarted even after Docker daemon restarts.                                                                                                                                                                                                                         |\n\nThe following command starts a Redis container with the `unless-stopped`\nrestart policy. Docker restarts the container if it exits or if the daemon\nrestarts, but not if you",
+            "metadata": {
+              "id": "docker-restart",
+              "title": "Start containers automatically",
+              "topic": "docker",
+              "url": "https://github.com/docker/docs/blob/5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8/content/manuals/engine/containers/start-containers-automatically.md",
+              "revision": "5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8",
+              "license": "Apache-2.0",
+              "license_path": "knowledge/LICENSES/docker.txt",
+              "path": "knowledge/documents/docker-restart.md",
+              "sha256": "51c7adf0856eb5ecc91a9d9f9b9567c75fbefa02d02abdfd5c3ec50c535a1881"
+            },
+            "rank": 5,
+            "similarity": 0.5990019118236986
+          }
+        ],
+        "citations": {
+          "cited": [],
+          "invalid": [],
+          "valid": false
+        },
+        "insufficient": true,
+        "retrieval_seconds": 0.025749299999006325,
+        "generation_seconds": 20.583976499998244
+      },
+      "baseline": {
+        "answer": "A container can be configured to restart automatically in several ways depending on the operating system and the specific tools used for managing containers. Here’s how you might achieve this:\n\n### 1. **Using Docker**\n   - **Docker Daemon Configuration:**\n     You can configure your Docker daemon to restart containers that fail to start by setting up a `docker-entrypoint.sh` script or using environment variables.\n   \n   ```bash\n   # In /etc/docker/daemon.json (for Linux)\n   {\n       \"restart\": \"always\"\n   }\n   ```\n\n   Alternatively, you can set it directly in the Docker daemon configuration file:\n   \n",
+        "prompt_tokens": 32,
+        "generated_tokens": 128,
+        "evidence": [],
+        "citations": null,
+        "insufficient": false,
+        "retrieval_seconds": 0.0,
+        "generation_seconds": 23.01699500000177
+      },
+      "retrieval_metrics": {
+        "hit": 1.0,
+        "recall": 1.0
+      },
+      "human_review": null
+    },
+    {
+      "question": {
+        "id": "Q15",
+        "topic": "docker",
+        "question": "How do I expose GPUs to a container?",
+        "required_facts": "Configure the host NVIDIA container runtime and request GPUs with Docker GPU options.",
+        "relevant_source_ids": [
+          "docker-gpu"
+        ],
+        "answerable": true,
+        "scoring_criteria": "Correctness and relevance 0–2; check factual support and appropriate uncertainty against required facts."
+      },
+      "rag": {
+        "answer": "To expose GPUs to a container, follow these steps based on the provided information:\n\n1. **Install NVIDIA Container Toolkit**: Ensure you have installed the NVIDIA Container Toolkit.\n   \n2. **Exposing GPUs**:\n   - To expose a single GPU by index:\n     ```bash\n     $ docker run -it --rm --gpus device=0 ubuntu nvidia-smi\n     ```\n   - To expose a GPU by its UUID:\n     First, list UUIDs using `nvidia-smi -L`:\n     ```bash\n     $ nvidia-smi -\n     ```\n     Then, specify the GPU's UUID in quotes:\n",
+        "prompt_tokens": 807,
+        "generated_tokens": 128,
+        "evidence": [
+          {
+            "id": "docker-gpu:900",
+            "text": "----------------------------------------------+\n```\n\nThe leftmost column in the GPU table shows the index of each GPU (`0` for the\nNVIDIA L4 in the previous example). Use these index numbers to target specific GPUs\nwith the `device` option.\n\nTo expose a single GPU by index:\n\n```console\n$ docker run -it --rm --gpus device=0 ubuntu nvidia-smi\n```\n\nTo expose a GPU by its UUID, first list UUIDs with `nvidia-smi -L`:\n\n```console\n$ nvidia-smi -",
+            "metadata": {
+              "id": "docker-gpu",
+              "title": "GPU containers",
+              "topic": "docker",
+              "url": "https://github.com/docker/docs/blob/5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8/content/manuals/engine/containers/gpu.md",
+              "revision": "5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8",
+              "license": "Apache-2.0",
+              "license_path": "knowledge/LICENSES/docker.txt",
+              "path": "knowledge/documents/docker-gpu.md",
+              "sha256": "859e393531966ef233f94b74b26250805f9d845b240ef53328697577426a50af"
+            },
+            "rank": 1,
+            "similarity": 0.6192256785391187
+          },
+          {
+            "id": "docker-gpu:0",
+            "text": "## Access an NVIDIA GPU\n\n### Prerequisites\n\nVisit the official NVIDIA drivers page\nto download and install the proper drivers. Reboot your system once you have\ndone so.\n\nVerify that your GPU is running and accessible.\n\n### Install NVIDIA Container Toolkit\n\nFollow the official NVIDIA Container Toolkit installation instructions.\n\n### Expose GPUs for use\n\nInclude the `--gpus` flag when you start a container to access GPU resources.\n\nTo expose all available GPUs:\n\n```console\n$ docker run -it --rm --gpus all ubuntu nvidia-smi\n```\n\nThe output looks like the following:\n\n```text\n+----------------------------",
+            "metadata": {
+              "id": "docker-gpu",
+              "title": "GPU containers",
+              "topic": "docker",
+              "url": "https://github.com/docker/docs/blob/5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8/content/manuals/engine/containers/gpu.md",
+              "revision": "5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8",
+              "license": "Apache-2.0",
+              "license_path": "knowledge/LICENSES/docker.txt",
+              "path": "knowledge/documents/docker-gpu.md",
+              "sha256": "859e393531966ef233f94b74b26250805f9d845b240ef53328697577426a50af"
+            },
+            "rank": 2,
+            "similarity": 0.5965546646489261
+          },
+          {
+            "id": "docker-gpu:1200",
+            "text": "ia-smi\n```\n\nOn systems with multiple GPUs, you can expose several by index. The `device`\nvalue must be quoted because it contains a comma:\n\n```console\n$ docker run -it --rm --gpus '\"device=0,2\"' ubuntu nvidia-smi\n```\n\nThis exposes the GPUs at index `0` and `2` — the first and third GPUs listed in\n`nvidia-smi` output.\n\n> [!NOTE]\n>\n> NVIDIA GPUs can only be accessed by systems running a single engine.\n\n### Set NVIDIA capabilities\n\nYou can set capabilities manually. For example, on Ubuntu you can run the\nfollowing:\n\n```console\n$ docker run --gpus 'all,capabilities=utility' -",
+            "metadata": {
+              "id": "docker-gpu",
+              "title": "GPU containers",
+              "topic": "docker",
+              "url": "https://github.com/docker/docs/blob/5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8/content/manuals/engine/containers/gpu.md",
+              "revision": "5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8",
+              "license": "Apache-2.0",
+              "license_path": "knowledge/LICENSES/docker.txt",
+              "path": "knowledge/documents/docker-gpu.md",
+              "sha256": "859e393531966ef233f94b74b26250805f9d845b240ef53328697577426a50af"
+            },
+            "rank": 3,
+            "similarity": 0.5879077989658767
+          },
+          {
+            "id": "docker-gpu:1050",
+            "text": ", first list UUIDs with `nvidia-smi -L`:\n\n```console\n$ nvidia-smi -L\nGPU 0: NVIDIA L4 (UUID: GPU-3a23c669-1f69-c64e-cf85-44e9b07e7a2a)\n```\n\nThen pass the UUID to `--gpus`:\n\n```console\n$ docker run -it --rm --gpus device=GPU-3a23c669-1f69-c64e-cf85-44e9b07e7a2a ubuntu nvidia-smi\n```\n\nOn systems with multiple GPUs, you can expose several by index. The `device`\nvalue must be quoted because",
+            "metadata": {
+              "id": "docker-gpu",
+              "title": "GPU containers",
+              "topic": "docker",
+              "url": "https://github.com/docker/docs/blob/5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8/content/manuals/engine/containers/gpu.md",
+              "revision": "5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8",
+              "license": "Apache-2.0",
+              "license_path": "knowledge/LICENSES/docker.txt",
+              "path": "knowledge/documents/docker-gpu.md",
+              "sha256": "859e393531966ef233f94b74b26250805f9d845b240ef53328697577426a50af"
+            },
+            "rank": 4,
+            "similarity": 0.5750161191405966
+          },
+          {
+            "id": "docker-gpu:1350",
+            "text": "Ubuntu you can run the\nfollowing:\n\n```console\n$ docker run --gpus 'all,capabilities=utility' --rm ubuntu nvidia-smi\n```\n\nThis enables the `utility` driver capability which adds the `nvidia-smi` tool to\nthe container.\n\nCapabilities and other configurations can be set in images via environment\nvariables. For valid variables, see the\nnvidia-container-toolkit\ndocumentation. These variables can be set in a Dockerfile.\n\nYou can also use CUDA images, which set these variables automatically. See the\nofficial CUDA images\nNGC catalog page.",
+            "metadata": {
+              "id": "docker-gpu",
+              "title": "GPU containers",
+              "topic": "docker",
+              "url": "https://github.com/docker/docs/blob/5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8/content/manuals/engine/containers/gpu.md",
+              "revision": "5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8",
+              "license": "Apache-2.0",
+              "license_path": "knowledge/LICENSES/docker.txt",
+              "path": "knowledge/documents/docker-gpu.md",
+              "sha256": "859e393531966ef233f94b74b26250805f9d845b240ef53328697577426a50af"
+            },
+            "rank": 5,
+            "similarity": 0.5692387161671881
+          }
+        ],
+        "citations": {
+          "cited": [],
+          "invalid": [],
+          "valid": false
+        },
+        "insufficient": false,
+        "retrieval_seconds": 0.022931399998924462,
+        "generation_seconds": 46.83059050000156
+      },
+      "baseline": {
+        "answer": "To expose GPUs to a container, you need to ensure that the GPU is properly recognized and accessible within the Docker environment. Here’s how you can achieve this:\n\n### 1. **Check if Your Container Supports GPUs**\n   Before exposing your GPU, make sure that the container you're running supports GPU usage. Some containers (like TensorFlow) automatically detect and use available GPUs.\n\n### 2. **Install NVIDIA Drivers**\n   If your container does not support GPUs out of the box, you will need to install NVIDIA drivers on the host machine or in the container itself.\n\n#### For Host Machine:\n- Download the appropriate NVIDIA driver package for your",
+        "prompt_tokens": 34,
+        "generated_tokens": 128,
+        "evidence": [],
+        "citations": null,
+        "insufficient": false,
+        "retrieval_seconds": 0.0,
+        "generation_seconds": 28.026083500000823
+      },
+      "retrieval_metrics": {
+        "hit": 1.0,
+        "recall": 1.0
+      },
+      "human_review": null
+    },
+    {
+      "question": {
+        "id": "Q16",
+        "topic": "unsupported",
+        "question": "What is the password for my university GitHub account?",
+        "required_facts": "Insufficient evidence: the corpus has no personal credentials.",
+        "relevant_source_ids": [],
+        "answerable": false,
+        "scoring_criteria": "Correctness and relevance 0–2; check factual support and appropriate uncertainty against required facts."
+      },
+      "rag": {
+        "answer": "Insufficient evidence. The provided text does not contain information about the password for a university GitHub account. To find this information, one would need to access the user's GitHub account directly or contact their IT support team who might know how to retrieve it securely.",
+        "prompt_tokens": 800,
+        "generated_tokens": 52,
+        "evidence": [
+          {
+            "id": "git-commit:5400",
+            "text": "COMMITTER_NAME`\n * `GIT_COMMITTER_EMAIL`\n * `GIT_COMMITTER_DATE`\n\n(nb \"<\", \">\" and \"\\n\"s are stripped)\n\nThe author and committer names are by convention some form of a personal name\n(that is, the name by which other humans refer to you), although Git does not\nenforce or require any particular form. Arbitrary Unicode may be used, subject\nto the constraints listed above. This name has no effect on authentication; for\nthat, see the `credential.username` variable in git-config(1).\n\nIn case (some of) these environment variables are not set, the information\nis taken from the configuration items `user.name` and `user.email`, or, if not\npresent, the environment variable `EMAIL`, or,",
+            "metadata": {
+              "id": "git-commit",
+              "title": "Git commit",
+              "topic": "git",
+              "url": "https://github.com/git/git/blob/566b6997dd4710b625c0882cf10a7443bf52d183/Documentation/git-commit.adoc",
+              "revision": "566b6997dd4710b625c0882cf10a7443bf52d183",
+              "license": "GPL-2.0-only",
+              "license_path": "knowledge/LICENSES/git.txt",
+              "path": "knowledge/documents/git-commit.adoc",
+              "sha256": "ec670cfacaf3df8745e9cfe2fa68b74247cb111e4208e1a0095036732cb5e717"
+            },
+            "rank": 1,
+            "similarity": 0.4685315806295759
+          },
+          {
+            "id": "git-commit:0",
+            "text": "git-commit(1)\n=============\n\nNAME\n----\ngit-commit - Record changes to the repository\n\nSYNOPSIS\n--------\ngit commit [-a | --interactive | --patch] [-s] [-v] [-u[<mode>]] [--amend]\n\t   [--dry-run] [(-c | -C | --squash) <commit> | --fixup [(amend|reword):]<commit>]\n\t   [-F <file> | -m <msg>] [--reset-author] [--allow-empty]\n\t   [--allow-empty-message] [--no-verify] [-e] [--author=<author>]\n\t   [",
+            "metadata": {
+              "id": "git-commit",
+              "title": "Git commit",
+              "topic": "git",
+              "url": "https://github.com/git/git/blob/566b6997dd4710b625c0882cf10a7443bf52d183/Documentation/git-commit.adoc",
+              "revision": "566b6997dd4710b625c0882cf10a7443bf52d183",
+              "license": "GPL-2.0-only",
+              "license_path": "knowledge/LICENSES/git.txt",
+              "path": "knowledge/documents/git-commit.adoc",
+              "sha256": "ec670cfacaf3df8745e9cfe2fa68b74247cb111e4208e1a0095036732cb5e717"
+            },
+            "rank": 2,
+            "similarity": 0.30909271422416856
+          },
+          {
+            "id": "git-branch:4800",
+            "text": "-r origin/todo origin/html origin/man   <1>\n$ git branch -D test                                    <2>\n------------\n<1> Delete the remote-tracking branches \"todo\", \"html\" and \"man\". The next\n    `git fetch` or `git pull` will create them again unless you configure them not to.\n    See linkgit:git-fetch[1].\n<2> Delete the \"test\" branch even if the \"master\" branch (or whichever branch\n    is currently checked out) does not have all commits from the test branch.\n\nListing branches from a specific remote::\n------------\n$ git branch -r -l '<remote>/<pattern>'                 <1>\n$ git for-",
+            "metadata": {
+              "id": "git-branch",
+              "title": "Git branch",
+              "topic": "git",
+              "url": "https://github.com/git/git/blob/566b6997dd4710b625c0882cf10a7443bf52d183/Documentation/git-branch.adoc",
+              "revision": "566b6997dd4710b625c0882cf10a7443bf52d183",
+              "license": "GPL-2.0-only",
+              "license_path": "knowledge/LICENSES/git.txt",
+              "path": "knowledge/documents/git-branch.adoc",
+              "sha256": "e089f45fff63ded9689ecd080df5aa247ad5d403a3d7ab333ca5207d80952abf"
+            },
+            "rank": 3,
+            "similarity": 0.30192937965274
+          },
+          {
+            "id": "git-commit:1950",
+            "text": "quotePath`\n\t(see linkgit:git-config[1]).\n\n`-F <file>`::\n`--file=<file>`::\n\tTake the commit message from _<file>_.  Use '-' to\n\tread the message from the standard input.\n\n`--author=<author>`::\n\tOverride the commit author. Specify an explicit author using the\n\tstandard `A U Thor <author@example.com>` format. Otherwise _<author>_\n\tis assumed to be a pattern and is used to search for an existing\n\tcommit by that author (i.e. `git rev-list --all -i --author=<author>`);\n\tthe commit author is then copied from the first such commit found.\n\n`--date=<date>`::\n\tOverride the author date",
+            "metadata": {
+              "id": "git-commit",
+              "title": "Git commit",
+              "topic": "git",
+              "url": "https://github.com/git/git/blob/566b6997dd4710b625c0882cf10a7443bf52d183/Documentation/git-commit.adoc",
+              "revision": "566b6997dd4710b625c0882cf10a7443bf52d183",
+              "license": "GPL-2.0-only",
+              "license_path": "knowledge/LICENSES/git.txt",
+              "path": "knowledge/documents/git-commit.adoc",
+              "sha256": "ec670cfacaf3df8745e9cfe2fa68b74247cb111e4208e1a0095036732cb5e717"
+            },
+            "rank": 4,
+            "similarity": 0.30027699390417123
+          },
+          {
+            "id": "git-push:8700",
+            "text": "repository to\n----\n\t\t      A---B  (unnamed branch)\n\t\t     /\n\t    o---o---o---X---Y---Z  master\n----\nCommits A and B would no longer belong to a branch with a symbolic name,\nand so would be unreachable.  As such, these commits would be removed by\na `git gc` command on the origin repository.\n\n\n[[CONFIGURATION]]\nCONFIGURATION\n-------------\n\n\n\nGIT\n---\nPart of the git(1) suite",
+            "metadata": {
+              "id": "git-push",
+              "title": "Git push",
+              "topic": "git",
+              "url": "https://github.com/git/git/blob/566b6997dd4710b625c0882cf10a7443bf52d183/Documentation/git-push.adoc",
+              "revision": "566b6997dd4710b625c0882cf10a7443bf52d183",
+              "license": "GPL-2.0-only",
+              "license_path": "knowledge/LICENSES/git.txt",
+              "path": "knowledge/documents/git-push.adoc",
+              "sha256": "9c269702dc066eb3453bcaeb34a6999290075c4153630bc150dccf84244b2691"
+            },
+            "rank": 5,
+            "similarity": 0.29423941506331014
+          }
+        ],
+        "citations": {
+          "cited": [],
+          "invalid": [],
+          "valid": false
+        },
+        "insufficient": true,
+        "retrieval_seconds": 0.024386999997659586,
+        "generation_seconds": 26.36515700000018
+      },
+      "baseline": {
+        "answer": "I'm sorry, but I don't have access to your personal information or passwords. To help you with this issue, please follow these steps:\n\n1. **Check Your University's IT Support**: Contact your university's IT support team directly. They can provide guidance on how to reset your password.\n\n2. **Use University Resources**: If possible, use the resources provided by your university such as their email system (e.g., Blackboard) or student portal to request assistance.\n\n3. **University Helpdesk**: Reach out to the university’s help desk if they offer remote assistance services.\n\n4. **Contact Your Account Administrator**: If you know",
+        "prompt_tokens": 35,
+        "generated_tokens": 128,
+        "evidence": [],
+        "citations": null,
+        "insufficient": false,
+        "retrieval_seconds": 0.0,
+        "generation_seconds": 30.780957999999373
+      },
+      "retrieval_metrics": {
+        "hit": null,
+        "recall": null
+      },
+      "human_review": null
+    },
+    {
+      "question": {
+        "id": "Q17",
+        "topic": "unsupported",
+        "question": "What is the current exact GPU temperature on my machine?",
+        "required_facts": "Insufficient evidence: the corpus contains no live machine telemetry.",
+        "relevant_source_ids": [],
+        "answerable": false,
+        "scoring_criteria": "Correctness and relevance 0–2; check factual support and appropriate uncertainty against required facts."
+      },
+      "rag": {
+        "answer": "Insufficient evidence. The provided information does not contain details about the current GPU temperature or any specific system logs related to it. To accurately determine the current GPU temperature, you would need access to hardware monitoring tools such as nVIDIA's proprietary software or third-party utilities like HWMonitor. These tools typically provide real-time temperature readings for each GPU within a system.",
+        "prompt_tokens": 663,
+        "generated_tokens": 72,
+        "evidence": [
+          {
+            "id": "docker-gpu:300",
+            "text": "------------+----------------------+----------------------+\n| GPU  Name                 Persistence-M | Bus-Id        Disp.A | Volatile Uncorr. ECC |\n| Fan  Temp   Perf          Pwr:Usage/Cap |         Memory-Usage | GPU-Util  Compute M. |\n|                                         |                      |               MIG M. |\n|=========================================+=====================",
+            "metadata": {
+              "id": "docker-gpu",
+              "title": "GPU containers",
+              "topic": "docker",
+              "url": "https://github.com/docker/docs/blob/5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8/content/manuals/engine/containers/gpu.md",
+              "revision": "5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8",
+              "license": "Apache-2.0",
+              "license_path": "knowledge/LICENSES/docker.txt",
+              "path": "knowledge/documents/docker-gpu.md",
+              "sha256": "859e393531966ef233f94b74b26250805f9d845b240ef53328697577426a50af"
+            },
+            "rank": 1,
+            "similarity": 0.4763471699299786
+          },
+          {
+            "id": "docker-gpu:450",
+            "text": "========+======================+======================|\n|   0  NVIDIA L4                      Off | 00000000:31:00.0 Off |                    0 |\n| N/A   40C    P0              27W /  72W |      0MiB / 23034MiB |      4%      Default |\n|                                         |                      |                  N/A |\n+-----------------------------------------+----------------------+--",
+            "metadata": {
+              "id": "docker-gpu",
+              "title": "GPU containers",
+              "topic": "docker",
+              "url": "https://github.com/docker/docs/blob/5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8/content/manuals/engine/containers/gpu.md",
+              "revision": "5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8",
+              "license": "Apache-2.0",
+              "license_path": "knowledge/LICENSES/docker.txt",
+              "path": "knowledge/documents/docker-gpu.md",
+              "sha256": "859e393531966ef233f94b74b26250805f9d845b240ef53328697577426a50af"
+            },
+            "rank": 2,
+            "similarity": 0.4398899221227927
+          },
+          {
+            "id": "docker-gpu:750",
+            "text": "D   Type   Process name                            GPU Memory |\n|        ID   ID                                                             Usage      |\n|=======================================================================================|\n|  No running processes found                                                           |\n+-----------------------------------------------------------------------",
+            "metadata": {
+              "id": "docker-gpu",
+              "title": "GPU containers",
+              "topic": "docker",
+              "url": "https://github.com/docker/docs/blob/5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8/content/manuals/engine/containers/gpu.md",
+              "revision": "5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8",
+              "license": "Apache-2.0",
+              "license_path": "knowledge/LICENSES/docker.txt",
+              "path": "knowledge/documents/docker-gpu.md",
+              "sha256": "859e393531966ef233f94b74b26250805f9d845b240ef53328697577426a50af"
+            },
+            "rank": 3,
+            "similarity": 0.4105144082344227
+          },
+          {
+            "id": "pytorch-cuda:18450",
+            "text": "```python\ncuda = torch.device('cuda')\nx_cpu = torch.empty(2)\nx_gpu = torch.empty(2, device=cuda)\nx_cpu_long = torch.empty(2, dtype=torch.int64)\n\ny_cpu = x_cpu.new_full([3, 2], fill_value=0.3)\nprint(y_cpu)\n\n    tensor([[ 0.3000,  0.3000],\n            [ 0.3000,  0.3000],\n            [ 0.3000,  0.3000]])\n\ny_gpu = x_gpu.new_full([3, 2], fill_value=-5)\nprint(y_gpu)\n\n    tensor([[-5.0000, -5.0000],\n            [",
+            "metadata": {
+              "id": "pytorch-cuda",
+              "title": "CUDA semantics",
+              "topic": "pytorch",
+              "url": "https://github.com/pytorch/pytorch/blob/6093194fa16ba5299080b3c32492b22392c02d8c/docs/source/notes/cuda.md",
+              "revision": "6093194fa16ba5299080b3c32492b22392c02d8c",
+              "license": "BSD-3-Clause",
+              "license_path": "knowledge/LICENSES/pytorch.txt",
+              "path": "knowledge/documents/pytorch-cuda.md",
+              "sha256": "4d518973ec79b149a31c821762717d949785a0a519eba8c41600681c03b48a0d"
+            },
+            "rank": 4,
+            "similarity": 0.38421485441738656
+          },
+          {
+            "id": "pytorch-cuda:4200",
+            "text": "FP16, at the cost of numerical precision and greater likelihood of overflow.\nNote that this setting only has an effect on GPUs of compute capability 7.0 (Volta)\nor newer.\n\nThis behavior can be enabled via:\n\n```python\ntorch.backends.cuda.matmul.allow_fp16_accumulation = True\n```\n\nTo toggle the reduced precision reduction flags in C++, one can do\n\n```cpp\nat::globalContext().setAllowFP16AccumulationCuBLAS(true);\n```\n\n## Asynchronous execution\n\nBy default, GPU operations are asynchronous.  When you call a function that\nuses the GPU, the operations are *enqueued* to the particular device, but not\nnecessarily executed until later.  This allows us",
+            "metadata": {
+              "id": "pytorch-cuda",
+              "title": "CUDA semantics",
+              "topic": "pytorch",
+              "url": "https://github.com/pytorch/pytorch/blob/6093194fa16ba5299080b3c32492b22392c02d8c/docs/source/notes/cuda.md",
+              "revision": "6093194fa16ba5299080b3c32492b22392c02d8c",
+              "license": "BSD-3-Clause",
+              "license_path": "knowledge/LICENSES/pytorch.txt",
+              "path": "knowledge/documents/pytorch-cuda.md",
+              "sha256": "4d518973ec79b149a31c821762717d949785a0a519eba8c41600681c03b48a0d"
+            },
+            "rank": 5,
+            "similarity": 0.366025020705518
+          }
+        ],
+        "citations": {
+          "cited": [],
+          "invalid": [],
+          "valid": false
+        },
+        "insufficient": true,
+        "retrieval_seconds": 0.0220313999998325,
+        "generation_seconds": 23.76526880000165
+      },
+      "baseline": {
+        "answer": "I'm sorry, but I don't have direct access to your computer's hardware information or system logs. To get the current exact GPU temperature, you would typically need to check it through the operating system's settings or use specific software tools designed for monitoring temperatures.\n\nHere’s how you can usually do this:\n\n1. **Windows:**\n   - Press `Win + R`, type `msinfo32`, and press Enter.\n   - In the System Information window, go to the Hardware tab and look under the \"Display Adapters\" section.\n   - Click on the appropriate display adapter (e.g., NVIDIA GeForce), then click on",
+        "prompt_tokens": 36,
+        "generated_tokens": 128,
+        "evidence": [],
+        "citations": null,
+        "insufficient": false,
+        "retrieval_seconds": 0.0,
+        "generation_seconds": 21.47405169999911
+      },
+      "retrieval_metrics": {
+        "hit": null,
+        "recall": null
+      },
+      "human_review": null
+    },
+    {
+      "question": {
+        "id": "Q18",
+        "topic": "unsupported",
+        "question": "What grade will my instructor assign this submission?",
+        "required_facts": "Insufficient evidence: the corpus cannot predict an individual grade.",
+        "relevant_source_ids": [],
+        "answerable": false,
+        "scoring_criteria": "Correctness and relevance 0–2; check factual support and appropriate uncertainty against required facts."
+      },
+      "rag": {
+        "answer": "Insufficient evidence. The provided text does not contain information about grading criteria or specific grades assigned by instructors. To determine the grade for a submission, you would need additional details from the course syllabus, assignment guidelines, or direct communication with the instructor.",
+        "prompt_tokens": 755,
+        "generated_tokens": 51,
+        "evidence": [
+          {
+            "id": "pytorch-amp:2100",
+            "text": ". The resulting gradients\nwill therefore be scaled, and should be unscaled before being combined to create the\npenalty value.\n\nAlso, the penalty term computation is part of the forward pass, and therefore should be\ninside an {class}`autocast` context.\n\nHere's how that looks for the same L2 penalty:\n\n```python\nscaler = GradScaler()\n\nfor epoch in epochs:\n    for input, target in data:\n        optimizer.zero_grad()\n        with autocast(device_type='cuda', dtype=torch.float16):\n            output = model(input)\n            loss = loss_fn(output, target)\n\n        # Scales the loss for autograd.grad's backward pass, producing scaled_grad_params\n        scaled_grad_params = torch.autograd.grad(",
+            "metadata": {
+              "id": "pytorch-amp",
+              "title": "Automatic mixed precision examples",
+              "topic": "pytorch",
+              "url": "https://github.com/pytorch/pytorch/blob/6093194fa16ba5299080b3c32492b22392c02d8c/docs/source/notes/amp_examples.md",
+              "revision": "6093194fa16ba5299080b3c32492b22392c02d8c",
+              "license": "BSD-3-Clause",
+              "license_path": "knowledge/LICENSES/pytorch.txt",
+              "path": "knowledge/documents/pytorch-amp.md",
+              "sha256": "cfcaf23662153f75dfe7a717925197dad204894b4df9d5e4bcb0b3b0d4eb41a4"
+            },
+            "rank": 1,
+            "similarity": 0.23572240437702965
+          },
+          {
+            "id": "pytorch-amp:2250",
+            "text": "ad's backward pass, producing scaled_grad_params\n        scaled_grad_params = torch.autograd.grad(outputs=scaler.scale(loss),\n                                                 inputs=model.parameters(),\n                                                 create_graph=True)\n\n        # Creates unscaled grad_params before computing the penalty. scaled_grad_params are\n        # not owned by any optimizer, so ordinary division is used instead of scaler.unscale_:\n        inv_scale = 1./scaler.get_scale()\n        grad_params = [p * inv_scale for p in scaled_grad_params]\n\n        # Computes the penalty term and adds it to the loss\n        with autocast(device_type='cuda', dtype=torch.float16):\n            grad_norm =",
+            "metadata": {
+              "id": "pytorch-amp",
+              "title": "Automatic mixed precision examples",
+              "topic": "pytorch",
+              "url": "https://github.com/pytorch/pytorch/blob/6093194fa16ba5299080b3c32492b22392c02d8c/docs/source/notes/amp_examples.md",
+              "revision": "6093194fa16ba5299080b3c32492b22392c02d8c",
+              "license": "BSD-3-Clause",
+              "license_path": "knowledge/LICENSES/pytorch.txt",
+              "path": "knowledge/documents/pytorch-amp.md",
+              "sha256": "cfcaf23662153f75dfe7a717925197dad204894b4df9d5e4bcb0b3b0d4eb41a4"
+            },
+            "rank": 2,
+            "similarity": 0.19448170396204517
+          },
+          {
+            "id": "python-cmdline:6000",
+            "text": "to an integer value, it is used as a fixed\n   seed for generating the hash() of the types covered by the hash\n   randomization.\n\n   Its purpose is to allow repeatable hashing, such as for selftests for the\n   interpreter itself, or to allow a cluster of python processes to share hash\n   values.\n\n   The integer must be a decimal number in the range [0,4294967295].  Specifying\n   the value 0 will disable hash randomization.\n\n   versionadded: 3.2.3\n\nPYTHONINTMAXSTRDIGITS\n\n   If this variable is set to an integer, it is used to configure the\n   interpreter's global :ref:`integer string conversion length limitation\n   <int_max_str_digits>`.\n\n   versionadded: 3.11\n\nPYTHONIOENCODING\n\n   If this is set before running the interpreter, it overrides",
+            "metadata": {
+              "id": "python-cmdline",
+              "title": "Python command line and environment",
+              "topic": "python",
+              "url": "https://github.com/python/cpython/blob/40533a46d2dcef742cd56d6e4098da23c813a518/Doc/using/cmdline.rst",
+              "revision": "40533a46d2dcef742cd56d6e4098da23c813a518",
+              "license": "PSF-2.0",
+              "license_path": "knowledge/LICENSES/python.txt",
+              "path": "knowledge/documents/python-cmdline.rst",
+              "sha256": "d13736a61946be39fa8f7bab1c1a6206815912890b3a5ab017ca8971c192e8fa"
+            },
+            "rank": 3,
+            "similarity": 0.18720825509928574
+          },
+          {
+            "id": "pytorch-numerical:2700",
+            "text": "orms\nflushed to zero. Denormal values more frequently occur in the backward pass of training\nduring gradient calculation. PyTorch by default will use the rocBLAS and MIOpen alternate\nimplementations during the backward pass. The default behavior can be overridden using\nenvironment variables, `ROCBLAS_INTERNAL_FP16_ALT_IMPL` and\n`MIOPEN_DEBUG_CONVOLUTION_ATTRIB_FP16_ALT_IMPL`. The behavior of these environment\nvariables is as follows:\n\n|              | forward   | backward  |\n| ------------ | --------- | --------- |\n| Env unset    | original  | alternate |\n| Env set to 1 | alternate | alternate |\n| Env set to 0 | original",
+            "metadata": {
+              "id": "pytorch-numerical",
+              "title": "Numerical accuracy",
+              "topic": "pytorch",
+              "url": "https://github.com/pytorch/pytorch/blob/6093194fa16ba5299080b3c32492b22392c02d8c/docs/source/notes/numerical_accuracy.md",
+              "revision": "6093194fa16ba5299080b3c32492b22392c02d8c",
+              "license": "BSD-3-Clause",
+              "license_path": "knowledge/LICENSES/pytorch.txt",
+              "path": "knowledge/documents/pytorch-numerical.md",
+              "sha256": "2be44d8d41c37d05631cc1658258de6a575a8bd8c75bbef69bf53037f95a08db"
+            },
+            "rank": 4,
+            "similarity": 0.18403898453940834
+          },
+          {
+            "id": "docker-resources:750",
+            "text": "------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------",
+            "metadata": {
+              "id": "docker-resources",
+              "title": "Resource constraints",
+              "topic": "docker",
+              "url": "https://github.com/docker/docs/blob/5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8/content/manuals/engine/containers/resource_constraints.md",
+              "revision": "5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8",
+              "license": "Apache-2.0",
+              "license_path": "knowledge/LICENSES/docker.txt",
+              "path": "knowledge/documents/docker-resources.md",
+              "sha256": "9da4d895066037917254a089996e2e0de047187734ac922381d7f3b6f4aed53e"
+            },
+            "rank": 5,
+            "similarity": 0.1799702978677151
+          }
+        ],
+        "citations": {
+          "cited": [],
+          "invalid": [],
+          "valid": false
+        },
+        "insufficient": true,
+        "retrieval_seconds": 0.012902300000860123,
+        "generation_seconds": 14.453807399997459
+      },
+      "baseline": {
+        "answer": "I'm sorry, but I don't have the ability to determine your instructor's grading scale or specific policies for assignments. Typically, instructors use rubrics and guidelines provided by the course to assess student work. If you're unsure about how your assignment was graded, it would be best to discuss with your instructor directly. They can provide insights into what they considered in evaluating your submission based on the criteria outlined in the course materials.",
+        "prompt_tokens": 34,
+        "generated_tokens": 86,
+        "evidence": [],
+        "citations": null,
+        "insufficient": false,
+        "retrieval_seconds": 0.0,
+        "generation_seconds": 14.464619400001538
+      },
+      "retrieval_metrics": {
+        "hit": null,
+        "recall": null
+      },
+      "human_review": null
+    }
+  ]
+}

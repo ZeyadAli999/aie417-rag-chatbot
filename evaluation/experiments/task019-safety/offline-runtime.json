@@ -1,0 +1,13 @@
+{
+  "python_external_dns_probe_denied": true,
+  "browser_external_requests_blocked": true,
+  "native_established_tcp_observed": [
+    "127.0.0.1"
+  ],
+  "clean_uvicorn_shutdown": true,
+  "socket_closed_after_shutdown": true,
+  "native_process_stopped": true,
+  "launcher_preflight": "passed",
+  "python_tests": 90,
+  "production_frontend_build": "passed"
+}

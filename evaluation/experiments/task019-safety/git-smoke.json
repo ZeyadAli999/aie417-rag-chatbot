@@ -1,0 +1,8 @@
+{
+  "read_only_status_preserved_staged_entry": true,
+  "read_only_diff_preserved_staged_entry": true,
+  "diff_separated_staged_and_working_edits": true,
+  "quoted_path_unstaged": "notes/today draft.txt",
+  "working_file_sha256_unchanged": true,
+  "post_unstage_status": "M \"notes/today draft.txt\""
+}

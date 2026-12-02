@@ -1,0 +1,1307 @@
+{
+  "label": "TASK-018 supplementary replay of TASK-013 restart chat",
+  "cases": [
+    {
+      "id": "task013-browser-restart-context",
+      "turns": [
+        {
+          "text": "How can I bootstrap pip if it is missing?",
+          "expect": null,
+          "events": [
+            {
+              "event": "accepted",
+              "stage": null,
+              "native_stream": null,
+              "seconds": 0.008617300001787953
+            },
+            {
+              "event": "status",
+              "stage": "routing",
+              "native_stream": null,
+              "seconds": 0.008791000000201166
+            },
+            {
+              "event": "status",
+              "stage": "routing",
+              "native_stream": true,
+              "seconds": 1.4457720999926096
+            },
+            {
+              "event": "status",
+              "stage": "retrieving",
+              "native_stream": null,
+              "seconds": 2.0798237999988487
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "native_stream": null,
+              "seconds": 2.113015599999926
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "native_stream": true,
+              "seconds": 3.309995399991749
+            },
+            {
+              "event": "status",
+              "stage": "verifying",
+              "native_stream": null,
+              "seconds": 6.674978600000031
+            },
+            {
+              "event": "final",
+              "stage": null,
+              "native_stream": null,
+              "seconds": 6.675674199999776
+            }
+          ],
+          "answer": "To bootstrap pip when it is missing, use the `bootstrap` function from the `ensurepip` module. This function installs pip into the current or designated environment. The process does not require internet access, as all necessary components are included internally. The `bootstrap` command can be invoked with options to upgrade, use user schemes, or install alternative names. Evidence: [source:python-ensurepip]",
+          "metadata": {
+            "route": "new",
+            "mode": "rag",
+            "sources": [
+              {
+                "id": "python-ensurepip:300",
+                "text": "the components\n   needed to bootstrap ``pip`` are included as internal parts of the\n   package.\n\n\n   `installing-index`\n      The end user guide for installing Python packages\n\n   `453`: Explicit bootstrapping of pip in Python installations\n      The original rationale and specification for this module.\n\nCommand line interface\n----------------------\n\nensurepip\n\nThe command line interface is invoked using the interpreter's ``-m`` switch.\n\nThe simplest possible invocation is::\n\n    python -m ensurepip\n\nThis invocation will install ``pip`` if it is not already installed,\nbut otherwise does nothing. To ensure the installed version of ``pip``\nis at least as recent as the one available in ``ensurepip``, pass the\n``--upgrade`` option",
+                "metadata": {
+                  "id": "python-ensurepip",
+                  "title": "Bootstrapping pip",
+                  "topic": "python",
+                  "url": "https://github.com/python/cpython/blob/40533a46d2dcef742cd56d6e4098da23c813a518/Doc/library/ensurepip.rst",
+                  "revision": "40533a46d2dcef742cd56d6e4098da23c813a518",
+                  "license": "PSF-2.0",
+                  "license_path": "knowledge/LICENSES/python.txt",
+                  "path": "knowledge/documents/python-ensurepip.rst",
+                  "sha256": "ad15d15f05be21588e9095ea17feb5b81aadd796b8de604c43e03915eaa45e89"
+                },
+                "rank": 1,
+                "similarity": 0.6451038830268501,
+                "rerank_score": 0.6288933143086253
+              },
+              {
+                "id": "python-ensurepip:150",
+                "text": "pping the ``pip``\ninstaller into an existing Python installation or virtual environment. This\nbootstrapping approach reflects the fact that ``pip`` is an independent\nproject with its own release cycle, and the latest available stable version\nis bundled with maintenance and feature releases of the CPython reference\ninterpreter.\n\nIn most cases, end users of Python shouldn't need to invoke this module\ndirectly (as ``pip`` should be bootstrapped by default), but it may be\nneeded if installing ``pip`` was skipped when installing Python (or\nwhen creating a virtual environment) or after explicitly uninstalling\n``pip``.\n\nNote:\n\n   This module *does not* access the internet. All of the components\n   needed to bootstrap ``pip`` are included as internal parts of the\n   package.\n\n\n   `installing-index`\n      The end user guide",
+                "metadata": {
+                  "id": "python-ensurepip",
+                  "title": "Bootstrapping pip",
+                  "topic": "python",
+                  "url": "https://github.com/python/cpython/blob/40533a46d2dcef742cd56d6e4098da23c813a518/Doc/library/ensurepip.rst",
+                  "revision": "40533a46d2dcef742cd56d6e4098da23c813a518",
+                  "license": "PSF-2.0",
+                  "license_path": "knowledge/LICENSES/python.txt",
+                  "path": "knowledge/documents/python-ensurepip.rst",
+                  "sha256": "ad15d15f05be21588e9095ea17feb5b81aadd796b8de604c43e03915eaa45e89"
+                },
+                "rank": 2,
+                "similarity": 0.6252310018866098,
+                "rerank_score": 0.6139886534534451
+              },
+              {
+                "id": "python-ensurepip:750",
+                "text": "will trigger an exception.\n\nModule API\n----------\n\n`ensurepip` exposes two functions for programmatic use:\n\nversion()\n\n   Returns a string specifying the available version of pip that will be\n   installed when bootstrapping an environment.\n\nbootstrap(root=None, upgrade=False, user=False, \\\n                        altinstall=False, default_pip=False, \\\n                        verbosity=0)\n\n   Bootstraps ``pip`` into the current or designated environment.\n\n   *root* specifies an alternative root directory to install relative to.\n   If *root* is ``None``, then installation uses the default install location\n   for the current environment.\n\n   *upgrade* indicates whether or not to upgrade an existing installation\n   of an earlier version of ``pip`` to the available version.\n\n   *user* indicates whether to use the user scheme rather",
+                "metadata": {
+                  "id": "python-ensurepip",
+                  "title": "Bootstrapping pip",
+                  "topic": "python",
+                  "url": "https://github.com/python/cpython/blob/40533a46d2dcef742cd56d6e4098da23c813a518/Doc/library/ensurepip.rst",
+                  "revision": "40533a46d2dcef742cd56d6e4098da23c813a518",
+                  "license": "PSF-2.0",
+                  "license_path": "knowledge/LICENSES/python.txt",
+                  "path": "knowledge/documents/python-ensurepip.rst",
+                  "sha256": "ad15d15f05be21588e9095ea17feb5b81aadd796b8de604c43e03915eaa45e89"
+                },
+                "rank": 3,
+                "similarity": 0.6108673629271676,
+                "rerank_score": 0.6032159242338634
+              },
+              {
+                "id": "python-venv:6300",
+                "text": "bootstrap.pypa.io/ez_setup.py\"\n            self.install_script(context, 'setuptools', url)\n            # clear up the setuptools archive which gets downloaded\n            pred = lambda o: o.startswith('setuptools-') and o.endswith('.tar.gz')\n            files = filter(pred, os.listdir(context.bin_path))\n            for f in files:\n                f = os.path.join(context.bin_path, f)\n                os.unlink(f)\n\n        def install_pip(self, context):\n            \"\"\"\n            Install pip in the virtual environment.\n\n            :param context: The information for the virtual environment\n                            creation request being processed.\n            \"\"\"\n            url = 'https://bootstrap.pypa",
+                "metadata": {
+                  "id": "python-venv",
+                  "title": "Virtual environments",
+                  "topic": "python",
+                  "url": "https://github.com/python/cpython/blob/40533a46d2dcef742cd56d6e4098da23c813a518/Doc/library/venv.rst",
+                  "revision": "40533a46d2dcef742cd56d6e4098da23c813a518",
+                  "license": "PSF-2.0",
+                  "license_path": "knowledge/LICENSES/python.txt",
+                  "path": "knowledge/documents/python-venv.rst",
+                  "sha256": "4b7bd1a665aca29bb883d944bbadf5ffcccfe37cca958184f1d8903a1062bca1"
+                },
+                "rank": 4,
+                "similarity": 0.5503887537436157,
+                "rerank_score": 0.5578569673461995
+              },
+              {
+                "id": "python-ensurepip:900",
+                "text": "upgrade an existing installation\n   of an earlier version of ``pip`` to the available version.\n\n   *user* indicates whether to use the user scheme rather than installing\n   globally.\n\n   By default, the scripts ``pipX`` and ``pipX.Y`` will be installed (where\n   X.Y stands for the current version of Python).\n\n   If *altinstall* is set, then ``pipX`` will *not* be installed.\n\n   If *default_pip* is set, then ``pip`` will be installed in addition to\n   the two regular scripts.\n\n   Setting both *altinstall* and *default_pip* will trigger\n   `ValueError`.\n\n   *verbosity* controls the level of output to `sys.stdout` from the\n   bootstrapping operation.\n\n   Note:\n\n      The bootstrapping process has side effects on both",
+                "metadata": {
+                  "id": "python-ensurepip",
+                  "title": "Bootstrapping pip",
+                  "topic": "python",
+                  "url": "https://github.com/python/cpython/blob/40533a46d2dcef742cd56d6e4098da23c813a518/Doc/library/ensurepip.rst",
+                  "revision": "40533a46d2dcef742cd56d6e4098da23c813a518",
+                  "license": "PSF-2.0",
+                  "license_path": "knowledge/LICENSES/python.txt",
+                  "path": "knowledge/documents/python-ensurepip.rst",
+                  "sha256": "ad15d15f05be21588e9095ea17feb5b81aadd796b8de604c43e03915eaa45e89"
+                },
+                "rank": 5,
+                "similarity": 0.6257333499751682,
+                "rerank_score": 0.5249197795317515
+              }
+            ],
+            "route_method": "qwen-grammar",
+            "timings": {
+              "routing": 2.072273600002518,
+              "recovery": 5.219999002292752e-05,
+              "decision_prompt_processing": 1.364914,
+              "decision_first_native_chunk": 1.4314201999950456,
+              "retrieval": 0.025193499997840263,
+              "prompt_tokens": 706,
+              "generation": 4.548952500001178,
+              "first_native_chunk": 1.1972915999940597,
+              "prompt_processing": 1.161294,
+              "decode": 3.351037,
+              "generated_tokens": 82,
+              "truncated": false,
+              "verification": 0.0003991999983554706,
+              "total": 6.654311999998754
+            },
+            "evaluation_decision_raw": "[\"search\",\"new\",0,\"bootstrap pip missing\",\"any\",\"normal\",\"\"]",
+            "evaluation_decision": {
+              "action": "search",
+              "text": "bootstrap pip missing",
+              "kind": "new",
+              "reference": 0,
+              "shell": "any",
+              "format": "normal",
+              "folder": ""
+            },
+            "evaluation_decision_error": null,
+            "evaluation_context": [
+              {
+                "tokens": [
+                  739
+                ],
+                "window": [],
+                "raw": "[\"search\",\"new\",0,\"bootstrap pip missing\",\"any\",\"normal\",\"\"]",
+                "validation_error": null,
+                "resolution": null
+              }
+            ],
+            "evaluation_recovery": null,
+            "query": "bootstrap pip missing",
+            "evaluation_reference": null,
+            "evaluation_retrieval": {
+              "queries": [
+                "bootstrap pip missing"
+              ],
+              "dense_primary_top5": [
+                {
+                  "id": "python-ensurepip:300",
+                  "similarity": 0.6451038830268501
+                },
+                {
+                  "id": "python-ensurepip:900",
+                  "similarity": 0.6257333499751682
+                },
+                {
+                  "id": "python-ensurepip:150",
+                  "similarity": 0.6252310018866098
+                },
+                {
+                  "id": "python-installing:1050",
+                  "similarity": 0.6141818887420827
+                },
+                {
+                  "id": "python-ensurepip:750",
+                  "similarity": 0.6108673629271676
+                }
+              ],
+              "candidate_count": 25
+            },
+            "evaluation_before_budget": [
+              {
+                "id": "python-ensurepip:300",
+                "text": "the components\n   needed to bootstrap ``pip`` are included as internal parts of the\n   package.\n\n\n   `installing-index`\n      The end user guide for installing Python packages\n\n   `453`: Explicit bootstrapping of pip in Python installations\n      The original rationale and specification for this module.\n\nCommand line interface\n----------------------\n\nensurepip\n\nThe command line interface is invoked using the interpreter's ``-m`` switch.\n\nThe simplest possible invocation is::\n\n    python -m ensurepip\n\nThis invocation will install ``pip`` if it is not already installed,\nbut otherwise does nothing. To ensure the installed version of ``pip``\nis at least as recent as the one available in ``ensurepip``, pass the\n``--upgrade`` option",
+                "metadata": {
+                  "id": "python-ensurepip",
+                  "title": "Bootstrapping pip",
+                  "topic": "python",
+                  "url": "https://github.com/python/cpython/blob/40533a46d2dcef742cd56d6e4098da23c813a518/Doc/library/ensurepip.rst",
+                  "revision": "40533a46d2dcef742cd56d6e4098da23c813a518",
+                  "license": "PSF-2.0",
+                  "license_path": "knowledge/LICENSES/python.txt",
+                  "path": "knowledge/documents/python-ensurepip.rst",
+                  "sha256": "ad15d15f05be21588e9095ea17feb5b81aadd796b8de604c43e03915eaa45e89"
+                },
+                "rank": 1,
+                "similarity": 0.6451038830268501,
+                "rerank_score": 0.6288933143086253
+              },
+              {
+                "id": "python-ensurepip:150",
+                "text": "pping the ``pip``\ninstaller into an existing Python installation or virtual environment. This\nbootstrapping approach reflects the fact that ``pip`` is an independent\nproject with its own release cycle, and the latest available stable version\nis bundled with maintenance and feature releases of the CPython reference\ninterpreter.\n\nIn most cases, end users of Python shouldn't need to invoke this module\ndirectly (as ``pip`` should be bootstrapped by default), but it may be\nneeded if installing ``pip`` was skipped when installing Python (or\nwhen creating a virtual environment) or after explicitly uninstalling\n``pip``.\n\nNote:\n\n   This module *does not* access the internet. All of the components\n   needed to bootstrap ``pip`` are included as internal parts of the\n   package.\n\n\n   `installing-index`\n      The end user guide",
+                "metadata": {
+                  "id": "python-ensurepip",
+                  "title": "Bootstrapping pip",
+                  "topic": "python",
+                  "url": "https://github.com/python/cpython/blob/40533a46d2dcef742cd56d6e4098da23c813a518/Doc/library/ensurepip.rst",
+                  "revision": "40533a46d2dcef742cd56d6e4098da23c813a518",
+                  "license": "PSF-2.0",
+                  "license_path": "knowledge/LICENSES/python.txt",
+                  "path": "knowledge/documents/python-ensurepip.rst",
+                  "sha256": "ad15d15f05be21588e9095ea17feb5b81aadd796b8de604c43e03915eaa45e89"
+                },
+                "rank": 2,
+                "similarity": 0.6252310018866098,
+                "rerank_score": 0.6139886534534451
+              },
+              {
+                "id": "python-ensurepip:750",
+                "text": "will trigger an exception.\n\nModule API\n----------\n\n`ensurepip` exposes two functions for programmatic use:\n\nversion()\n\n   Returns a string specifying the available version of pip that will be\n   installed when bootstrapping an environment.\n\nbootstrap(root=None, upgrade=False, user=False, \\\n                        altinstall=False, default_pip=False, \\\n                        verbosity=0)\n\n   Bootstraps ``pip`` into the current or designated environment.\n\n   *root* specifies an alternative root directory to install relative to.\n   If *root* is ``None``, then installation uses the default install location\n   for the current environment.\n\n   *upgrade* indicates whether or not to upgrade an existing installation\n   of an earlier version of ``pip`` to the available version.\n\n   *user* indicates whether to use the user scheme rather",
+                "metadata": {
+                  "id": "python-ensurepip",
+                  "title": "Bootstrapping pip",
+                  "topic": "python",
+                  "url": "https://github.com/python/cpython/blob/40533a46d2dcef742cd56d6e4098da23c813a518/Doc/library/ensurepip.rst",
+                  "revision": "40533a46d2dcef742cd56d6e4098da23c813a518",
+                  "license": "PSF-2.0",
+                  "license_path": "knowledge/LICENSES/python.txt",
+                  "path": "knowledge/documents/python-ensurepip.rst",
+                  "sha256": "ad15d15f05be21588e9095ea17feb5b81aadd796b8de604c43e03915eaa45e89"
+                },
+                "rank": 3,
+                "similarity": 0.6108673629271676,
+                "rerank_score": 0.6032159242338634
+              },
+              {
+                "id": "python-venv:6300",
+                "text": "bootstrap.pypa.io/ez_setup.py\"\n            self.install_script(context, 'setuptools', url)\n            # clear up the setuptools archive which gets downloaded\n            pred = lambda o: o.startswith('setuptools-') and o.endswith('.tar.gz')\n            files = filter(pred, os.listdir(context.bin_path))\n            for f in files:\n                f = os.path.join(context.bin_path, f)\n                os.unlink(f)\n\n        def install_pip(self, context):\n            \"\"\"\n            Install pip in the virtual environment.\n\n            :param context: The information for the virtual environment\n                            creation request being processed.\n            \"\"\"\n            url = 'https://bootstrap.pypa",
+                "metadata": {
+                  "id": "python-venv",
+                  "title": "Virtual environments",
+                  "topic": "python",
+                  "url": "https://github.com/python/cpython/blob/40533a46d2dcef742cd56d6e4098da23c813a518/Doc/library/venv.rst",
+                  "revision": "40533a46d2dcef742cd56d6e4098da23c813a518",
+                  "license": "PSF-2.0",
+                  "license_path": "knowledge/LICENSES/python.txt",
+                  "path": "knowledge/documents/python-venv.rst",
+                  "sha256": "4b7bd1a665aca29bb883d944bbadf5ffcccfe37cca958184f1d8903a1062bca1"
+                },
+                "rank": 4,
+                "similarity": 0.5503887537436157,
+                "rerank_score": 0.5578569673461995
+              },
+              {
+                "id": "python-ensurepip:900",
+                "text": "upgrade an existing installation\n   of an earlier version of ``pip`` to the available version.\n\n   *user* indicates whether to use the user scheme rather than installing\n   globally.\n\n   By default, the scripts ``pipX`` and ``pipX.Y`` will be installed (where\n   X.Y stands for the current version of Python).\n\n   If *altinstall* is set, then ``pipX`` will *not* be installed.\n\n   If *default_pip* is set, then ``pip`` will be installed in addition to\n   the two regular scripts.\n\n   Setting both *altinstall* and *default_pip* will trigger\n   `ValueError`.\n\n   *verbosity* controls the level of output to `sys.stdout` from the\n   bootstrapping operation.\n\n   Note:\n\n      The bootstrapping process has side effects on both",
+                "metadata": {
+                  "id": "python-ensurepip",
+                  "title": "Bootstrapping pip",
+                  "topic": "python",
+                  "url": "https://github.com/python/cpython/blob/40533a46d2dcef742cd56d6e4098da23c813a518/Doc/library/ensurepip.rst",
+                  "revision": "40533a46d2dcef742cd56d6e4098da23c813a518",
+                  "license": "PSF-2.0",
+                  "license_path": "knowledge/LICENSES/python.txt",
+                  "path": "knowledge/documents/python-ensurepip.rst",
+                  "sha256": "ad15d15f05be21588e9095ea17feb5b81aadd796b8de604c43e03915eaa45e89"
+                },
+                "rank": 5,
+                "similarity": 0.6257333499751682,
+                "rerank_score": 0.5249197795317515
+              }
+            ],
+            "evaluation_answer_budget": {
+              "attempts": [
+                706
+              ],
+              "output_tokens": 192,
+              "latest_clipped": false
+            },
+            "evaluation_prompt_evidence": [
+              {
+                "id": "python-ensurepip:300",
+                "text": "the components\n   needed to bootstrap ``pip`` are included as internal parts of the\n   package.\n\n\n   `installing-index`\n      The end user guide for installing Python packages\n\n   `453`: Explicit bootstrapping of pip in Python installations\n      The original rationale and specification for this module.",
+                "metadata": {
+                  "id": "python-ensurepip",
+                  "title": "Bootstrapping pip",
+                  "topic": "python",
+                  "url": "https://github.com/python/cpython/blob/40533a46d2dcef742cd56d6e4098da23c813a518/Doc/library/ensurepip.rst",
+                  "revision": "40533a46d2dcef742cd56d6e4098da23c813a518",
+                  "license": "PSF-2.0",
+                  "license_path": "knowledge/LICENSES/python.txt",
+                  "path": "knowledge/documents/python-ensurepip.rst",
+                  "sha256": "ad15d15f05be21588e9095ea17feb5b81aadd796b8de604c43e03915eaa45e89"
+                },
+                "rank": 1,
+                "similarity": 0.6451038830268501,
+                "rerank_score": 0.6288933143086253
+              },
+              {
+                "id": "python-ensurepip:150",
+                "text": "pping the ``pip``\ninstaller into an existing Python installation or virtual environment. This\nbootstrapping approach reflects the fact that ``pip`` is an independent\nproject with its own release cycle, and the latest available stable version\nis bundled with maintenance and feature releases of the CPython reference\ninterpreter.\n\nNote:\n\n   This module *does not* access the internet. All of the components\n   needed to bootstrap ``pip`` are included as internal parts of the\n   package.",
+                "metadata": {
+                  "id": "python-ensurepip",
+                  "title": "Bootstrapping pip",
+                  "topic": "python",
+                  "url": "https://github.com/python/cpython/blob/40533a46d2dcef742cd56d6e4098da23c813a518/Doc/library/ensurepip.rst",
+                  "revision": "40533a46d2dcef742cd56d6e4098da23c813a518",
+                  "license": "PSF-2.0",
+                  "license_path": "knowledge/LICENSES/python.txt",
+                  "path": "knowledge/documents/python-ensurepip.rst",
+                  "sha256": "ad15d15f05be21588e9095ea17feb5b81aadd796b8de604c43e03915eaa45e89"
+                },
+                "rank": 2,
+                "similarity": 0.6252310018866098,
+                "rerank_score": 0.6139886534534451
+              },
+              {
+                "id": "python-ensurepip:750",
+                "text": "version()\n\n   Returns a string specifying the available version of pip that will be\n   installed when bootstrapping an environment.\n\nbootstrap(root=None, upgrade=False, user=False, \\\n                        altinstall=False, default_pip=False, \\\n                        verbosity=0)\n\n   Bootstraps ``pip`` into the current or designated environment.",
+                "metadata": {
+                  "id": "python-ensurepip",
+                  "title": "Bootstrapping pip",
+                  "topic": "python",
+                  "url": "https://github.com/python/cpython/blob/40533a46d2dcef742cd56d6e4098da23c813a518/Doc/library/ensurepip.rst",
+                  "revision": "40533a46d2dcef742cd56d6e4098da23c813a518",
+                  "license": "PSF-2.0",
+                  "license_path": "knowledge/LICENSES/python.txt",
+                  "path": "knowledge/documents/python-ensurepip.rst",
+                  "sha256": "ad15d15f05be21588e9095ea17feb5b81aadd796b8de604c43e03915eaa45e89"
+                },
+                "rank": 3,
+                "similarity": 0.6108673629271676,
+                "rerank_score": 0.6032159242338634
+              },
+              {
+                "id": "python-venv:6300",
+                "text": "bootstrap.pypa.io/ez_setup.py\"\n            self.install_script(context, 'setuptools', url)\n            # clear up the setuptools archive which gets downloaded\n            pred = lambda o: o.startswith('setuptools-') and o.endswith('.tar.gz')\n            files = filter(pred, os.listdir(context.bin_path))\n            for f in files:\n                f = os.path.join(context.bin_path, f)\n                os.unlink(f)\n\n        def install_pip(self, context):\n            \"\"\"\n            Install pip in the virtual environment.\n\n            :param context: The information for the virtual environment\n                            creation request being processed.\n            \"\"\"\n            url = 'https://bootstrap.pypa",
+                "metadata": {
+                  "id": "python-venv",
+                  "title": "Virtual environments",
+                  "topic": "python",
+                  "url": "https://github.com/python/cpython/blob/40533a46d2dcef742cd56d6e4098da23c813a518/Doc/library/venv.rst",
+                  "revision": "40533a46d2dcef742cd56d6e4098da23c813a518",
+                  "license": "PSF-2.0",
+                  "license_path": "knowledge/LICENSES/python.txt",
+                  "path": "knowledge/documents/python-venv.rst",
+                  "sha256": "4b7bd1a665aca29bb883d944bbadf5ffcccfe37cca958184f1d8903a1062bca1"
+                },
+                "rank": 4,
+                "similarity": 0.5503887537436157,
+                "rerank_score": 0.5578569673461995
+              },
+              {
+                "id": "python-ensurepip:900",
+                "text": "upgrade an existing installation\n   of an earlier version of ``pip`` to the available version.\n\n   *user* indicates whether to use the user scheme rather than installing\n   globally.\n\n   If *altinstall* is set, then ``pipX`` will *not* be installed.\n\n   If *default_pip* is set, then ``pip`` will be installed in addition to\n   the two regular scripts.\n\n   Setting both *altinstall* and *default_pip* will trigger\n   `ValueError`.",
+                "metadata": {
+                  "id": "python-ensurepip",
+                  "title": "Bootstrapping pip",
+                  "topic": "python",
+                  "url": "https://github.com/python/cpython/blob/40533a46d2dcef742cd56d6e4098da23c813a518/Doc/library/ensurepip.rst",
+                  "revision": "40533a46d2dcef742cd56d6e4098da23c813a518",
+                  "license": "PSF-2.0",
+                  "license_path": "knowledge/LICENSES/python.txt",
+                  "path": "knowledge/documents/python-ensurepip.rst",
+                  "sha256": "ad15d15f05be21588e9095ea17feb5b81aadd796b8de604c43e03915eaa45e89"
+                },
+                "rank": 5,
+                "similarity": 0.6257333499751682,
+                "rerank_score": 0.5249197795317515
+              }
+            ],
+            "citations": {
+              "cited": [
+                "python-ensurepip"
+              ],
+              "invalid": [],
+              "malformed": 0,
+              "syntax_valid": true,
+              "ids_in_context": true,
+              "valid": true
+            },
+            "check": {
+              "version": "capability-and-options-v1",
+              "method": "deterministic",
+              "action": "unchanged",
+              "reason": null,
+              "options": []
+            },
+            "conversation_state": {
+              "topic": "bootstrap pip missing",
+              "goal": "How can I bootstrap pip if it is missing?",
+              "answer_number": null,
+              "pending": "",
+              "shell": "any",
+              "folder": "",
+              "operating_system": "",
+              "preference": "",
+              "failure": "",
+              "command": "",
+              "preferred_name": ""
+            },
+            "advance_anchor": true,
+            "evaluation_raw": "To bootstrap pip when it is missing, use the `bootstrap` function from the `ensurepip` module. This function installs pip into the current or designated environment. The process does not require internet access, as all necessary components are included internally. The `bootstrap` command can be invoked with options to upgrade, use user schemes, or install alternative names. Evidence: [source:python-ensurepip]"
+          }
+        },
+        {
+          "text": "How can I limit a Docker container’s memory?",
+          "expect": null,
+          "events": [
+            {
+              "event": "accepted",
+              "stage": null,
+              "native_stream": null,
+              "seconds": 0.018449800001690164
+            },
+            {
+              "event": "status",
+              "stage": "routing",
+              "native_stream": null,
+              "seconds": 0.018681400004425086
+            },
+            {
+              "event": "status",
+              "stage": "routing",
+              "native_stream": true,
+              "seconds": 1.5002718000032473
+            },
+            {
+              "event": "status",
+              "stage": "retrieving",
+              "native_stream": null,
+              "seconds": 2.192235399998026
+            },
+            {
+              "event": "status",
+              "stage": "verifying",
+              "native_stream": null,
+              "seconds": 2.2445067999942694
+            },
+            {
+              "event": "final",
+              "stage": null,
+              "native_stream": null,
+              "seconds": 2.244977399997879
+            }
+          ],
+          "answer": "By default, a Docker container can use as much memory as the host’s kernel allows. You can set a hard memory limit with `--memory`. [source:docker-resources]",
+          "metadata": {
+            "route": "new",
+            "mode": "rag",
+            "sources": [
+              {
+                "id": "docker-resources:1200",
+                "text": "|\n| `--memory-swappiness`  | By default, the host kernel can swap out a percentage of anonymous pages used by a container. You can set `--memory-swappiness` to a value between 0 and 100, to tune this percentage. See `--memory-swappiness` details.                                                                                                                                       |\n| `--memory-reservation` | Allows you to specify a soft limit smaller than `--memory` which is activated when Docker detects contention or low memory on the host machine. If you use `--memory-reservation`, it must be set lower than `--memory` for it to take precedence. Because it is a soft limit, it doesn't guarantee that the container doesn't exceed the limit.                                                |\n| `--oom-kill-disable`   | By default, if an out-",
+                "metadata": {
+                  "id": "docker-resources",
+                  "title": "Resource constraints",
+                  "topic": "docker",
+                  "url": "https://github.com/docker/docs/blob/5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8/content/manuals/engine/containers/resource_constraints.md",
+                  "revision": "5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8",
+                  "license": "Apache-2.0",
+                  "license_path": "knowledge/LICENSES/docker.txt",
+                  "path": "knowledge/documents/docker-resources.md",
+                  "sha256": "9da4d895066037917254a089996e2e0de047187734ac922381d7f3b6f4aed53e"
+                },
+                "rank": 1,
+                "similarity": 0.74572330121179,
+                "rerank_score": 0.7727776126122791
+              },
+              {
+                "id": "docker-resources:0",
+                "text": "By default, a container has no resource constraints and can use as much of a\ngiven resource as the host's kernel scheduler allows. Docker provides ways\nto control how much memory, or CPU a container can use, setting runtime\nconfiguration flags of the `docker run` command. This section provides details\non when you should set such limits and the possible implications of setting them.\n\nMany of these features require your kernel to support Linux capabilities. To\ncheck for support, you can use the\n`docker info` command. If a capability\nis disabled in your kernel, you may see a warning at the end of the output like\nthe following:\n\n```console\nWARNING: No swap limit support\n```\n\nConsult your operating system's documentation for enabling them. See also the\nDocker Engine troubleshooting guide\nfor more information.\n\n## Memory\n\n## Understand the risks of running out of",
+                "metadata": {
+                  "id": "docker-resources",
+                  "title": "Resource constraints",
+                  "topic": "docker",
+                  "url": "https://github.com/docker/docs/blob/5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8/content/manuals/engine/containers/resource_constraints.md",
+                  "revision": "5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8",
+                  "license": "Apache-2.0",
+                  "license_path": "knowledge/LICENSES/docker.txt",
+                  "path": "knowledge/documents/docker-resources.md",
+                  "sha256": "9da4d895066037917254a089996e2e0de047187734ac922381d7f3b6f4aed53e"
+                },
+                "rank": 2,
+                "similarity": 0.7328689282418528,
+                "rerank_score": 0.723839290657162
+              },
+              {
+                "id": "docker-resources:450",
+                "text": "memory requirements of your application\n  before placing it into production.\n- Ensure that your application runs only on hosts with adequate resources.\n- Limit the amount of memory your container can use, as described below.\n- Be mindful when configuring swap on your Docker hosts. Swap is slower than\n  memory but can provide a buffer against running out of system memory.\n- Consider converting your container to a\n  service, and using service-level constraints\n  and node labels to ensure that the application runs only on hosts with enough\n  memory\n\n### Limit a container's access to memory\n\nDocker can enforce hard or soft memory limits.\n\n- Hard limits let the container use no more than a fixed amount of memory.\n- Soft limits let the container use as much memory as it needs unless certain\n  conditions are met, such as when the kernel detects low memory or contention on\n  the host machine.\n\nSome of these options have different",
+                "metadata": {
+                  "id": "docker-resources",
+                  "title": "Resource constraints",
+                  "topic": "docker",
+                  "url": "https://github.com/docker/docs/blob/5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8/content/manuals/engine/containers/resource_constraints.md",
+                  "revision": "5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8",
+                  "license": "Apache-2.0",
+                  "license_path": "knowledge/LICENSES/docker.txt",
+                  "path": "knowledge/documents/docker-resources.md",
+                  "sha256": "9da4d895066037917254a089996e2e0de047187734ac922381d7f3b6f4aed53e"
+                },
+                "rank": 3,
+                "similarity": 0.7077856848003807,
+                "rerank_score": 0.7232842897243397
+              },
+              {
+                "id": "docker-resources:1350",
+                "text": "the container doesn't exceed the limit.                                                |\n| `--oom-kill-disable`   | By default, if an out-of-memory (OOM) error occurs, the kernel kills processes in a container. To change this behavior, use the `--oom-kill-disable` option. Only disable the OOM killer on containers where you have also set the `-m/--memory` option. If the `-m` flag isn't set, the host can run out of memory and the kernel may need to kill the host system's processes to free memory. |\n\nFor more information about cgroups and memory in general, see the documentation\nfor Memory Resource Controller.\n\n### `--memory-swap` details\n\n`--memory-swap` is a modifier flag that only has meaning if `-",
+                "metadata": {
+                  "id": "docker-resources",
+                  "title": "Resource constraints",
+                  "topic": "docker",
+                  "url": "https://github.com/docker/docs/blob/5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8/content/manuals/engine/containers/resource_constraints.md",
+                  "revision": "5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8",
+                  "license": "Apache-2.0",
+                  "license_path": "knowledge/LICENSES/docker.txt",
+                  "path": "knowledge/documents/docker-resources.md",
+                  "sha256": "9da4d895066037917254a089996e2e0de047187734ac922381d7f3b6f4aed53e"
+                },
+                "rank": 4,
+                "similarity": 0.6848490544402884,
+                "rerank_score": 0.7042091873997567
+              },
+              {
+                "id": "docker-resources:300",
+                "text": "that it's less likely to be killed than other processes\non the system. The OOM priority on containers isn't adjusted. This makes it more\nlikely for an individual container to be killed than for the Docker daemon\nor other system processes to be killed. You shouldn't try to circumvent\nthese safeguards by manually setting `--oom-score-adj` to an extreme negative\nnumber on the daemon or a container, or by setting `--oom-kill-disable` on a\ncontainer.\n\nFor more information about the Linux kernel's OOM management, see\nOut of Memory Management.\n\nYou can mitigate the risk of system instability due to OOME by:\n\n- Perform tests to understand the memory requirements of your application\n  before placing it into production.\n- Ensure that your application runs only on hosts with adequate resources.\n- Limit the amount of memory",
+                "metadata": {
+                  "id": "docker-resources",
+                  "title": "Resource constraints",
+                  "topic": "docker",
+                  "url": "https://github.com/docker/docs/blob/5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8/content/manuals/engine/containers/resource_constraints.md",
+                  "revision": "5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8",
+                  "license": "Apache-2.0",
+                  "license_path": "knowledge/LICENSES/docker.txt",
+                  "path": "knowledge/documents/docker-resources.md",
+                  "sha256": "9da4d895066037917254a089996e2e0de047187734ac922381d7f3b6f4aed53e"
+                },
+                "rank": 5,
+                "similarity": 0.6365857455029393,
+                "rerank_score": 0.6516269036029769
+              }
+            ],
+            "route_method": "qwen-grammar",
+            "timings": {
+              "routing": 2.1762381000007736,
+              "recovery": 0.0001145999995060265,
+              "decision_prompt_processing": 1.414884,
+              "decision_first_native_chunk": 1.4735629999922821,
+              "retrieval": 0.042327100003603846,
+              "generation": 0,
+              "verification": 0.00031289999606087804,
+              "total": 2.2190096999984235
+            },
+            "evaluation_decision_raw": "[\"search\",\"new\",0,\"docker container memory limit\",\"any\",\"normal\",\"\"]",
+            "evaluation_decision": {
+              "action": "search",
+              "text": "docker container memory limit",
+              "kind": "new",
+              "reference": 0,
+              "shell": "any",
+              "format": "normal",
+              "folder": ""
+            },
+            "evaluation_decision_error": null,
+            "evaluation_context": [
+              {
+                "tokens": [
+                  868
+                ],
+                "window": [
+                  274,
+                  275
+                ],
+                "raw": "[\"search\",\"new\",0,\"docker container memory limit\",\"any\",\"normal\",\"\"]",
+                "validation_error": null,
+                "resolution": null
+              }
+            ],
+            "evaluation_recovery": null,
+            "query": "Docker container memory RAM resource constraints hard limit --memory --memory-reservation",
+            "evaluation_reference": null,
+            "evaluation_retrieval": {
+              "queries": [
+                "Docker container memory RAM resource constraints hard limit --memory --memory-reservation",
+                "How can I limit a Docker container’s memory?"
+              ],
+              "dense_primary_top5": [
+                {
+                  "id": "docker-resources:1200",
+                  "similarity": 0.7351934175077226
+                },
+                {
+                  "id": "docker-resources:0",
+                  "similarity": 0.7328689282418528
+                },
+                {
+                  "id": "docker-resources:450",
+                  "similarity": 0.6854213693905723
+                },
+                {
+                  "id": "docker-resources:1350",
+                  "similarity": 0.6654162518437288
+                },
+                {
+                  "id": "docker-resources:1050",
+                  "similarity": 0.6608495709199982
+                }
+              ],
+              "candidate_count": 24
+            },
+            "evaluation_before_budget": [
+              {
+                "id": "docker-resources:1200",
+                "text": "|\n| `--memory-swappiness`  | By default, the host kernel can swap out a percentage of anonymous pages used by a container. You can set `--memory-swappiness` to a value between 0 and 100, to tune this percentage. See `--memory-swappiness` details.                                                                                                                                       |\n| `--memory-reservation` | Allows you to specify a soft limit smaller than `--memory` which is activated when Docker detects contention or low memory on the host machine. If you use `--memory-reservation`, it must be set lower than `--memory` for it to take precedence. Because it is a soft limit, it doesn't guarantee that the container doesn't exceed the limit.                                                |\n| `--oom-kill-disable`   | By default, if an out-",
+                "metadata": {
+                  "id": "docker-resources",
+                  "title": "Resource constraints",
+                  "topic": "docker",
+                  "url": "https://github.com/docker/docs/blob/5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8/content/manuals/engine/containers/resource_constraints.md",
+                  "revision": "5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8",
+                  "license": "Apache-2.0",
+                  "license_path": "knowledge/LICENSES/docker.txt",
+                  "path": "knowledge/documents/docker-resources.md",
+                  "sha256": "9da4d895066037917254a089996e2e0de047187734ac922381d7f3b6f4aed53e"
+                },
+                "rank": 1,
+                "similarity": 0.74572330121179,
+                "rerank_score": 0.7727776126122791
+              },
+              {
+                "id": "docker-resources:0",
+                "text": "By default, a container has no resource constraints and can use as much of a\ngiven resource as the host's kernel scheduler allows. Docker provides ways\nto control how much memory, or CPU a container can use, setting runtime\nconfiguration flags of the `docker run` command. This section provides details\non when you should set such limits and the possible implications of setting them.\n\nMany of these features require your kernel to support Linux capabilities. To\ncheck for support, you can use the\n`docker info` command. If a capability\nis disabled in your kernel, you may see a warning at the end of the output like\nthe following:\n\n```console\nWARNING: No swap limit support\n```\n\nConsult your operating system's documentation for enabling them. See also the\nDocker Engine troubleshooting guide\nfor more information.\n\n## Memory\n\n## Understand the risks of running out of",
+                "metadata": {
+                  "id": "docker-resources",
+                  "title": "Resource constraints",
+                  "topic": "docker",
+                  "url": "https://github.com/docker/docs/blob/5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8/content/manuals/engine/containers/resource_constraints.md",
+                  "revision": "5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8",
+                  "license": "Apache-2.0",
+                  "license_path": "knowledge/LICENSES/docker.txt",
+                  "path": "knowledge/documents/docker-resources.md",
+                  "sha256": "9da4d895066037917254a089996e2e0de047187734ac922381d7f3b6f4aed53e"
+                },
+                "rank": 2,
+                "similarity": 0.7328689282418528,
+                "rerank_score": 0.723839290657162
+              },
+              {
+                "id": "docker-resources:450",
+                "text": "memory requirements of your application\n  before placing it into production.\n- Ensure that your application runs only on hosts with adequate resources.\n- Limit the amount of memory your container can use, as described below.\n- Be mindful when configuring swap on your Docker hosts. Swap is slower than\n  memory but can provide a buffer against running out of system memory.\n- Consider converting your container to a\n  service, and using service-level constraints\n  and node labels to ensure that the application runs only on hosts with enough\n  memory\n\n### Limit a container's access to memory\n\nDocker can enforce hard or soft memory limits.\n\n- Hard limits let the container use no more than a fixed amount of memory.\n- Soft limits let the container use as much memory as it needs unless certain\n  conditions are met, such as when the kernel detects low memory or contention on\n  the host machine.\n\nSome of these options have different",
+                "metadata": {
+                  "id": "docker-resources",
+                  "title": "Resource constraints",
+                  "topic": "docker",
+                  "url": "https://github.com/docker/docs/blob/5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8/content/manuals/engine/containers/resource_constraints.md",
+                  "revision": "5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8",
+                  "license": "Apache-2.0",
+                  "license_path": "knowledge/LICENSES/docker.txt",
+                  "path": "knowledge/documents/docker-resources.md",
+                  "sha256": "9da4d895066037917254a089996e2e0de047187734ac922381d7f3b6f4aed53e"
+                },
+                "rank": 3,
+                "similarity": 0.7077856848003807,
+                "rerank_score": 0.7232842897243397
+              },
+              {
+                "id": "docker-resources:1350",
+                "text": "the container doesn't exceed the limit.                                                |\n| `--oom-kill-disable`   | By default, if an out-of-memory (OOM) error occurs, the kernel kills processes in a container. To change this behavior, use the `--oom-kill-disable` option. Only disable the OOM killer on containers where you have also set the `-m/--memory` option. If the `-m` flag isn't set, the host can run out of memory and the kernel may need to kill the host system's processes to free memory. |\n\nFor more information about cgroups and memory in general, see the documentation\nfor Memory Resource Controller.\n\n### `--memory-swap` details\n\n`--memory-swap` is a modifier flag that only has meaning if `-",
+                "metadata": {
+                  "id": "docker-resources",
+                  "title": "Resource constraints",
+                  "topic": "docker",
+                  "url": "https://github.com/docker/docs/blob/5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8/content/manuals/engine/containers/resource_constraints.md",
+                  "revision": "5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8",
+                  "license": "Apache-2.0",
+                  "license_path": "knowledge/LICENSES/docker.txt",
+                  "path": "knowledge/documents/docker-resources.md",
+                  "sha256": "9da4d895066037917254a089996e2e0de047187734ac922381d7f3b6f4aed53e"
+                },
+                "rank": 4,
+                "similarity": 0.6848490544402884,
+                "rerank_score": 0.7042091873997567
+              },
+              {
+                "id": "docker-resources:300",
+                "text": "that it's less likely to be killed than other processes\non the system. The OOM priority on containers isn't adjusted. This makes it more\nlikely for an individual container to be killed than for the Docker daemon\nor other system processes to be killed. You shouldn't try to circumvent\nthese safeguards by manually setting `--oom-score-adj` to an extreme negative\nnumber on the daemon or a container, or by setting `--oom-kill-disable` on a\ncontainer.\n\nFor more information about the Linux kernel's OOM management, see\nOut of Memory Management.\n\nYou can mitigate the risk of system instability due to OOME by:\n\n- Perform tests to understand the memory requirements of your application\n  before placing it into production.\n- Ensure that your application runs only on hosts with adequate resources.\n- Limit the amount of memory",
+                "metadata": {
+                  "id": "docker-resources",
+                  "title": "Resource constraints",
+                  "topic": "docker",
+                  "url": "https://github.com/docker/docs/blob/5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8/content/manuals/engine/containers/resource_constraints.md",
+                  "revision": "5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8",
+                  "license": "Apache-2.0",
+                  "license_path": "knowledge/LICENSES/docker.txt",
+                  "path": "knowledge/documents/docker-resources.md",
+                  "sha256": "9da4d895066037917254a089996e2e0de047187734ac922381d7f3b6f4aed53e"
+                },
+                "rank": 5,
+                "similarity": 0.6365857455029393,
+                "rerank_score": 0.6516269036029769
+              }
+            ],
+            "citations": {
+              "cited": [
+                "docker-resources"
+              ],
+              "invalid": [],
+              "malformed": 0,
+              "syntax_valid": true,
+              "ids_in_context": true,
+              "valid": true
+            },
+            "check": {
+              "version": "capability-and-options-v1",
+              "method": "deterministic",
+              "action": "unchanged",
+              "reason": null,
+              "options": [
+                {
+                  "command": null,
+                  "option": "--memory",
+                  "supporting_chunks": [
+                    "docker-resources:1200",
+                    "docker-resources:1350"
+                  ]
+                }
+              ]
+            },
+            "conversation_state": {
+              "topic": "Docker container memory RAM resource constraints hard limit --memory --memory-reservation",
+              "goal": "How can I limit a Docker container’s memory?",
+              "answer_number": null,
+              "pending": "",
+              "shell": "any",
+              "folder": "",
+              "operating_system": "",
+              "preference": "",
+              "failure": "",
+              "command": "",
+              "preferred_name": ""
+            },
+            "advance_anchor": true,
+            "evaluation_raw": "By default, a Docker container can use as much memory as the host’s kernel allows. You can set a hard memory limit with `--memory`. [source:docker-resources]"
+          }
+        },
+        {
+          "text": "Explain it more simply.",
+          "expect": null,
+          "events": [
+            {
+              "event": "accepted",
+              "stage": null,
+              "native_stream": null,
+              "seconds": 0.018627900004503317
+            },
+            {
+              "event": "status",
+              "stage": "routing",
+              "native_stream": null,
+              "seconds": 0.01873130000603851
+            },
+            {
+              "event": "status",
+              "stage": "routing",
+              "native_stream": true,
+              "seconds": 1.690623600006802
+            },
+            {
+              "event": "status",
+              "stage": "retrieving",
+              "native_stream": null,
+              "seconds": 4.665930200004368
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "native_stream": null,
+              "seconds": 4.7161507999990135
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "native_stream": true,
+              "seconds": 6.863044600002468
+            },
+            {
+              "event": "status",
+              "stage": "verifying",
+              "native_stream": null,
+              "seconds": 10.425302800009376
+            },
+            {
+              "event": "final",
+              "stage": null,
+              "native_stream": null,
+              "seconds": 10.426830299998983
+            }
+          ],
+          "answer": "To limit a Docker container's memory, you can use the `--memory` flag to set a hard limit. This ensures the container doesn't exceed a specified amount of memory. If you want a softer limit that adjusts based on host conditions, use `--memory-reservation`. These settings help control resource usage and prevent system crashes from memory issues. Evidence: [source:docker-resources]",
+          "metadata": {
+            "route": "follow",
+            "mode": "rag",
+            "sources": [
+              {
+                "id": "docker-resources:1200",
+                "text": "|\n| `--memory-swappiness`  | By default, the host kernel can swap out a percentage of anonymous pages used by a container. You can set `--memory-swappiness` to a value between 0 and 100, to tune this percentage. See `--memory-swappiness` details.                                                                                                                                       |\n| `--memory-reservation` | Allows you to specify a soft limit smaller than `--memory` which is activated when Docker detects contention or low memory on the host machine. If you use `--memory-reservation`, it must be set lower than `--memory` for it to take precedence. Because it is a soft limit, it doesn't guarantee that the container doesn't exceed the limit.                                                |\n| `--oom-kill-disable`   | By default, if an out-",
+                "metadata": {
+                  "id": "docker-resources",
+                  "title": "Resource constraints",
+                  "topic": "docker",
+                  "url": "https://github.com/docker/docs/blob/5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8/content/manuals/engine/containers/resource_constraints.md",
+                  "revision": "5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8",
+                  "license": "Apache-2.0",
+                  "license_path": "knowledge/LICENSES/docker.txt",
+                  "path": "knowledge/documents/docker-resources.md",
+                  "sha256": "9da4d895066037917254a089996e2e0de047187734ac922381d7f3b6f4aed53e"
+                },
+                "rank": 1,
+                "similarity": 0.7439093185164872,
+                "rerank_score": 0.7120905172329802
+              },
+              {
+                "id": "docker-resources:450",
+                "text": "memory requirements of your application\n  before placing it into production.\n- Ensure that your application runs only on hosts with adequate resources.\n- Limit the amount of memory your container can use, as described below.\n- Be mindful when configuring swap on your Docker hosts. Swap is slower than\n  memory but can provide a buffer against running out of system memory.\n- Consider converting your container to a\n  service, and using service-level constraints\n  and node labels to ensure that the application runs only on hosts with enough\n  memory\n\n### Limit a container's access to memory\n\nDocker can enforce hard or soft memory limits.\n\n- Hard limits let the container use no more than a fixed amount of memory.\n- Soft limits let the container use as much memory as it needs unless certain\n  conditions are met, such as when the kernel detects low memory or contention on\n  the host machine.\n\nSome of these options have different",
+                "metadata": {
+                  "id": "docker-resources",
+                  "title": "Resource constraints",
+                  "topic": "docker",
+                  "url": "https://github.com/docker/docs/blob/5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8/content/manuals/engine/containers/resource_constraints.md",
+                  "revision": "5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8",
+                  "license": "Apache-2.0",
+                  "license_path": "knowledge/LICENSES/docker.txt",
+                  "path": "knowledge/documents/docker-resources.md",
+                  "sha256": "9da4d895066037917254a089996e2e0de047187734ac922381d7f3b6f4aed53e"
+                },
+                "rank": 2,
+                "similarity": 0.7431805722746537,
+                "rerank_score": 0.7007658368632084
+              },
+              {
+                "id": "docker-resources:0",
+                "text": "By default, a container has no resource constraints and can use as much of a\ngiven resource as the host's kernel scheduler allows. Docker provides ways\nto control how much memory, or CPU a container can use, setting runtime\nconfiguration flags of the `docker run` command. This section provides details\non when you should set such limits and the possible implications of setting them.\n\nMany of these features require your kernel to support Linux capabilities. To\ncheck for support, you can use the\n`docker info` command. If a capability\nis disabled in your kernel, you may see a warning at the end of the output like\nthe following:\n\n```console\nWARNING: No swap limit support\n```\n\nConsult your operating system's documentation for enabling them. See also the\nDocker Engine troubleshooting guide\nfor more information.\n\n## Memory\n\n## Understand the risks of running out of",
+                "metadata": {
+                  "id": "docker-resources",
+                  "title": "Resource constraints",
+                  "topic": "docker",
+                  "url": "https://github.com/docker/docs/blob/5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8/content/manuals/engine/containers/resource_constraints.md",
+                  "revision": "5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8",
+                  "license": "Apache-2.0",
+                  "license_path": "knowledge/LICENSES/docker.txt",
+                  "path": "knowledge/documents/docker-resources.md",
+                  "sha256": "9da4d895066037917254a089996e2e0de047187734ac922381d7f3b6f4aed53e"
+                },
+                "rank": 3,
+                "similarity": 0.7432253529163938,
+                "rerank_score": 0.6825419906962318
+              },
+              {
+                "id": "docker-resources:1350",
+                "text": "the container doesn't exceed the limit.                                                |\n| `--oom-kill-disable`   | By default, if an out-of-memory (OOM) error occurs, the kernel kills processes in a container. To change this behavior, use the `--oom-kill-disable` option. Only disable the OOM killer on containers where you have also set the `-m/--memory` option. If the `-m` flag isn't set, the host can run out of memory and the kernel may need to kill the host system's processes to free memory. |\n\nFor more information about cgroups and memory in general, see the documentation\nfor Memory Resource Controller.\n\n### `--memory-swap` details\n\n`--memory-swap` is a modifier flag that only has meaning if `-",
+                "metadata": {
+                  "id": "docker-resources",
+                  "title": "Resource constraints",
+                  "topic": "docker",
+                  "url": "https://github.com/docker/docs/blob/5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8/content/manuals/engine/containers/resource_constraints.md",
+                  "revision": "5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8",
+                  "license": "Apache-2.0",
+                  "license_path": "knowledge/LICENSES/docker.txt",
+                  "path": "knowledge/documents/docker-resources.md",
+                  "sha256": "9da4d895066037917254a089996e2e0de047187734ac922381d7f3b6f4aed53e"
+                },
+                "rank": 4,
+                "similarity": 0.7032424391830161,
+                "rerank_score": 0.6689396074899665
+              },
+              {
+                "id": "docker-resources:150",
+                "text": "for enabling them. See also the\nDocker Engine troubleshooting guide\nfor more information.\n\n## Memory\n\n## Understand the risks of running out of memory\n\nIt's important not to allow a running container to consume too much of the\nhost machine's memory. On Linux hosts, if the kernel detects that there isn't\nenough memory to perform important system functions, it throws an `OOME`, or\n`Out Of Memory Exception`, and starts killing processes to free up\nmemory. Any process is subject to killing, including Docker and other important\napplications. This can effectively bring the entire system down if the wrong\nprocess is killed.\n\nDocker attempts to mitigate these risks by adjusting the OOM priority on the\nDocker daemon so that it's less likely to be killed than other processes\non the system. The OOM priority on containers isn't adjusted. This makes it",
+                "metadata": {
+                  "id": "docker-resources",
+                  "title": "Resource constraints",
+                  "topic": "docker",
+                  "url": "https://github.com/docker/docs/blob/5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8/content/manuals/engine/containers/resource_constraints.md",
+                  "revision": "5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8",
+                  "license": "Apache-2.0",
+                  "license_path": "knowledge/LICENSES/docker.txt",
+                  "path": "knowledge/documents/docker-resources.md",
+                  "sha256": "9da4d895066037917254a089996e2e0de047187734ac922381d7f3b6f4aed53e"
+                },
+                "rank": 5,
+                "similarity": 0.7149371481827996,
+                "rerank_score": 0.6319940054203341
+              }
+            ],
+            "route_method": "qwen-recovered",
+            "timings": {
+              "routing": 4.649490399999195,
+              "recovery": 0.00010469999688211828,
+              "decision_prompt_processing": 1.658476,
+              "decision_first_native_chunk": 1.6620965999900363,
+              "retrieval": 0.03871189999335911,
+              "prompt_tokens": 1172,
+              "generation": 5.69473219999054,
+              "first_native_chunk": 2.1475249999930384,
+              "prompt_processing": 2.106022,
+              "decode": 3.5462640000000003,
+              "generated_tokens": 79,
+              "truncated": false,
+              "verification": 0.0008680999890202656,
+              "total": 10.394807399992715
+            },
+            "evaluation_decision_raw": "[\"reply\",\"To limit a Docker container’s memory, you can use the `--memory` flag when running the container. This sets a hard limit on how much memory the container can use. For example, `docker run --memory=512m my-container` would limit the container to 512MB of memory.\"]",
+            "evaluation_decision": {
+              "action": "search",
+              "text": "Docker container memory RAM resource constraints hard limit --memory --memory-reservation",
+              "kind": "follow",
+              "reference": 4,
+              "shell": "any",
+              "format": "simple",
+              "folder": ""
+            },
+            "evaluation_decision_error": "technical_content_in_direct_reply",
+            "evaluation_context": [
+              {
+                "tokens": [
+                  927
+                ],
+                "window": [
+                  274,
+                  275,
+                  276,
+                  277
+                ],
+                "raw": "[\"reply\",\"To limit a Docker container’s memory, you can use the `--memory` flag when running the container. This sets a hard limit on how much memory the container can use. For example, `docker run --memory=512m my-container` would limit the container to 512MB of memory.\"]",
+                "validation_error": "technical_content_in_direct_reply",
+                "resolution": "recover_context"
+              }
+            ],
+            "evaluation_recovery": "recover_context",
+            "query": "Docker container memory RAM resource constraints hard limit --memory --memory-reservation",
+            "evaluation_reference": 277,
+            "evaluation_retrieval": {
+              "queries": [
+                "Docker container memory RAM resource constraints hard limit --memory --memory-reservation",
+                "How can I limit a Docker container’s memory?\nExplain it more simply."
+              ],
+              "dense_primary_top5": [
+                {
+                  "id": "docker-resources:1200",
+                  "similarity": 0.7351934175077226
+                },
+                {
+                  "id": "docker-resources:0",
+                  "similarity": 0.7328689282418528
+                },
+                {
+                  "id": "docker-resources:450",
+                  "similarity": 0.6854213693905723
+                },
+                {
+                  "id": "docker-resources:1350",
+                  "similarity": 0.6654162518437288
+                },
+                {
+                  "id": "docker-resources:1050",
+                  "similarity": 0.6608495709199982
+                }
+              ],
+              "candidate_count": 23
+            },
+            "evaluation_before_budget": [
+              {
+                "id": "docker-resources:1200",
+                "text": "|\n| `--memory-swappiness`  | By default, the host kernel can swap out a percentage of anonymous pages used by a container. You can set `--memory-swappiness` to a value between 0 and 100, to tune this percentage. See `--memory-swappiness` details.                                                                                                                                       |\n| `--memory-reservation` | Allows you to specify a soft limit smaller than `--memory` which is activated when Docker detects contention or low memory on the host machine. If you use `--memory-reservation`, it must be set lower than `--memory` for it to take precedence. Because it is a soft limit, it doesn't guarantee that the container doesn't exceed the limit.                                                |\n| `--oom-kill-disable`   | By default, if an out-",
+                "metadata": {
+                  "id": "docker-resources",
+                  "title": "Resource constraints",
+                  "topic": "docker",
+                  "url": "https://github.com/docker/docs/blob/5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8/content/manuals/engine/containers/resource_constraints.md",
+                  "revision": "5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8",
+                  "license": "Apache-2.0",
+                  "license_path": "knowledge/LICENSES/docker.txt",
+                  "path": "knowledge/documents/docker-resources.md",
+                  "sha256": "9da4d895066037917254a089996e2e0de047187734ac922381d7f3b6f4aed53e"
+                },
+                "rank": 1,
+                "similarity": 0.7439093185164872,
+                "rerank_score": 0.7120905172329802
+              },
+              {
+                "id": "docker-resources:450",
+                "text": "memory requirements of your application\n  before placing it into production.\n- Ensure that your application runs only on hosts with adequate resources.\n- Limit the amount of memory your container can use, as described below.\n- Be mindful when configuring swap on your Docker hosts. Swap is slower than\n  memory but can provide a buffer against running out of system memory.\n- Consider converting your container to a\n  service, and using service-level constraints\n  and node labels to ensure that the application runs only on hosts with enough\n  memory\n\n### Limit a container's access to memory\n\nDocker can enforce hard or soft memory limits.\n\n- Hard limits let the container use no more than a fixed amount of memory.\n- Soft limits let the container use as much memory as it needs unless certain\n  conditions are met, such as when the kernel detects low memory or contention on\n  the host machine.\n\nSome of these options have different",
+                "metadata": {
+                  "id": "docker-resources",
+                  "title": "Resource constraints",
+                  "topic": "docker",
+                  "url": "https://github.com/docker/docs/blob/5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8/content/manuals/engine/containers/resource_constraints.md",
+                  "revision": "5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8",
+                  "license": "Apache-2.0",
+                  "license_path": "knowledge/LICENSES/docker.txt",
+                  "path": "knowledge/documents/docker-resources.md",
+                  "sha256": "9da4d895066037917254a089996e2e0de047187734ac922381d7f3b6f4aed53e"
+                },
+                "rank": 2,
+                "similarity": 0.7431805722746537,
+                "rerank_score": 0.7007658368632084
+              },
+              {
+                "id": "docker-resources:0",
+                "text": "By default, a container has no resource constraints and can use as much of a\ngiven resource as the host's kernel scheduler allows. Docker provides ways\nto control how much memory, or CPU a container can use, setting runtime\nconfiguration flags of the `docker run` command. This section provides details\non when you should set such limits and the possible implications of setting them.\n\nMany of these features require your kernel to support Linux capabilities. To\ncheck for support, you can use the\n`docker info` command. If a capability\nis disabled in your kernel, you may see a warning at the end of the output like\nthe following:\n\n```console\nWARNING: No swap limit support\n```\n\nConsult your operating system's documentation for enabling them. See also the\nDocker Engine troubleshooting guide\nfor more information.\n\n## Memory\n\n## Understand the risks of running out of",
+                "metadata": {
+                  "id": "docker-resources",
+                  "title": "Resource constraints",
+                  "topic": "docker",
+                  "url": "https://github.com/docker/docs/blob/5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8/content/manuals/engine/containers/resource_constraints.md",
+                  "revision": "5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8",
+                  "license": "Apache-2.0",
+                  "license_path": "knowledge/LICENSES/docker.txt",
+                  "path": "knowledge/documents/docker-resources.md",
+                  "sha256": "9da4d895066037917254a089996e2e0de047187734ac922381d7f3b6f4aed53e"
+                },
+                "rank": 3,
+                "similarity": 0.7432253529163938,
+                "rerank_score": 0.6825419906962318
+              },
+              {
+                "id": "docker-resources:1350",
+                "text": "the container doesn't exceed the limit.                                                |\n| `--oom-kill-disable`   | By default, if an out-of-memory (OOM) error occurs, the kernel kills processes in a container. To change this behavior, use the `--oom-kill-disable` option. Only disable the OOM killer on containers where you have also set the `-m/--memory` option. If the `-m` flag isn't set, the host can run out of memory and the kernel may need to kill the host system's processes to free memory. |\n\nFor more information about cgroups and memory in general, see the documentation\nfor Memory Resource Controller.\n\n### `--memory-swap` details\n\n`--memory-swap` is a modifier flag that only has meaning if `-",
+                "metadata": {
+                  "id": "docker-resources",
+                  "title": "Resource constraints",
+                  "topic": "docker",
+                  "url": "https://github.com/docker/docs/blob/5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8/content/manuals/engine/containers/resource_constraints.md",
+                  "revision": "5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8",
+                  "license": "Apache-2.0",
+                  "license_path": "knowledge/LICENSES/docker.txt",
+                  "path": "knowledge/documents/docker-resources.md",
+                  "sha256": "9da4d895066037917254a089996e2e0de047187734ac922381d7f3b6f4aed53e"
+                },
+                "rank": 4,
+                "similarity": 0.7032424391830161,
+                "rerank_score": 0.6689396074899665
+              },
+              {
+                "id": "docker-resources:150",
+                "text": "for enabling them. See also the\nDocker Engine troubleshooting guide\nfor more information.\n\n## Memory\n\n## Understand the risks of running out of memory\n\nIt's important not to allow a running container to consume too much of the\nhost machine's memory. On Linux hosts, if the kernel detects that there isn't\nenough memory to perform important system functions, it throws an `OOME`, or\n`Out Of Memory Exception`, and starts killing processes to free up\nmemory. Any process is subject to killing, including Docker and other important\napplications. This can effectively bring the entire system down if the wrong\nprocess is killed.\n\nDocker attempts to mitigate these risks by adjusting the OOM priority on the\nDocker daemon so that it's less likely to be killed than other processes\non the system. The OOM priority on containers isn't adjusted. This makes it",
+                "metadata": {
+                  "id": "docker-resources",
+                  "title": "Resource constraints",
+                  "topic": "docker",
+                  "url": "https://github.com/docker/docs/blob/5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8/content/manuals/engine/containers/resource_constraints.md",
+                  "revision": "5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8",
+                  "license": "Apache-2.0",
+                  "license_path": "knowledge/LICENSES/docker.txt",
+                  "path": "knowledge/documents/docker-resources.md",
+                  "sha256": "9da4d895066037917254a089996e2e0de047187734ac922381d7f3b6f4aed53e"
+                },
+                "rank": 5,
+                "similarity": 0.7149371481827996,
+                "rerank_score": 0.6319940054203341
+              }
+            ],
+            "evaluation_answer_budget": {
+              "attempts": [
+                1172
+              ],
+              "output_tokens": 192,
+              "latest_clipped": false
+            },
+            "evaluation_prompt_evidence": [
+              {
+                "id": "docker-resources:1200",
+                "text": "|\n| `--memory-swappiness`  | By default, the host kernel can swap out a percentage of anonymous pages used by a container. You can set `--memory-swappiness` to a value between 0 and 100, to tune this percentage. See `--memory-swappiness` details.                                                                                                                                       |\n| `--memory-reservation` | Allows you to specify a soft limit smaller than `--memory` which is activated when Docker detects contention or low memory on the host machine. If you use `--memory-reservation`, it must be set lower than `--memory` for it to take precedence. Because it is a soft limit, it doesn't guarantee that the container doesn't exceed the limit.                                                |\n| `--oom-kill-disable`   | By default, if an out-",
+                "metadata": {
+                  "id": "docker-resources",
+                  "title": "Resource constraints",
+                  "topic": "docker",
+                  "url": "https://github.com/docker/docs/blob/5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8/content/manuals/engine/containers/resource_constraints.md",
+                  "revision": "5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8",
+                  "license": "Apache-2.0",
+                  "license_path": "knowledge/LICENSES/docker.txt",
+                  "path": "knowledge/documents/docker-resources.md",
+                  "sha256": "9da4d895066037917254a089996e2e0de047187734ac922381d7f3b6f4aed53e"
+                },
+                "rank": 1,
+                "similarity": 0.7439093185164872,
+                "rerank_score": 0.7120905172329802
+              },
+              {
+                "id": "docker-resources:450",
+                "text": "memory requirements of your application\n  before placing it into production.\n- Ensure that your application runs only on hosts with adequate resources.\n- Limit the amount of memory your container can use, as described below.\n- Be mindful when configuring swap on your Docker hosts. Swap is slower than\n  memory but can provide a buffer against running out of system memory.\n- Consider converting your container to a\n  service, and using service-level constraints\n  and node labels to ensure that the application runs only on hosts with enough\n  memory\n\nDocker can enforce hard or soft memory limits.\n\n- Hard limits let the container use no more than a fixed amount of memory.\n- Soft limits let the container use as much memory as it needs unless certain\n  conditions are met, such as when the kernel detects low memory or contention on\n  the host machine.",
+                "metadata": {
+                  "id": "docker-resources",
+                  "title": "Resource constraints",
+                  "topic": "docker",
+                  "url": "https://github.com/docker/docs/blob/5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8/content/manuals/engine/containers/resource_constraints.md",
+                  "revision": "5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8",
+                  "license": "Apache-2.0",
+                  "license_path": "knowledge/LICENSES/docker.txt",
+                  "path": "knowledge/documents/docker-resources.md",
+                  "sha256": "9da4d895066037917254a089996e2e0de047187734ac922381d7f3b6f4aed53e"
+                },
+                "rank": 2,
+                "similarity": 0.7431805722746537,
+                "rerank_score": 0.7007658368632084
+              },
+              {
+                "id": "docker-resources:0",
+                "text": "By default, a container has no resource constraints and can use as much of a\ngiven resource as the host's kernel scheduler allows. Docker provides ways\nto control how much memory, or CPU a container can use, setting runtime\nconfiguration flags of the `docker run` command. This section provides details\non when you should set such limits and the possible implications of setting them.\n\n```console\nWARNING: No swap limit support\n```\n\nConsult your operating system's documentation for enabling them. See also the\nDocker Engine troubleshooting guide\nfor more information.",
+                "metadata": {
+                  "id": "docker-resources",
+                  "title": "Resource constraints",
+                  "topic": "docker",
+                  "url": "https://github.com/docker/docs/blob/5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8/content/manuals/engine/containers/resource_constraints.md",
+                  "revision": "5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8",
+                  "license": "Apache-2.0",
+                  "license_path": "knowledge/LICENSES/docker.txt",
+                  "path": "knowledge/documents/docker-resources.md",
+                  "sha256": "9da4d895066037917254a089996e2e0de047187734ac922381d7f3b6f4aed53e"
+                },
+                "rank": 3,
+                "similarity": 0.7432253529163938,
+                "rerank_score": 0.6825419906962318
+              },
+              {
+                "id": "docker-resources:1350",
+                "text": "the container doesn't exceed the limit.                                                |\n| `--oom-kill-disable`   | By default, if an out-of-memory (OOM) error occurs, the kernel kills processes in a container. To change this behavior, use the `--oom-kill-disable` option. Only disable the OOM killer on containers where you have also set the `-m/--memory` option. If the `-m` flag isn't set, the host can run out of memory and the kernel may need to kill the host system's processes to free memory. |\n\nFor more information about cgroups and memory in general, see the documentation\nfor Memory Resource Controller.",
+                "metadata": {
+                  "id": "docker-resources",
+                  "title": "Resource constraints",
+                  "topic": "docker",
+                  "url": "https://github.com/docker/docs/blob/5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8/content/manuals/engine/containers/resource_constraints.md",
+                  "revision": "5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8",
+                  "license": "Apache-2.0",
+                  "license_path": "knowledge/LICENSES/docker.txt",
+                  "path": "knowledge/documents/docker-resources.md",
+                  "sha256": "9da4d895066037917254a089996e2e0de047187734ac922381d7f3b6f4aed53e"
+                },
+                "rank": 4,
+                "similarity": 0.7032424391830161,
+                "rerank_score": 0.6689396074899665
+              },
+              {
+                "id": "docker-resources:150",
+                "text": "for enabling them. See also the\nDocker Engine troubleshooting guide\nfor more information.\n\n## Understand the risks of running out of memory\n\nIt's important not to allow a running container to consume too much of the\nhost machine's memory. On Linux hosts, if the kernel detects that there isn't\nenough memory to perform important system functions, it throws an `OOME`, or\n`Out Of Memory Exception`, and starts killing processes to free up\nmemory. Any process is subject to killing, including Docker and other important\napplications. This can effectively bring the entire system down if the wrong\nprocess is killed.",
+                "metadata": {
+                  "id": "docker-resources",
+                  "title": "Resource constraints",
+                  "topic": "docker",
+                  "url": "https://github.com/docker/docs/blob/5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8/content/manuals/engine/containers/resource_constraints.md",
+                  "revision": "5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8",
+                  "license": "Apache-2.0",
+                  "license_path": "knowledge/LICENSES/docker.txt",
+                  "path": "knowledge/documents/docker-resources.md",
+                  "sha256": "9da4d895066037917254a089996e2e0de047187734ac922381d7f3b6f4aed53e"
+                },
+                "rank": 5,
+                "similarity": 0.7149371481827996,
+                "rerank_score": 0.6319940054203341
+              }
+            ],
+            "citations": {
+              "cited": [
+                "docker-resources"
+              ],
+              "invalid": [],
+              "malformed": 0,
+              "syntax_valid": true,
+              "ids_in_context": true,
+              "valid": true
+            },
+            "check": {
+              "version": "capability-and-options-v1",
+              "method": "deterministic",
+              "action": "unchanged",
+              "reason": null,
+              "options": [
+                {
+                  "command": null,
+                  "option": "--memory",
+                  "supporting_chunks": [
+                    "docker-resources:1200",
+                    "docker-resources:1350"
+                  ]
+                },
+                {
+                  "command": null,
+                  "option": "--memory-reservation",
+                  "supporting_chunks": [
+                    "docker-resources:1200"
+                  ]
+                }
+              ]
+            },
+            "conversation_state": {
+              "topic": "Docker container memory RAM resource constraints hard limit --memory --memory-reservation",
+              "goal": "How can I limit a Docker container’s memory?",
+              "answer_number": 277,
+              "pending": "",
+              "shell": "any",
+              "folder": "",
+              "operating_system": "",
+              "preference": "",
+              "failure": "",
+              "command": "",
+              "preferred_name": ""
+            },
+            "advance_anchor": true,
+            "evaluation_raw": "To limit a Docker container's memory, you can use the `--memory` flag to set a hard limit. This ensures the container doesn't exceed a specified amount of memory. If you want a softer limit that adjusts based on host conditions, use `--memory-reservation`. These settings help control resource usage and prevent system crashes from memory issues. Evidence: [source:docker-resources]"
+          }
+        }
+      ]
+    }
+  ],
+  "readiness": {
+    "status": "ready",
+    "stage": "ready",
+    "timings": {
+      "model": 5.979005599991069,
+      "embedding": 23.50086359999841,
+      "index": 1.8994517999963136,
+      "priming": 2.363109199999599,
+      "readiness": 28.454845000000205
+    },
+    "runtime": {
+      "model": "Qwen/Qwen3-4B-GGUF",
+      "revision": "bc640142c66e1fdd12af0bd68f40445458f3869b",
+      "weight": "Qwen3-4B-Q4_K_M.gguf",
+      "sha256": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+      "release": "b12868",
+      "release_commit": "3e23348afe000eb584a1536f2ee07edb01b01a26",
+      "device": "Vulkan0",
+      "gpu_layers": 24,
+      "context": 2048,
+      "threads": 6,
+      "slots": 1,
+      "batch": 256,
+      "microbatch": 128,
+      "flash_attention": "on",
+      "kv_type_k": "f16",
+      "kv_type_v": "f16",
+      "cache_prompt": false,
+      "log_verbosity": 2,
+      "thinking": false,
+      "sampling": {
+        "temperature": 0.7,
+        "top_p": 0.8,
+        "top_k": 20,
+        "min_p": 0.0,
+        "presence_penalty": 1.5,
+        "seed": 417,
+        "samplers": [
+          "penalties",
+          "top_k",
+          "top_p",
+          "min_p",
+          "temperature"
+        ]
+      }
+    }
+  }
+}
