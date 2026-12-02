@@ -2,6 +2,8 @@
 
 import re
 
+from .staging import QUERIES, operation, passage_for
+
 
 VENV = re.compile(r'\b(?:venv|virtual environment)\b', re.I)
 ACTIVATION = re.compile(r'\b(?:activat\w*|activation|Activate\.ps1|activate\.bat)\b', re.I)
@@ -9,15 +11,14 @@ CHECK_DOCKER = re.compile(r'\bdocker\b', re.I)
 DOCKER_STATE = re.compile(r'\b(?:install\w*|running|daemon|version|cli)\b', re.I)
 MEMORY = re.compile(r'\b(?:ram|memory)\b', re.I)
 MEMORY_OPTION = r'`--memory=?`'
-GIT_UNSTAGE = re.compile(r'\b(?:unstag\w*|git restore --staged|(?:undo|remove)\b[^.\n]{0,42}\bstag\w*)\b', re.I)
 
 
 def search_query(decision):
     query = decision.text
     if decision.kind == 'check' and CHECK_DOCKER.search(query) and DOCKER_STATE.search(query) and not MEMORY.search(query):
         return 'Docker CLI docker info check installation client daemon version running'
-    if re.search(r'\bgit\b', query, re.I) and GIT_UNSTAGE.search(query):
-        return 'git restore --staged unstage file index keep working tree edits'
+    if operation(query) == 'unstage':
+        return QUERIES['unstage']
     if CHECK_DOCKER.search(query) and MEMORY.search(query):
         return 'Docker container memory RAM resource constraints hard limit --memory --memory-reservation'
     if VENV.search(query) and decision.shell in {'cmd', 'ps'}:
@@ -29,8 +30,12 @@ def required_passages(query):
     """Literal evidence needed by the narrow renderers, ranked within each subset."""
     if 'docker info check installation' in query:
         return (('docker-resources', r'\bdocker info\b'),)
-    if 'git restore --staged unstage' in query:
-        return (('git-commit', r'\bgit restore --staged\b'),)
+    if query in QUERIES.values():
+        op = next(key for key, value in QUERIES.items() if value == query)
+        return (passage_for(op),)
+    if 'git status' in query.casefold() and '--short' in query:
+        return (('git-status', r'`X` shows the status of the index'),
+                ('git-status', r'(?m)^`--short`::'))
     if 'memory RAM resource constraints' in query:
         return (('docker-resources', r'container has no resource constraints'),
                 ('docker-resources', MEMORY_OPTION))
@@ -88,17 +93,6 @@ def docker_installation_check(decision, evidence):
             f'contact its daemon. [source:{identifier}]\n\n'
             'If the shell cannot find the command, it may be missing or unavailable on your PATH. '
             'If the command runs but reports a connection error, check whether Docker is running.')
-
-
-def git_unstage_example(decision, evidence):
-    if decision.kind not in {'new', 'follow', 'check', 'verify'} or not GIT_UNSTAGE.search(decision.text) or 'git' not in decision.text.casefold():
-        return None
-    source = next((item for item in evidence if item['metadata']['id'] == 'git-commit'
-                   and 'git restore --staged' in item['text']), None)
-    if source is None:
-        return None
-    return ('Run `git restore --staged path/to/file`, replacing `path/to/file` with your file’s path. '
-            'It removes the change from staging and keeps your working copy edits. [source:git-commit]')
 
 
 def container_memory_answer(decision, question, evidence):

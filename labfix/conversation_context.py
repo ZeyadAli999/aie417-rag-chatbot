@@ -55,6 +55,8 @@ class ContextState:
     preference: str = ''
     failure: str = ''
     command: str = ''
+    staging_operation: str = ''
+    staging_target: str = ''
     preferred_name: str = ''
 
     def caption(self):
@@ -100,6 +102,7 @@ def prior_state(history):
         saved = row.get('metadata', {}).get('conversation_state')
         if isinstance(saved, dict):
             state = ContextState(**{key: value for key, value in saved.items() if key in ContextState.__dataclass_fields__})
+            state = replace(state, command='')
             if row['metadata'].get('advance_anchor'):
                 state = replace(state, answer_number=row.get('number'))
             break

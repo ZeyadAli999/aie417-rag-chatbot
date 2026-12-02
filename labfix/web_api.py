@@ -54,7 +54,8 @@ def experiments():
     entries = [{'id': 'task007', 'label': 'TASK-007 · Initial run', 'sets': ['original', 'challenge']}]
     labels = {'task011-qwen3-vulkan': 'TASK-011 · Qwen3 recovery',
               'task012-final': 'TASK-012 · Reliability',
-              'task018-offline': 'TASK-018 · Offline release'}
+              'task018-offline': 'TASK-018 · Offline release',
+              'task019-safety': 'TASK-019 · Submission safety audit'}
     for task, label in labels.items():
         sets = [key for key in ('original', 'challenge', 'regression') if result_path(key, task).exists()]
         if not sets:
@@ -257,8 +258,10 @@ def create_app(db_path=None, engine_factory=WebEngine, serve_frontend=True):
         memory = read_json(runtime) if runtime.exists() else (
             read_json(initial_runtime).get('memory', {}) if initial_runtime.exists() else {}
         )
-        if experiment == 'task018-offline':
+        if experiment in {'task018-offline', 'task019-safety'}:
             capacity = path.parent / 'capacity.json'
+            if experiment == 'task019-safety':
+                capacity = capacity.parent.parent / 'task018-offline' / capacity.name
             if capacity.exists():
                 memory = next((row.get('memory', {}) for row in read_json(capacity)
                                if row['context'] == result['settings']['context_budget']), {})

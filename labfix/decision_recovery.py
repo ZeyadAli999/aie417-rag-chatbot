@@ -7,18 +7,38 @@ from .conversation_context import (
     COMMAND_ONLY, FAILURE, OBJECT, TOOL, VERIFY, ambiguous_memory, continuation, same_domain, shell_from,
 )
 from .decision import Decision
+from .staging import QUERIES, operation
 
 
 FAILURE_WITH_DETAILS = re.compile(r'[:\n]\s*\S|`[^`]+`|\b(?:traceback|exit code \d+|error [a-z0-9_-]+\d)\b', re.I)
 SIMPLE = re.compile(r'\b(?:simpl\w*|beginner|plain english|in two sentences|shorter)\b', re.I)
 SELF_CONTAINED = re.compile(r'\b(?:how|why|which|where|what|undo|list|restore|remove|keep|create|change)\b', re.I)
 CONCEPTUAL = re.compile(r'^\s*(?:why (?:can|does|do)|can (?:a|an|the)|how does|what does)\b', re.I)
+INDEPENDENT = re.compile(r'\b(?:how|what|why|where|when|which|should)\b', re.I)
+FEATURE = re.compile(
+    r'\b(?:git|python|docker|pytorch|torch|virtual environment|pip|venv|'
+    r'push|pull|rebase|commit|branches?|containers?|images?|autocast|gradscaler|amp|gradients?|cuda)\b', re.I,
+)
+PURE_FORMAT = re.compile(
+    r"\s*(?:(?:ok(?:ay)?|please|sorry|sry)[,\s]+)*(?:(?:just|only)\s+(?:the\s+)?(?:command|line)"
+    r"(?:\s+(?:I (?:should|can)|to)\s+(?:paste|type|run|copy))?|command only|"
+    r"(?:just |only )?(?:tell|show|give)\s+me\s+(?:just |only )?(?:the (?:command|line)"
+    r"(?:\s+(?:I (?:should|can)|to)\s+(?:paste|type|run|copy))?|what to (?:type|paste|run)))"
+    r"(?:\s*,?\s*please)?\s*[.!?]*\s*", re.I,
+)
 
 
 def anchor_ref(state, window):
     if state.answer_number is None:
         return 0
     return next((index for index, row in enumerate(window, 1) if row.get('number') == state.answer_number), 0)
+
+
+def standalone_request(question, query):
+    """A named task can use its validated query without a conversation pointer."""
+    return bool(INDEPENDENT.search(question) and FEATURE.search(question)
+                and FEATURE.search(query) and same_domain(question, query)
+                and not VERIFY.search(question))
 
 
 def resolve_action(decision, error, question, state, window):
@@ -31,9 +51,17 @@ def resolve_action(decision, error, question, state, window):
     if state.topic and same_domain(question, state.topic) and FAILURE.search(question):
         if not FAILURE_WITH_DETAILS.search(question) and not re.search(r'\b(?:if|would|what does)\b', question, re.I):
             return Decision('clarify', 'What exact error or result did you get when you tried it?'), 'reported_failure'
-    if command_only and focus:
+    if (op := operation(question, state.topic)) and '--short' not in question:
+        fmt = 'command' if command_only else (decision.format if decision and decision.action == 'search' else 'normal')
+        return Decision('search', QUERIES[op], 'new', format=fmt), 'staging_operation'
+    if PURE_FORMAT.fullmatch(question) and state.topic:
+        if state.pending and window and window[-1].get('metadata', {}).get('route') == 'clarify':
+            return Decision('clarify', state.pending), 'command_needs_clarification'
         current_shell = shell_from(question)
-        return Decision('search', state.topic, 'transform', reference,
+        # Formatting follows the latest task, including a task whose answer was withheld.
+        latest = next((row for row in reversed(window) if row.get('metadata', {}).get('query')), None)
+        query = latest['metadata']['query'] if latest else state.topic
+        return Decision('search', query, 'transform', 0,
                         state.shell if current_shell == 'any' else current_shell, 'command', state.folder), 'command_format'
     if decision and decision.action == 'search':
         if tool and not same_domain(question, decision.text):
@@ -46,7 +74,7 @@ def resolve_action(decision, error, question, state, window):
             0 < decision.reference <= len(window) and 'metadata' in window[decision.reference - 1]) else False
         if kind in {'follow', 'verify', 'transform'} and not relevant and not focus:
             if tool or (not VERIFY.search(question) and OBJECT.search(question) and SELF_CONTAINED.search(question)
-                        and TOOL.search(decision.text)):
+                        and TOOL.search(decision.text)) or standalone_request(question, decision.text):
                 return replace(decision, kind='new', reference=0), 'standalone_with_false_reference'
             if state.topic and same_domain(decision.text, state.topic):
                 focus = True

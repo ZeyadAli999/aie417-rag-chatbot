@@ -16,11 +16,13 @@ from .decision_recovery import resolve_action
 from .llamacpp import CONTEXT, NO_THINK, SAMPLING, LlamaGenerator
 from .pipeline import Index
 from .routing import Route
-from .web_docs import (
-    container_memory_answer, docker_installation_check, git_unstage_example, search_query, venv_example,
-)
+from .web_docs import container_memory_answer, docker_installation_check, search_query, venv_example
 from .web_evidence import focused_passages, remove_evidence_line, scoped_conclusion
 from .web_retrieval import ConversationSearch
+from .staging import (
+    CHANGED_TARGET, QUERIES as STAGING_QUERIES, TARGET_REFERENCE, operation as staging_operation,
+    requested_path, safe_staging_answer, staging_example,
+)
 
 OUTPUT_TOKENS = 192
 ARABIC = re.compile(r'[\u0600-\u06ff]')
@@ -95,12 +97,17 @@ def independently_supported(question, answer, evidence):
     return kept
 
 
-def checked_answer(question, raw, evidence):
+def checked_answer(question, raw, evidence, *, staging=''):
     # Preserve code already in backtick fences. Normalize the other Markdown
     # code block forms for the retained verifier without altering display text.
     cleaned, excerpts = remove_evidence_line(raw, evidence or []) if evidence is not None else (raw, [])
     normalized = usable_code(cleaned, evidence or [])
     candidate = scoped_conclusion(normalized) if evidence else normalized
+    if not safe_staging_answer(staging, candidate):
+        note = ('I couldn’t verify a complete command with a file path.' if staging == 'unstage'
+                else 'I couldn’t verify a read-only command for this inspection.')
+        check = {'action': 'withheld', 'reason': 'unsafe_staging_command', 'method': 'deterministic'}
+        return note, check, validate_citations(note, evidence) if evidence is not None else None
     check_input = verifier_input(candidate)
     verified, check = verify_answer(question, check_input, evidence or [], rag=evidence is not None)
     displayed = verified if check['action'] == 'withheld' else candidate
@@ -443,13 +450,26 @@ class WebEngine:
                 metadata['conversation_state'] = asdict(state)
                 metadata['timings']['total'] = perf_counter() - started
                 return decision.text, metadata
-            query = search_query(decision)
+            op = staging_operation(question, state.topic)
+            if not op and decision.kind != 'new' and decision.text == previous.topic:
+                op = previous.staging_operation
+            elif not op and decision.kind == 'verify' and TARGET_REFERENCE.search(question) and continuation(question, previous):
+                op = previous.staging_operation
+            target = requested_path(question) if op == 'unstage' else ''
+            if op == 'unstage' and not target and previous.staging_operation == op and (
+                not CHANGED_TARGET.search(question)
+                and (decision.kind in {'verify', 'transform'} or TARGET_REFERENCE.search(question))
+            ):
+                target = previous.staging_target
+            short_status = op == 'status' and '--short' in question
+            query = question if short_status else STAGING_QUERIES[op] if op else search_query(decision)
             metadata['query'] = query
             same_topic = bool(state.topic and decision.kind != 'new' and same_domain(decision.text, state.topic))
             if not same_topic:
                 state = replace(state, topic=query, goal=question, answer_number=None, folder=decision.folder, failure='', command='')
             state = replace(state, pending='', shell=decision.shell if decision.shell != 'any' else state.shell,
-                            folder=decision.folder or state.folder)
+                            folder=decision.folder or state.folder, topic=query, staging_operation=op,
+                            staging_target=target, command='')
             clock = perf_counter()
             evidence = None
             referenced = window[decision.reference - 1] if decision.reference else None
@@ -458,10 +478,18 @@ class WebEngine:
                 metadata['evaluation_reference'] = referenced.get('number') if referenced else None
             if mode == 'rag':
                 await emit('status', {'stage': 'retrieving'})
-                if (decision.kind == 'transform' and decision.shell == 'any' and prior.get('sources')
+                if (decision.kind == 'transform' and decision.format != 'command' and decision.shell == 'any' and prior.get('sources')
                         and (prior.get('citations') or {}).get('valid')):
                     evidence = list(prior['sources'])
                     metadata['evidence_reused'] = True
+                elif decision_timing.get('resolution') == 'standalone_with_false_reference':
+                    # Recovered standalone requests still have the exact same input
+                    # as the original pure-cosine path. Avoid another query rewrite.
+                    literal = self.search.bounded(question) if self.search else question
+                    evidence = await self.cpu(self.index.retrieve, literal, 5)
+                    metadata['retrieval_method'] = 'cosine_reference_fallback'
+                    if self.capture_raw:
+                        metadata['evaluation_retrieval'] = {'queries': [literal], 'candidate_count': 5}
                 elif self.search:
                     angle = state.goal + '\n' + question if same_topic and continuation(question, state) else question
                     evidence, search_trace = await self.cpu(self.search.search, query, angle)
@@ -475,20 +503,19 @@ class WebEngine:
             direct = None
             original_question = question
             if evidence:
-                if metadata.get('evidence_reused') and decision.format == 'command':
-                    if command := (state.command or earlier_command(referenced)):
-                        labels = ' '.join(f'[source:{item}]' for item in dict.fromkeys(prior['citations']['cited']))
-                        direct = f'```\n{command}\n```\n\n{labels}'
+                if op and not short_status:
+                    direct = staging_example(op, target, decision.format == 'command', evidence,
+                                             explain_only=decision.kind == 'verify')
                 if not direct:
                     direct = venv_example(decision, question, window, evidence) or docker_installation_check(decision, evidence)
                 if not direct and decision.kind not in {'verify', 'transform'} and not same_topic:
-                    direct = git_unstage_example(decision, evidence) or container_memory_answer(decision, question, evidence)
+                    direct = container_memory_answer(decision, question, evidence)
             if direct:
                 raw = direct
                 metadata['timings']['generation'] = 0
             else:
-                context = [] if decision.kind == 'new' else list(window[-3:])
-                if referenced and referenced not in context:
+                context = [] if decision.kind == 'new' or decision.format == 'command' else list(window[-3:])
+                if referenced and referenced not in context and decision.format != 'command':
                     context = [referenced, *context]
                 if state.preference and decision.format == 'normal':
                     context = [{'role': 'user', 'content': 'Previously requested style: ' + state.preference}, *context]
@@ -534,7 +561,7 @@ class WebEngine:
             await emit('status', {'stage': 'verifying'})
             clock = perf_counter()
             checked_evidence = evidence if direct else prompt_evidence
-            displayed, check, citations = checked_answer(original_question, raw, checked_evidence)
+            displayed, check, citations = checked_answer(original_question, raw, checked_evidence, staging=op)
             if (not direct and evidence and check['reason'] == 'missing_or_invalid_citations'
                     and len(decision_timing.get('attempts', [])) <= 1 and evidence[0].get('similarity', 0) > .48):
                 recovery_started = perf_counter()
@@ -549,7 +576,9 @@ class WebEngine:
                     await emit('status', {'stage': 'generating'})
                     repaired, repair_timing = await self.complete(repair_tokens, 112, emit)
                     await emit('status', {'stage': 'verifying'})
-                    repaired_display, repaired_check, repaired_citations = checked_answer(original_question, repaired, checked_evidence)
+                    repaired_display, repaired_check, repaired_citations = checked_answer(
+                        original_question, repaired, checked_evidence, staging=op,
+                    )
                     if self.capture_raw:
                         metadata['evaluation_citation_repair'] = {'initial_raw': raw, 'initial_check': check,
                                                                  'repair_raw': repaired, 'repair_check': repaired_check,
@@ -558,8 +587,6 @@ class WebEngine:
                         raw, displayed, check, citations = repaired, repaired_display, repaired_check, repaired_citations
                 metadata['timings']['recovery'] += perf_counter() - recovery_started
             metadata.update(sources=evidence or [], citations=citations, check=check)
-            if citations and citations['valid'] and (command := earlier_command({'content': displayed})):
-                state = replace(state, command=state.command if decision.kind == 'verify' and state.command else command)
             metadata['conversation_state'] = asdict(state)
             metadata['advance_anchor'] = bool(citations and citations['valid'] and decision.format != 'command')
             if self.capture_raw:

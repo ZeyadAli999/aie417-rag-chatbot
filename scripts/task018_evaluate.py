@@ -145,10 +145,13 @@ def summarize_conversations(report):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('sets', nargs='+', choices=[*BENCHMARK_FILES, 'fresh', 'historical'])
+    parser.add_argument('sets', nargs='+', choices=[*BENCHMARK_FILES, 'fresh', 'historical', 'targeted'])
     parser.add_argument('--port', type=int, default=8502)
     parser.add_argument('--experiment', default=EXPERIMENT)
+    parser.add_argument('--fixture', type=Path, help='Required user-turn fixture for the targeted set.')
     args = parser.parse_args()
+    if 'targeted' in args.sets and not args.fixture:
+        parser.error('targeted requires --fixture')
     output = result_path('original', args.experiment).parent
     with httpx.Client(base_url=f'http://127.0.0.1:{args.port}', timeout=150, trust_env=False) as client:
         ready = readiness(client)
@@ -156,8 +159,12 @@ def main():
             if name in BENCHMARK_FILES:
                 run_benchmark(client, ready, name, args.experiment)
                 continue
-            paths = ([ROOT / 'conversation' / 'task018-fresh.json'] if name == 'fresh'
-                     else [Path(entry) for entry in read(ROOT / 'task018-manifest.json')['historical_replay']])
+            if name == 'targeted':
+                paths = [args.fixture]
+            elif name == 'fresh':
+                paths = [ROOT / 'conversation' / 'task018-fresh.json']
+            else:
+                paths = [Path(entry) for entry in read(ROOT / 'task018-manifest.json')['historical_replay']]
             report = run_conversations(client, ready, name, paths, output)
             write_json(output / f'{name}-summary.json', summarize_conversations(report))
 

@@ -105,7 +105,8 @@ export function Evaluation() {
   useEffect(() => {
     request<Entry[]>('/api/evaluations').then(items => {
       setEntries(items)
-      if (items.some(item => item.id === 'task018-offline' && item.sets.includes('original'))) setExperiment('task018-offline')
+      const latest = items.filter(item => item.sets.includes('original')).at(-1)
+      if (latest) setExperiment(latest.id)
     }).catch(error => setProblem(error.message))
     request<ConversationRun[]>('/api/evaluation-conversations').then(setConversationRuns).catch(() => {})
   }, [])
