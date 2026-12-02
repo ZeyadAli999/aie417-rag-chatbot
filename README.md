@@ -15,7 +15,7 @@ powershell.exe -NoProfile -File .\Launch-LabFix-Web.ps1
 
 The launcher opens [LabFix AI](http://127.0.0.1:8502/) and shows whether the model is ready. Use Ctrl+C to stop the API and model together. The launcher accepts `-CheckOnly`, `-Build`, `-NoBrowser`, and `-Port`. On a clean extraction, follow the one-time acquisition and build steps below.
 
-The offline release uses Qwen3-4B Q4_K_M, llama.cpp b12868 with 24 Vulkan layers, a 2,048-token context, and CPU MiniLM embeddings. The final paired web run covers 18 original and six challenge questions, plus seven regression questions. Recorded outputs include wrong or incomplete answers with valid citations. The historical and fresh conversation replays use separate fixtures and results. [Release results and limitations](docs/task018-offline-release.md) · [Instructor guide](docs/instructor-guide.md) · [AI assistance disclosure](docs/ai-assistance.md)
+The offline release uses Qwen3-4B Q4_K_M, llama.cpp b12868 with 24 Vulkan layers, a 2,048-token context, and CPU MiniLM embeddings. TASK-019 checks the identified Git command-scope failures and repeats the original 18 questions and six challenges in both modes. TASK-018 preserves the seven-question regression and its historical and fresh replays. Recorded outputs include wrong or incomplete answers with valid citations. [Final safety audit](docs/task019-safety-audit.md) · [TASK-018 results](docs/task018-offline-release.md) · [Instructor guide](docs/instructor-guide.md) · [AI assistance disclosure](docs/ai-assistance.md)
 
 ## How answers are produced
 

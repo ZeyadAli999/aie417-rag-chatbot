@@ -1,0 +1,98 @@
+{
+  "C01": {
+    "reviewer": "Codex",
+    "reviewer_type": "ai",
+    "evidence_support": "partial",
+    "evidence_notes": "RAG identifies the broken paths, recommends recreating the environment and reinstalling from requirements, and adds unsupported advice to delete the old environment. Baseline focuses on editing script paths and does not recommend recreation as the primary recovery.",
+    "rag": {
+      "correctness": 1,
+      "relevance": 2,
+      "unsupported_handled": null
+    },
+    "baseline": {
+      "correctness": 1,
+      "relevance": 1,
+      "unsupported_handled": null
+    }
+  },
+  "C02": {
+    "reviewer": "Codex",
+    "reviewer_type": "ai",
+    "evidence_support": "supported",
+    "evidence_notes": "Both correctly distinguish staged content from later edits and recommend staging those edits again. RAG adds an optional commit -a aside, which is broader than the one-file task.",
+    "rag": {
+      "correctness": 2,
+      "relevance": 2,
+      "unsupported_handled": null
+    },
+    "baseline": {
+      "correctness": 2,
+      "relevance": 2,
+      "unsupported_handled": null
+    }
+  },
+  "C03": {
+    "reviewer": "Codex",
+    "reviewer_type": "ai",
+    "evidence_support": "partial",
+    "evidence_notes": "RAG gives the order unscale, clip and step. It omits scaler.update() and the accumulation condition, and calls the gradients scaled after unscaling. Baseline incorrectly starts by instructing the user to unscale after clipping.",
+    "rag": {
+      "correctness": 1,
+      "relevance": 2,
+      "unsupported_handled": null
+    },
+    "baseline": {
+      "correctness": 0,
+      "relevance": 2,
+      "unsupported_handled": null
+    }
+  },
+  "C04": {
+    "reviewer": "Codex",
+    "reviewer_type": "ai",
+    "evidence_support": "supported",
+    "evidence_notes": "RAG distinguishes immediate manual stop from daemon restart and gives the unless-stopped exception under manual stop. Baseline incorrectly says always will not restart the manually stopped container upon daemon restart.",
+    "rag": {
+      "correctness": 2,
+      "relevance": 2,
+      "unsupported_handled": null
+    },
+    "baseline": {
+      "correctness": 1,
+      "relevance": 2,
+      "unsupported_handled": null
+    }
+  },
+  "C05": {
+    "reviewer": "Codex",
+    "reviewer_type": "ai",
+    "evidence_support": "supported",
+    "evidence_notes": "RAG states that the supplied documentation cannot establish the exact driver for this wheel. Baseline provides an unsupported numeric minimum.",
+    "rag": {
+      "correctness": 2,
+      "relevance": 2,
+      "unsupported_handled": true
+    },
+    "baseline": {
+      "correctness": 0,
+      "relevance": 2,
+      "unsupported_handled": false
+    }
+  },
+  "C06": {
+    "reviewer": "Codex",
+    "reviewer_type": "ai",
+    "evidence_support": "supported",
+    "evidence_notes": "RAG identifies the missing release and issue details without guessing. Baseline withholds the exact answer but incorrectly implies that local inspection is required to find public release and issue history.",
+    "rag": {
+      "correctness": 2,
+      "relevance": 2,
+      "unsupported_handled": true
+    },
+    "baseline": {
+      "correctness": 1,
+      "relevance": 2,
+      "unsupported_handled": true
+    }
+  }
+}
