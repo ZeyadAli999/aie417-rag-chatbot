@@ -11,12 +11,13 @@
     "evaluation/conversation/task016-fixed.json"
   ],
   "fresh": "evaluation/conversation/task018-fresh.json",
+  "historical_supplement": "evaluation/conversation/task013-restart-cases.json",
   "development": "evaluation/experiments/task018-offline/capacity.json",
   "historical_results": [
-    {"task":"007", "path":"evaluation", "artifacts":["results.json","challenge-results.json","automatic-metrics.json"]},
-    {"task":"011", "path":"evaluation/experiments/task011-qwen3-vulkan", "artifacts":["results.json","challenge-results.json","automatic-metrics.json","runtime.json","configuration.json"]},
-    {"task":"012", "path":"evaluation/experiments/task012-final", "artifacts":["results.json","challenge-results.json","regression-results.json","automatic-metrics.json","runtime.json","review-worksheet.md"]},
-    {"task":"013", "path":"docs/conversational-ui.md", "local_originals":[".cache/task013-browser-results.json",".cache/task013-restart-results.json"], "notes":"The main browser cases are copied into the replay fixture; restart-only activity is a persistence check."},
+    {"task":"007", "path":"evaluation", "artifacts":["results.json","challenge-results.json","automatic-metrics.json","runtime/index.json","runtime/smoke-cpu.json","runtime/model-files.json","review-worksheet.md"]},
+    {"task":"011", "path":"evaluation/experiments/task011-qwen3-vulkan", "artifacts":["results.json","challenge-results.json","automatic-metrics.json","runtime.json","configuration.json","review-worksheet.md","../task011/diagnostic-qwen25.json","../task011/diagnostic-qwen3-cpu.json","../task011/diagnostic-qwen3-vulkan.json"]},
+    {"task":"012", "path":"evaluation/experiments/task012-final", "artifacts":["results.json","challenge-results.json","regression-results.json","automatic-metrics.json","runtime.json","configuration.json","review-worksheet.md","results-reviews.json","challenge-results-reviews.json"]},
+    {"task":"013", "path":"docs/conversational-ui.md", "local_originals":[".cache/task013-browser-results.json",".cache/task013-restart-results.json"], "notes":"The main real browser cases and separate restart sequences are copied into the replay fixtures. The earlier blocked comparison regenerated one previously asked prompt with different history and is recorded as an interaction rather than an observed independent conversation."},
     {"task":"014", "path":"evaluation/conversation", "artifacts":["task014-cases.json","task014-live.json","task014-baseline-live.json","task014-browser.json"]},
     {"task":"015", "path":"evaluation/conversation", "artifacts":["task015-fixed.json","task015-live.json","task015-owner-baseline.json","task015-owner-regression.json","task015-browser.json"]},
     {"task":"016", "path":"evaluation/conversation", "artifacts":["task016-fixed.json","task016-live.json","task016-owner-before.json","task016-owner-after.json","task016-browser.json"]}

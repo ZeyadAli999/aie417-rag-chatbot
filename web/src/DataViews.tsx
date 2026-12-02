@@ -72,7 +72,7 @@ function DocumentPreview({data, onClose}: {data: SourceMeta & {text: string}; on
 
 interface Entry {id: string; label: string; sets: string[]}
 interface SavedAnswer {answer: string; generation_seconds: number; total_seconds?: number; insufficient: boolean}
-interface ConversationRun {label: string; conversations: number; turns: number; median_seconds: number | null; technical_median_seconds?: number | null}
+interface ConversationRun {label: string; conversations: number; turns: number; median_seconds: number | null; technical_median_seconds?: number | null; timing_scope?: string}
 interface SavedEvaluation {
   metrics: {
     cases: number; answerable_cases: number; k: number; hit_at_k: number | null; recall_at_k: number | null;
@@ -182,7 +182,7 @@ export function Evaluation() {
         <p className="metric-note">Automatic replay counts and timings. Answer correctness is reviewed separately.</p>
         <dl className="facts">{conversationRuns.map(run => <div key={run.label}>
           <dt>{run.label}</dt><dd>{run.conversations} chats · {run.turns} turns
-            {run.median_seconds !== null && ' · ' + run.median_seconds.toFixed(2) + ' s median'}
+            {run.median_seconds !== null && ' · ' + run.median_seconds.toFixed(2) + ' s ' + (run.timing_scope ? 'browser' : 'server') + ' median'}
             {run.technical_median_seconds != null && ' · ' + run.technical_median_seconds.toFixed(2) + ' s technical median'}</dd>
         </div>)}</dl>
       </section>}

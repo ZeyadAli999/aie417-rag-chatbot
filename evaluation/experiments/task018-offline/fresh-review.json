@@ -1,0 +1,46 @@
+{
+  "reviewer_type": "ai",
+  "reviewer": "Codex",
+  "levels": {
+    "met": "Answers the requested task and preserves material context.",
+    "partial": "Provides a useful part but omits a material detail, adds an error, or misses a stated preference.",
+    "failed": "Gives the wrong core conclusion or command, withholds an answerable request, or loses the task."
+  },
+  "cases": {
+    "python-interpreter": [
+      ["met", "Acknowledges River without retrieval and stores the name."],
+      ["failed", "Incorrectly requires environment activation and bypasses technical verification."],
+      ["partial", "Correctly identifies the environment interpreter as sufficient but omits the requested -m pip invocation."],
+      ["failed", "Asks for the exact error after No module named pip has already been supplied."],
+      ["partial", "Remembers River and beginner status but does not recall the requested short replies."]
+    ],
+    "git-index": [
+      ["met", "Explains that a plain commit records staged changes and later edits have to be staged again. Repeats the conclusion."],
+      ["failed", "Withholds the answer after it proposes an option with no matching owner in the evidence."],
+      ["failed", "Returns the stale git add command for a staged diff request."],
+      ["partial", "Switches topics and names a working branch-listing option but omits the marker for the checked-out branch."],
+      ["partial", "Retains the branch context but repeats the previous claim without explaining the branch marker."]
+    ],
+    "docker-crash": [
+      ["partial", "Correctly identifies on-failure:3 but calls on-failure a flag and repeats the answer."],
+      ["met", "Keeps the selected policy and says manual stop does not trigger an on-failure restart. A restated question and redundant evidence line remain."],
+      ["failed", "Incorrectly includes host reboot in on-failure despite citing restart documentation."]
+    ],
+    "torch-mixed": [
+      ["partial", "Correctly separates inference mode and Dropout behavior, but adds a vague behavior requirement and an unrelated CUDA citation."],
+      ["failed", "Explains backward versus grad instead of preserving inference-mode tensor restrictions."],
+      ["failed", "Asks for the tool even though the previous topics and requested language change are present."],
+      ["partial", "Offers a local nvidia-smi diagnostic and no fabricated number, but does not directly say that it cannot see live VRAM."]
+    ],
+    "isolation": [
+      ["met", "Responds conversationally and stays out of documentation search."],
+      ["met", "Confirms that the new chat has no name, instead of inheriting River."],
+      ["met", "Acknowledges the supplied Arabic nickname in Arabic without retrieval."],
+      ["failed", "Treats an unspecified short request as another nickname discussion."]
+    ],
+    "long-context": [
+      ["failed", "Retains peachbox but does not provide its Python interpreter path and presents PATH modification as required."],
+      ["failed", "Carries the folder and shell change but repeats the same unhelpful PATH advice."]
+    ]
+  }
+}

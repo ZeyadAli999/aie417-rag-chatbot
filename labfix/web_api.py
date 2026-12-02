@@ -214,6 +214,9 @@ def create_app(db_path=None, engine_factory=WebEngine, serve_frontend=True):
         root = ROOT / 'evaluation'
         release = root / 'experiments' / 'task018-offline'
         entries = []
+        task013 = root / 'conversation' / 'task013-browser-summary.json'
+        if task013.exists():
+            entries.append({'label': 'TASK-013 historical browser run', **read_json(task013)})
         for task in ('014', '015', '016'):
             trace = read_json(root / 'conversation' / f'task{task}-live.json')
             if not isinstance(trace, dict) or not trace.get('cases'):

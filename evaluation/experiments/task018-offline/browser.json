@@ -1,0 +1,483 @@
+{
+  "checks": [
+    "Real cited answers, local source excerpts and Escape dismissal",
+    "Command block rendering, regeneration without duplicate turns and reload persistence",
+    "Saved conversation opens from history at 390 × 844 with no page overflow",
+    "Offline Evaluation loads release and initial benchmarks; library loads the 903-chunk index and document text",
+    "Shift+Enter inserts a newline; Enter submits; cancellation displays no assistant answer",
+    "New browser and restarted backend restored the persisted chat, command and local evidence",
+    "The restarted dashboard displays the completed historical and fresh replay summaries"
+  ],
+  "cases": [
+    {
+      "id": "task014-owner-pdf",
+      "turns": [
+        {
+          "text": "Hey, how are you?",
+          "progress_ms": 4.799999997019768,
+          "first_verified_text_ms": 29922.79999999702,
+          "answer": "I'm just a AI assistant here to help with troubleshooting and other tasks. How can I assist you today?",
+          "route": "reply",
+          "timings": {
+            "routing": 2.361029099993175,
+            "recovery": 0.00001930000144056976,
+            "decision_prompt_processing": 1.1775419999999999,
+            "decision_first_native_chunk": 1.1805346000037389,
+            "total": 29.85132440000598
+          },
+          "citation_ids": [],
+          "source_count": 0
+        },
+        {
+          "text": "How can I install pip if it is missing?",
+          "progress_ms": 6.0999999940395355,
+          "first_verified_text_ms": 8733.5,
+          "answer": "To install pip when it is missing, use the `ensurepip` module to bootstrap ``pip`` into an existing Python installation or virtual environment. This process installs ``pip`` if it is not already present. The `ensurepip` module is designed to handle the installation of ``pip`` when it is missing, especially in cases where it was skipped during Python installation or after explicit uninstallation. [source:python-ensurepip] Evidence: The components needed to bootstrap ``pip`` are included as internal parts of the package.",
+          "route": "new",
+          "timings": {
+            "routing": 2.392195399996126,
+            "recovery": 0.00046209999709390104,
+            "decision_prompt_processing": 1.4435799999999999,
+            "decision_first_native_chunk": 1.4466460999974515,
+            "retrieval": 0.3241998000012245,
+            "prompt_tokens": 732,
+            "generation": 5.949681199999759,
+            "first_native_chunk": 1.259721799986437,
+            "prompt_processing": 1.182547,
+            "decode": 4.689335,
+            "generated_tokens": 107,
+            "truncated": false,
+            "verification": 0.0010522000084165484,
+            "total": 8.676272500000778
+          },
+          "citation_ids": [
+            "python-ensurepip"
+          ],
+          "source_count": 5
+        },
+        {
+          "text": "Are u sure?",
+          "progress_ms": 8.700000002980232,
+          "first_verified_text_ms": 8483.70000000298,
+          "answer": "I am sure. The `ensurepip` module is used to bootstrap ``pip`` into an existing Python installation or virtual environment when ``pip`` is missing. This process installs ``pip`` if it is not already present, especially in cases where it was skipped during Python installation or after explicit uninstallation. [source:python-ensurepip] Evidence: The components needed to bootstrap ``pip`` are included as internal parts of the package.",
+          "route": "verify",
+          "timings": {
+            "routing": 2.7782405000034487,
+            "recovery": 0.00010430000838823617,
+            "decision_prompt_processing": 1.785563,
+            "decision_first_native_chunk": 1.8764456999924732,
+            "retrieval": 0.051446400000713766,
+            "prompt_tokens": 943,
+            "generation": 5.590985399991041,
+            "first_native_chunk": 1.6630464999907417,
+            "prompt_processing": 1.5888740000000001,
+            "decode": 3.927061,
+            "generated_tokens": 91,
+            "truncated": false,
+            "verification": 0.0003954000130761415,
+            "total": 8.4316184999916
+          },
+          "citation_ids": [
+            "python-ensurepip"
+          ],
+          "source_count": 5
+        },
+        {
+          "text": "What about Windows?",
+          "progress_ms": 11,
+          "first_verified_text_ms": 10075.29999999702,
+          "answer": "The `ensurepip` module can be used on Windows to bootstrap ``pip`` into an existing Python installation or virtual environment when ``pip`` is missing. This process installs ``pip`` if it is not already present, especially in cases where it was skipped during Python installation or after explicit uninstallation. On Windows, use the ``py`` Python launcher in combination with the ``-m`` switch to run the appropriate copy of ``pip``. [source:python-ensurepip] Evidence: The components needed to bootstrap ``pip`` are included as internal parts of the package.",
+          "route": "follow",
+          "timings": {
+            "routing": 2.4940292999963276,
+            "recovery": 0.0004566999996313825,
+            "decision_prompt_processing": 1.614453,
+            "decision_first_native_chunk": 1.6903399000002537,
+            "retrieval": 0.04110249999212101,
+            "prompt_tokens": 1082,
+            "generation": 7.474943200009875,
+            "first_native_chunk": 1.7958217999985209,
+            "prompt_processing": 1.743084,
+            "decode": 5.6783909999999995,
+            "generated_tokens": 117,
+            "truncated": false,
+            "verification": 0.0003542000049492344,
+            "total": 10.019015500001842
+          },
+          "citation_ids": [
+            "python-ensurepip"
+          ],
+          "source_count": 5
+        },
+        {
+          "text": "Explain it more simply.",
+          "progress_ms": 9.200000002980232,
+          "first_verified_text_ms": 13649.89999999106,
+          "answer": "On Windows, use the `py` launcher with `-m pip` to install or reinstall pip. This helps bootstrap pip into your Python setup if it's missing. The `ensurepip` module handles this process automatically. [source:python-ensurepip] Evidence: The components needed to bootstrap ``pip`` are included as internal parts of the package.",
+          "route": "transform",
+          "timings": {
+            "routing": 2.749263899997459,
+            "recovery": 5.479620099999011,
+            "decision_prompt_processing": 1.854374,
+            "decision_first_native_chunk": 1.9340910999890184,
+            "retrieval": 0.000019800005247816443,
+            "prompt_tokens": 1122,
+            "generation": 5.359256299998378,
+            "first_native_chunk": 1.7968374000047334,
+            "prompt_processing": 1.750311,
+            "decode": 3.561541,
+            "generated_tokens": 80,
+            "truncated": false,
+            "verification": 5.480017999987467,
+            "total": 13.600953000001027
+          },
+          "citation_ids": [
+            "python-ensurepip"
+          ],
+          "source_count": 5
+        },
+        {
+          "text": "Can you show me the previous command?",
+          "progress_ms": 12.599999994039536,
+          "first_verified_text_ms": 8231.29999999702,
+          "answer": "The previous command to install or reinstall pip on Windows is `py -m ensurepip`. This command uses the `py` launcher to run the `ensurepip` module, which bootstraps pip into your Python installation if it's missing. [source:python-ensurepip] Evidence: The components needed to bootstrap ``pip`` are included as internal parts of the package.",
+          "route": "transform",
+          "timings": {
+            "routing": 2.7523598999978276,
+            "recovery": 0.00024149999080691487,
+            "decision_prompt_processing": 1.769048,
+            "decision_first_native_chunk": 1.8547188000084134,
+            "retrieval": 0.00002059999678749591,
+            "prompt_tokens": 1111,
+            "generation": 5.409566799993627,
+            "first_native_chunk": 1.8202989999990677,
+            "prompt_processing": 1.74601,
+            "decode": 3.5886419999999997,
+            "generated_tokens": 77,
+            "truncated": false,
+            "verification": 0.0004847000091103837,
+            "total": 8.173290300008375
+          },
+          "citation_ids": [
+            "python-ensurepip"
+          ],
+          "source_count": 5
+        }
+      ]
+    },
+    {
+      "id": "docker-crash",
+      "turns": [
+        {
+          "text": "I need a container restarted after crashes, but after three retries it should give up. Which Docker restart policy fits?",
+          "progress_ms": 4.4000000059604645,
+          "first_verified_text_ms": 12683.70000000298,
+          "answer": "The `on-failure:3` policy would restart the container on failure up to three times. This policy is specified in the `on-failure` flag with `:max-retries` set to 3. [source:docker-restart]  \nThe `on-failure` policy restarts the container if it exits due to an error, and it allows specifying a maximum number of retries. [source:docker-restart]  \nThe `on-failure:3` policy ensures the container is restarted up to three times on failure, after which it should stop trying. [source:docker-restart]  \nThe `on-failure:3` policy is suitable for restarting a container after crashes with a maximum of three retries. [source:docker-restart]  \nEvidence: `on-failure:3` restart policy restarts the container on failure up to three times. [source:docker-restart]",
+          "route": "new",
+          "timings": {
+            "routing": 2.0998480999987805,
+            "recovery": 0.00008759999764151871,
+            "decision_prompt_processing": 1.238019,
+            "decision_first_native_chunk": 1.315270099992631,
+            "retrieval": 0.055003200002829544,
+            "prompt_tokens": 805,
+            "generation": 10.456616299998132,
+            "first_native_chunk": 1.4345296999963466,
+            "prompt_processing": 1.400354,
+            "decode": 9.021464,
+            "generated_tokens": 187,
+            "truncated": false,
+            "verification": 0.0003997000021627173,
+            "total": 12.621589999995194
+          },
+          "citation_ids": [
+            "docker-restart",
+            "docker-restart",
+            "docker-restart",
+            "docker-restart",
+            "docker-restart"
+          ],
+          "source_count": 5
+        },
+        {
+          "text": "Does it behave the same after a manual stop?",
+          "progress_ms": 8.099999994039536,
+          "first_verified_text_ms": 10657.59999999404,
+          "answer": "Does the `on-failure:3` policy behave the same after a manual stop? No, the `on-failure:3` policy does not restart the container if it is manually stopped. The `on-failure` policy only restarts the container if it exits due to an error, and it does not account for manual stops. [source:docker-restart]  \nEvidence: The `on-failure` policy only restarts the container if it exits due to an error, and it does not restart the container if it is manually stopped. [source:docker-restart]",
+          "route": "verify",
+          "timings": {
+            "routing": 2.970347299997229,
+            "recovery": 0.00012919999426230788,
+            "decision_prompt_processing": 1.593934,
+            "decision_first_native_chunk": 1.6537737999897217,
+            "retrieval": 0.04657019999285694,
+            "prompt_tokens": 1105,
+            "generation": 7.574313599994639,
+            "first_native_chunk": 1.8860282999958145,
+            "prompt_processing": 1.840967,
+            "decode": 5.687536,
+            "generated_tokens": 120,
+            "truncated": false,
+            "verification": 0.00039260000630747527,
+            "total": 10.601651699995273
+          },
+          "citation_ids": [
+            "docker-restart",
+            "docker-restart"
+          ],
+          "source_count": 5
+        },
+        {
+          "text": "No, I meant after I reboot the host.",
+          "progress_ms": 10.099999994039536,
+          "first_verified_text_ms": 10886.5,
+          "answer": "Does the `on-failure:3` policy behave the same after a host reboot? Yes, the `on-failure:3` policy will restart the container if it exits due to an error after a host reboot. This is because the policy is designed to restart the container if it exits with a non-zero exit code, which includes scenarios where the host is rebooted. [source:docker-restart]  \nEvidence: The `on-failure:3` policy restarts the container if it exits due to an error, including after a host reboot. [source:docker-restart]",
+          "route": "check",
+          "timings": {
+            "routing": 2.8478968999988865,
+            "recovery": 0.0001176999940071255,
+            "decision_prompt_processing": 1.847777,
+            "decision_first_native_chunk": 1.9363975999876857,
+            "retrieval": 0.04566709999926388,
+            "prompt_tokens": 1209,
+            "generation": 7.9260555999935605,
+            "first_native_chunk": 2.0019288000039523,
+            "prompt_processing": 1.950083,
+            "decode": 5.923161,
+            "generated_tokens": 121,
+            "truncated": false,
+            "verification": 0.00037310000334400684,
+            "total": 10.830814000000828
+          },
+          "citation_ids": [
+            "docker-restart",
+            "docker-restart"
+          ],
+          "source_count": 5
+        }
+      ]
+    },
+    {
+      "id": "owner-git-browser-excerpt",
+      "turns": [
+        {
+          "text": "I accidentally staged a file. How do I undo that?",
+          "progress_ms": 3.4000000059604645,
+          "first_verified_text_ms": 2455.5,
+          "answer": "Run `git restore --staged path/to/file`, replacing `path/to/file` with your file’s path. It removes the change from staging and keeps your working copy edits. [source:git-commit]",
+          "route": "new",
+          "timings": {
+            "routing": 2.3429274999944028,
+            "recovery": 0.00006520000169984996,
+            "decision_prompt_processing": 1.305218,
+            "decision_first_native_chunk": 1.4327640999981668,
+            "retrieval": 0.049610599991865456,
+            "generation": 0,
+            "verification": 0.0007102000090526417,
+            "total": 2.3933405999996467
+          },
+          "citation_ids": [
+            "git-commit"
+          ],
+          "source_count": 5
+        },
+        {
+          "text": "Will that delete my file?",
+          "progress_ms": 5.799999997019768,
+          "first_verified_text_ms": 6808.399999991059,
+          "answer": "The `git restore --staged` command will not delete your file. It only removes the changes from the staging area without affecting the content of your working directory. [source:git-commit]",
+          "route": "verify",
+          "timings": {
+            "routing": 2.4824232999962987,
+            "recovery": 0.0001272999943466857,
+            "decision_prompt_processing": 1.434639,
+            "decision_first_native_chunk": 1.4374533999944106,
+            "retrieval": 0.04801299999235198,
+            "prompt_tokens": 1210,
+            "generation": 4.231324100008351,
+            "first_native_chunk": 2.0795320000033826,
+            "prompt_processing": 2.0345619999999998,
+            "decode": 2.150924,
+            "generated_tokens": 42,
+            "truncated": false,
+            "verification": 0.0003944999916711822,
+            "total": 6.770964499999536
+          },
+          "citation_ids": [
+            "git-commit"
+          ],
+          "source_count": 5
+        },
+        {
+          "text": "Nah, I wanna keep the file.",
+          "progress_ms": 6.200000002980232,
+          "first_verified_text_ms": 2785.2000000029802,
+          "answer": "```\ngit restore --staged path/to/file\n```\n\n[source:git-commit]",
+          "route": "transform",
+          "timings": {
+            "routing": 2.7324532000056934,
+            "recovery": 0.00011029999586753547,
+            "decision_prompt_processing": 1.696681,
+            "decision_first_native_chunk": 1.7918922000098974,
+            "retrieval": 0.000012799995602108538,
+            "generation": 0,
+            "verification": 0.0002826999989338219,
+            "total": 2.732807899999898
+          },
+          "citation_ids": [
+            "git-commit"
+          ],
+          "source_count": 5
+        },
+        {
+          "text": "Just tell me what to type.",
+          "progress_ms": 8.699999988079071,
+          "first_verified_text_ms": 3475.8999999910593,
+          "answer": "```\ngit restore --staged path/to/file\n```\n\n[source:git-commit]",
+          "route": "transform",
+          "timings": {
+            "routing": 3.416238000005251,
+            "recovery": 0.00012909999350085855,
+            "decision_prompt_processing": 1.8616400000000002,
+            "decision_first_native_chunk": 1.864513699998497,
+            "retrieval": 0.000013999990187585354,
+            "generation": 0,
+            "verification": 0.0003770000039367005,
+            "total": 3.4166946000041207
+          },
+          "citation_ids": [
+            "git-commit"
+          ],
+          "source_count": 5
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "blockedURLs": [
+    "https://labfix-offline-probe.invalid"
+  ],
+  "initialReadiness": "starting",
+  "readiness": {
+    "status": "ready",
+    "stage": "ready",
+    "timings": {
+      "model": 5.979005599991069,
+      "embedding": 23.50086359999841,
+      "index": 1.8994517999963136,
+      "priming": 2.363109199999599,
+      "readiness": 28.454845000000205
+    },
+    "runtime": {
+      "model": "Qwen/Qwen3-4B-GGUF",
+      "revision": "bc640142c66e1fdd12af0bd68f40445458f3869b",
+      "weight": "Qwen3-4B-Q4_K_M.gguf",
+      "sha256": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+      "release": "b12868",
+      "release_commit": "3e23348afe000eb584a1536f2ee07edb01b01a26",
+      "device": "Vulkan0",
+      "gpu_layers": 24,
+      "context": 2048,
+      "threads": 6,
+      "slots": 1,
+      "batch": 256,
+      "microbatch": 128,
+      "flash_attention": "on",
+      "kv_type_k": "f16",
+      "kv_type_v": "f16",
+      "cache_prompt": false,
+      "log_verbosity": 2,
+      "thinking": false,
+      "sampling": {
+        "temperature": 0.7,
+        "top_p": 0.8,
+        "top_k": 20,
+        "min_p": 0,
+        "presence_penalty": 1.5,
+        "seed": 417,
+        "samplers": [
+          "penalties",
+          "top_k",
+          "top_p",
+          "min_p",
+          "temperature"
+        ]
+      }
+    }
+  },
+  "restartInitialReadiness": "starting",
+  "restartFirstTechnical": {
+    "text": "How can I list my local branches?",
+    "progress_ms": 5.799999997019768,
+    "first_verified_text_ms": 33492.70000000298,
+    "answer": "To list local branches, use `git branch` without any options. This will display all local branches. The `-a` option lists both local and remote-tracking branches, while `-r` lists only remote-tracking branches. The `--list` option can be used with patterns to filter branches. Evidence: [source:git-branch]",
+    "route": "new",
+    "timings": {
+      "routing": 2.0384410999977263,
+      "recovery": 0.000024899985874071717,
+      "decision_prompt_processing": 1.215413,
+      "decision_first_native_chunk": 1.2179979999928037,
+      "retrieval": 0.14259170000150334,
+      "prompt_tokens": 901,
+      "generation": 4.989224799996009,
+      "first_native_chunk": 1.604828900002758,
+      "prompt_processing": 1.555321,
+      "decode": 3.383711,
+      "generated_tokens": 69,
+      "truncated": false,
+      "verification": 0.0011682000040309504,
+      "total": 33.42326349999348
+    },
+    "citation_ids": [
+      "git-branch"
+    ],
+    "source_count": 5
+  },
+  "restartReadiness": {
+    "status": "ready",
+    "stage": "ready",
+    "timings": {
+      "model": 3.3063421999977436,
+      "embedding": 22.282536600003368,
+      "index": 1.8952064000040991,
+      "priming": 1.9488267000124324,
+      "readiness": 26.691085099999327
+    },
+    "runtime": {
+      "model": "Qwen/Qwen3-4B-GGUF",
+      "revision": "bc640142c66e1fdd12af0bd68f40445458f3869b",
+      "weight": "Qwen3-4B-Q4_K_M.gguf",
+      "sha256": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+      "release": "b12868",
+      "release_commit": "3e23348afe000eb584a1536f2ee07edb01b01a26",
+      "device": "Vulkan0",
+      "gpu_layers": 24,
+      "context": 2048,
+      "threads": 6,
+      "slots": 1,
+      "batch": 256,
+      "microbatch": 128,
+      "flash_attention": "on",
+      "kv_type_k": "f16",
+      "kv_type_v": "f16",
+      "cache_prompt": false,
+      "log_verbosity": 2,
+      "thinking": false,
+      "sampling": {
+        "temperature": 0.7,
+        "top_p": 0.8,
+        "top_k": 20,
+        "min_p": 0,
+        "presence_penalty": 1.5,
+        "seed": 417,
+        "samplers": [
+          "penalties",
+          "top_k",
+          "top_p",
+          "min_p",
+          "temperature"
+        ]
+      }
+    }
+  }
+}

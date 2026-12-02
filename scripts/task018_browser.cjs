@@ -5,11 +5,12 @@ const { join } = require('node:path')
 const { chromium } = require(process.env.LABFIX_PLAYWRIGHT || 'playwright')
 
 const origin = 'http://127.0.0.1:' + (process.env.LABFIX_BROWSER_PORT || '8502')
-const screenshotDir = 'docs/screenshots/task018'
-const reportPath = 'evaluation/experiments/task018-offline/browser.json'
-const persistedPath = '.cache/task018-browser-chat.json'
+const screenshotDir = process.env.LABFIX_BROWSER_SCREENSHOTS || '.cache/task018-browser-screenshots'
+const reportPath = process.env.LABFIX_BROWSER_REPORT || '.cache/task018-browser-report.json'
+const persistedPath = process.env.LABFIX_BROWSER_PERSISTENCE || '.cache/task018-browser-chat.json'
 const restart = process.argv.includes('--restart')
-const report = restart ? JSON.parse(readFileSync(reportPath)) : { checks: [], cases: [], errors: [], blockedURLs: [] }
+const interactions = process.argv.includes('--interactions')
+const report = restart || interactions ? JSON.parse(readFileSync(reportPath)) : { checks: [], cases: [], errors: [], blockedURLs: [] }
 const fixture = path => JSON.parse(readFileSync('evaluation/conversation/' + path + '.json'))
 
 async function request(path) {
@@ -137,6 +138,10 @@ async function regular(browser) {
   await mobile.screenshot({ path: join(screenshotDir, 'conversation-mobile.png') })
   report.checks.push('Saved conversation opens from history at 390 × 844 with no page overflow')
 
+  await verifyInteractions(desktop)
+}
+
+async function verifyInteractions(desktop) {
   await desktop.getByRole('button', { name: 'Evaluation', exact: true }).click()
   await desktop.getByText('Retrieval and answer coverage').waitFor()
   assert.equal(await desktop.getByLabel('Experiment').inputValue(), 'task018-offline')
@@ -147,7 +152,7 @@ async function regular(browser) {
   await desktop.getByRole('button', { name: 'Knowledge Library', exact: true }).click()
   await desktop.getByText('903', { exact: true }).waitFor()
   await desktop.getByRole('button', { name: 'Read document' }).first().click()
-  assert(await desktop.getByRole('dialog').isVisible())
+  await desktop.getByRole('dialog').waitFor({ state: 'visible' })
   await desktop.getByRole('button', { name: 'Close', exact: true }).click()
   report.checks.push('Offline Evaluation loads release and initial benchmarks; library loads the 903-chunk index and document text')
 
@@ -163,12 +168,15 @@ async function regular(browser) {
   report.checks.push('Shift+Enter inserts a newline; Enter submits; cancellation displays no assistant answer')
   const blocked = await desktop.evaluate(() => fetch('https://labfix-offline-probe.invalid/').then(() => false, () => true))
   assert(blocked && report.blockedURLs.includes('https://labfix-offline-probe.invalid'))
+  delete report.failure
 }
 
 async function verifyRestart(browser) {
   const saved = JSON.parse(readFileSync(persistedPath))
   const page = await browserPage(browser, 1440, 900)
-  await open(page)
+  report.restartInitialReadiness = await open(page)
+  report.restartFirstTechnical = await ask(page, 'How can I list my local branches?')
+  assert.match(report.restartFirstTechnical.answer, /git branch/)
   await page.getByRole('button', { name: 'I accidentally staged a file. How do I undo that?', exact: true }).click()
   await page.getByTestId('assistant-message').last().waitFor()
   const persisted = await request('/api/conversations/' + saved.id)
@@ -177,13 +185,25 @@ async function verifyRestart(browser) {
   assert(persisted.messages.at(-1).metadata.sources.length > 0)
   report.checks.push('New browser and restarted backend restored the persisted chat, command and local evidence')
   report.restartReadiness = await request('/api/readiness')
+  await page.getByRole('button', { name: 'Evaluation', exact: true }).click()
+  await page.getByText('TASK-018 historical replay', { exact: true }).waitFor()
+  await page.screenshot({ path: join(screenshotDir, 'evaluation-desktop.png') })
+  await page.getByRole('heading', { name: 'Multi-turn conversations' }).locator('..').screenshot({
+    path: join(screenshotDir, 'conversation-evaluation.png'),
+  })
+  report.checks.push('The restarted dashboard displays the completed historical and fresh replay summaries')
 }
 
 async function main() {
   mkdirSync(screenshotDir, { recursive: true })
   const browser = await chromium.launch({ channel: 'msedge', headless: true, args: ['--disable-gpu'] })
   try {
-    await (restart ? verifyRestart(browser) : regular(browser))
+    if (restart) await verifyRestart(browser)
+    else if (interactions) {
+      const desktop = await browserPage(browser, 1440, 900)
+      await open(desktop)
+      await verifyInteractions(desktop)
+    } else await regular(browser)
     assert.deepEqual(report.errors, [])
   } catch (error) {
     report.failure = error.message
