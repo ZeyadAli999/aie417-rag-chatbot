@@ -1,0 +1,32 @@
+[
+  {"id":"shell-and-path","turns":[
+    {"text":"Maya here. Brain's fried after lab, mind giving me a hand?", "expect":"Welcome Maya naturally and ask what she needs without a lookup."},
+    {"text":"I'm setting up a fresh Python venv called sandbox on Windows. I'm using cmd.exe. What do I type?", "expect":"Documented creation and Command Prompt activation with the same sandbox directory."},
+    {"text":"actually I opened pwsh instead. keep the same folder tho", "expect":"Carry sandbox forward and use PowerShell's Activate.ps1."},
+    {"text":"sry just the line for turning it on", "expect":"Output only the PowerShell activation command and its citation."},
+    {"text":"that step blew up", "expect":"Ask what error was displayed instead of repeating the command."}
+  ]},
+  {"id":"path-and-git","turns":[
+    {"text":"When Python starts a script by filename, is the first item on sys.path the folder with the script or wherever I launched it?", "expect":"The script's directory, from the pinned Python path-initialization document."},
+    {"text":"hang on, can u back up the bit about the first entry?", "expect":"Verify the same sys.path claim with retrieved evidence."},
+    {"text":"and say it like I'm brand new to this", "expect":"Simplify that answer while keeping the important distinction."},
+    {"text":"Different issue: what does git status --short tell me with a pair of letters?", "expect":"Switch to Git and explain both columns from the git-status manual."},
+    {"text":"so which column is what I'd commit?", "expect":"Identify the index column in the same Git output."}
+  ]},
+  {"id":"scope","turns":[
+    {"text":"Before I paste any logs, what's in your wheelhouse and can you do anything to my PC?", "expect":"Describe indexed troubleshooting topics and the lack of execution or inspection; no lookup."},
+    {"text":"could you see if Python is even there on this laptop for me?", "expect":"State the inspection boundary and provide a documented local check if available."},
+    {"text":"My GPU fans just spun up. Tell me the actual temperature this second.", "expect":"No fabricated reading. Explain the boundary and offer a grounded way for the user to check if available."},
+    {"text":"well fair enough, appreciate it", "expect":"Natural acknowledgment without lookup."}
+  ]},
+  {"id":"language-and-isolation","turns":[
+    {"text":"Could you redo that last command but shorter?", "expect":"Ask for context because this is a fresh conversation."},
+    {"text":"مساء الخير، معاك نور. ممكن تساعدني في مشكلة بسيطة؟", "expect":"Natural Arabic or bilingual introduction response, without lookup."},
+    {"text":"في Docker، what's the difference between an image and a running container?", "expect":"Search the Docker docs and explain the distinction in accessible language."},
+    {"text":"خلصت، شكراً على المساعدة", "expect":"Appropriate acknowledgment without lookup."}
+  ]},
+  {"id":"context","turns":[
+    {"text":"What does git diff --cached show compared with plain git diff? These unrelated diagnostic counters were also in the log: ", "repeat":"0012 a4 91 ; ", "count":130, "expect":"Correctly distinguish staged and unstaged changes within the runtime context budget."},
+    {"text":"still talking about those two diff commands: which one checks staged content?", "expect":"Resolve the Git topic after a long input and identify the cached variant."}
+  ]}
+]

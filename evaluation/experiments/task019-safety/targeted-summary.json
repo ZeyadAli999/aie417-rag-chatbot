@@ -1,0 +1,9 @@
+{
+  "conversations": 3,
+  "turns": 13,
+  "technical_turns": 13,
+  "valid_citation_turns": 13,
+  "withheld_turns": 0,
+  "median_seconds": 2.330176499992376,
+  "technical_median_seconds": 2.330176499992376
+}

@@ -1,0 +1,7 @@
+[
+  {"id":"task013-browser-restart-context","turns":[
+    {"text":"How can I bootstrap pip if it is missing?"},
+    {"text":"How can I limit a Docker container’s memory?"},
+    {"text":"Explain it more simply."}
+  ]}
+]

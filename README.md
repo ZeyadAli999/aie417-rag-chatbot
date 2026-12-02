@@ -1,16 +1,41 @@
 # LabFix AI
 
-LabFix AI answers development troubleshooting questions using official Python, Git, PyTorch, and Docker documentation. The Streamlit app shows the retrieved evidence alongside the answer and can compare it with a response from the same model without retrieval.
+LabFix AI helps students troubleshoot Python environments, Git workflows, Docker containers, and PyTorch development using 24 pinned upstream documents. The React application runs locally with saved SQLite chats, inspectable sources, and an Evaluation page covering the historical runs and the final offline release.
 
 For lightweight development on Python 3.12, install `requirements-dev.txt` and run `python -m pytest -q`. The suite needs no model weights or GPU. GitHub CI uses the same dependency file.
 
-TASK-012 keeps the TASK-011 Qwen3 runtime and adds a bounded grounding check. The final archive contains 48 benchmark answers and 14 separate regression answers, with raw text, displayed text, and verification decisions. See the [final reliability report](docs/final-reliability.md), [instructor discussion guide](docs/instructor-guide.md), and [AI assistance disclosure](docs/ai-assistance.md). The [TASK-011 recovery report](docs/recovery.md) and [TASK-007 runtime report](docs/runtime.md#completed-benchmarks) preserve the earlier evidence.
+## Launch LabFix AI 2.0 on Windows
+
+With the pinned models and the existing `.venv-labfix` environment prepared, install the web API dependencies once. Node.js 22.12 or later is required to build the web UI on the first launch.
+
+```powershell
+.\.venv-labfix\Scripts\python.exe -m pip install -r requirements-web-api.txt
+powershell.exe -NoProfile -File .\Launch-LabFix-Web.ps1
+```
+
+The launcher opens [LabFix AI](http://127.0.0.1:8502/) and shows whether the model is ready. Use Ctrl+C to stop the API and model together. The launcher accepts `-CheckOnly`, `-Build`, `-NoBrowser`, and `-Port`. On a clean extraction, follow the one-time acquisition and build steps below.
+
+The offline release uses Qwen3-4B Q4_K_M, llama.cpp b12868 with 24 Vulkan layers, a 2,048-token context, and CPU MiniLM embeddings. TASK-019 checks the identified Git command-scope failures and repeats the original 18 questions and six challenges in both modes. TASK-018 preserves the seven-question regression and its historical and fresh replays. Recorded outputs include wrong or incomplete answers with valid citations. [Final safety audit](docs/task019-safety-audit.md) · [TASK-018 results](docs/task018-offline-release.md) · [Instructor guide](docs/instructor-guide.md) · [AI assistance disclosure](docs/ai-assistance.md)
 
 ## How answers are produced
 
-LabFix normalizes the source markup and creates overlapping chunks with the MiniLM tokenizer. MiniLM embeds each chunk and question into 384 dimensions. NumPy computes cosine similarity from dot products and vector norms, then selects the highest-scoring chunks with stable tie ordering. RAG sends the five highest-ranked chunks and the question to Qwen's chat template. Baseline sends the same question without excerpts and uses the same model revision, runtime, sampling, and output budget. Citation syntax and source IDs are checked separately. Correctness and claim support require review.
+LabFix embeds 903 overlapping chunks with MiniLM. The web app searches using the routed query and, where useful, the user’s wording. It retrieves cosine candidates with explicit NumPy operations, reranks with weighted term coverage and source diversity, and selects up to five source chunks. The answer prompt retains relevant sections and fits them around the active conversation context. The baseline uses the same local model and routing without excerpts. The standalone Streamlit experiment retains plain NumPy cosine Top-K. [Architecture and verification boundaries](docs/architecture.md)
 
-## Run the final app
+## Prepare a new Windows checkout once
+
+Use 64-bit Python 3.12 and Node.js 22.12 or newer. These commands download dependencies, one embedding model, one local inference model, and the pinned Vulkan build. Use the prepared environment and built frontend for offline starts.
+
+```powershell
+py -3.12 -m venv .venv-labfix
+.\.venv-labfix\Scripts\python.exe -m pip install -r requirements.txt -r requirements-web-api.txt -r requirements-dev.txt
+.\.venv-labfix\Scripts\python.exe -m labfix.verify download --embedding-only
+.\.venv-labfix\Scripts\python.exe -m labfix.acquire --runtime vulkan
+powershell.exe -NoProfile -File .\Launch-LabFix-Web.ps1 -Build
+```
+
+The launcher reads the cached assets, binds to loopback, and runs one resident inference process. External links in the Sources drawer still require internet access. [Offline test and reproduction commands](docs/task018-offline-release.md)
+
+## Run the Streamlit fallback
 
 From the repository root, use this command if the environment and pinned models are already prepared:
 
@@ -32,7 +57,7 @@ python -m labfix.acquire --runtime vulkan
 
 If you already have verified MiniLM weights, skip the embedding download.
 
-The measured RTX 3050 run used the verified `Vulkan0` device, 24 offloaded layers, 2,048 context tokens, 256 output tokens, and CPU embeddings. Use `llama-server.exe --list-devices` to confirm the NVIDIA device name on your system. For CPU-only operation, acquire the CPU archive and set `LABFIX_GPU_LAYERS=0` and `LABFIX_LLAMA_DEVICE=none`. CPU-only is a different runtime profile.
+The historical Streamlit RTX 3050 run used the verified `Vulkan0` device, 24 offloaded layers, 2,048 context tokens, 256 output tokens, and CPU embeddings. Use `llama-server.exe --list-devices` to confirm the NVIDIA device name on your system. For CPU-only operation, acquire the CPU archive and set `LABFIX_GPU_LAYERS=0` and `LABFIX_LLAMA_DEVICE=none`. CPU-only is a different runtime profile.
 
 ```powershell
 $env:HF_HUB_OFFLINE='1'

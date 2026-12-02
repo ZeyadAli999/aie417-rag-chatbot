@@ -1,0 +1,778 @@
+[
+  {
+    "context": 2048,
+    "runtime": {
+      "model": "Qwen/Qwen3-4B-GGUF",
+      "revision": "bc640142c66e1fdd12af0bd68f40445458f3869b",
+      "weight": "Qwen3-4B-Q4_K_M.gguf",
+      "sha256": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+      "release": "b12868",
+      "release_commit": "3e23348afe000eb584a1536f2ee07edb01b01a26",
+      "device": "Vulkan0",
+      "gpu_layers": 24,
+      "context": 2048,
+      "threads": 6,
+      "slots": 1,
+      "batch": 256,
+      "microbatch": 128,
+      "flash_attention": "on",
+      "kv_type_k": "f16",
+      "kv_type_v": "f16",
+      "cache_prompt": false,
+      "log_verbosity": 4,
+      "thinking": false,
+      "sampling": {
+        "temperature": 0.7,
+        "top_p": 0.8,
+        "top_k": 20,
+        "min_p": 0.0,
+        "presence_penalty": 1.5,
+        "seed": 417,
+        "samplers": [
+          "penalties",
+          "top_k",
+          "top_p",
+          "min_p",
+          "temperature"
+        ]
+      }
+    },
+    "readiness_seconds": 4.8722982999897795,
+    "server_load_seconds": 4.29854350000096,
+    "short": {
+      "answer": "For an ordinary tracked file, the two Git short-status columns represent the status of the index (X) and the status of the working tree (Y). [source:dev]",
+      "prompt_tokens": 114,
+      "generated_tokens": 37,
+      "prompt_processing_seconds": 0.28674700000000003,
+      "decode_seconds": 1.478132,
+      "tokens_per_second": 24.355064365022876,
+      "truncated": false,
+      "reasoning_tags_generated": false,
+      "effective_sampling": {
+        "temperature": 0.699999988079071,
+        "top_p": 0.800000011920929,
+        "top_k": 20,
+        "min_p": 0.0,
+        "presence_penalty": 1.5,
+        "seed": 417,
+        "samplers": [
+          "penalties",
+          "top_k",
+          "top_p",
+          "min_p",
+          "temperature"
+        ]
+      },
+      "wall_seconds": 1.7743172999907983
+    },
+    "shared_context": {
+      "answer": "For an ordinary tracked file, the first column shows the status of the index (staged changes) and the second column shows the status of the working tree (unstaged changes) [source:dev].",
+      "prompt_tokens": 1242,
+      "generated_tokens": 43,
+      "prompt_processing_seconds": 2.1301729999999997,
+      "decode_seconds": 2.160446,
+      "tokens_per_second": 19.440430355583985,
+      "truncated": false,
+      "reasoning_tags_generated": false,
+      "effective_sampling": {
+        "temperature": 0.699999988079071,
+        "top_p": 0.800000011920929,
+        "top_k": 20,
+        "min_p": 0.0,
+        "presence_penalty": 1.5,
+        "seed": 417,
+        "samplers": [
+          "penalties",
+          "top_k",
+          "top_p",
+          "min_p",
+          "temperature"
+        ]
+      },
+      "wall_seconds": 4.363878500007559
+    },
+    "long_context": {
+      "answer": "For an ordinary tracked file, the first column shows the status of the index (staged changes) and the second column shows the status of the working tree (unstaged changes) [source:dev].",
+      "prompt_tokens": 1467,
+      "generated_tokens": 43,
+      "prompt_processing_seconds": 2.437296,
+      "decode_seconds": 2.0174790000000002,
+      "tokens_per_second": 20.818060559738168,
+      "truncated": false,
+      "reasoning_tags_generated": false,
+      "effective_sampling": {
+        "temperature": 0.699999988079071,
+        "top_p": 0.800000011920929,
+        "top_k": 20,
+        "min_p": 0.0,
+        "presence_penalty": 1.5,
+        "seed": 417,
+        "samplers": [
+          "penalties",
+          "top_k",
+          "top_p",
+          "min_p",
+          "temperature"
+        ]
+      },
+      "wall_seconds": 4.508081100007985
+    },
+    "development": [
+      {
+        "preset": "reference",
+        "case": "git-column",
+        "question": "For an ordinary tracked file, what do the two Git short-status columns mean?",
+        "source": "For paths with merge conflicts these fields have different meanings. Otherwise X shows the status of the index, and Y shows the status of the working tree.",
+        "output_budget": 256,
+        "configured_sampling_overrides": {},
+        "answer": "For an ordinary tracked file, the two Git short-status columns represent the status of the index (X) and the status of the working tree (Y). [source:dev]",
+        "prompt_tokens": 114,
+        "generated_tokens": 37,
+        "prompt_processing_seconds": 0.251236,
+        "decode_seconds": 1.4478710000000001,
+        "tokens_per_second": 24.864093555296016,
+        "truncated": false,
+        "reasoning_tags_generated": false,
+        "effective_sampling": {
+          "temperature": 0.699999988079071,
+          "top_p": 0.800000011920929,
+          "top_k": 20,
+          "min_p": 0.0,
+          "presence_penalty": 1.5,
+          "seed": 417,
+          "samplers": [
+            "penalties",
+            "top_k",
+            "top_p",
+            "min_p",
+            "temperature"
+          ]
+        },
+        "wall_seconds": 1.913223099996685
+      },
+      {
+        "preset": "reference",
+        "case": "python-isolated",
+        "question": "Does python -I load packages from my user site directory?",
+        "source": "Run Python in isolated mode. This also implies -E, -P and -s. In isolated mode sys.path contains neither the script’s directory nor the user’s site-packages directory.",
+        "output_budget": 256,
+        "configured_sampling_overrides": {},
+        "answer": "No, in isolated mode (using `python -I`), packages are not loaded from the user's site directory. Isolated mode implies `-E`, `-P`, and `-s`, and in this mode, `sys.path` contains neither the script’s directory nor the user’s site-packages directory. [source:dev]",
+        "prompt_tokens": 117,
+        "generated_tokens": 67,
+        "prompt_processing_seconds": 0.208921,
+        "decode_seconds": 2.485443,
+        "tokens_per_second": 26.554622254463286,
+        "truncated": false,
+        "reasoning_tags_generated": false,
+        "effective_sampling": {
+          "temperature": 0.699999988079071,
+          "top_p": 0.800000011920929,
+          "top_k": 20,
+          "min_p": 0.0,
+          "presence_penalty": 1.5,
+          "seed": 417,
+          "samplers": [
+            "penalties",
+            "top_k",
+            "top_p",
+            "min_p",
+            "temperature"
+          ]
+        },
+        "wall_seconds": 2.743660499996622
+      },
+      {
+        "preset": "reference",
+        "case": "torch-grad",
+        "question": "Does model.eval() stop autograd from computing gradients?",
+        "source": "Evaluation mode is not a mechanism to locally disable gradient computation. It is completely orthogonal to no-grad mode and inference mode.",
+        "output_budget": 256,
+        "configured_sampling_overrides": {},
+        "answer": "No, model.eval() does not stop autograd from computing gradients. model.eval() is used to switch the module into evaluation mode, which affects the behavior of certain layers (such as dropout and batch normalization) rather than disabling gradient computation. Gradient computation is controlled by the torch.no_grad() context manager or by setting the requires_grad attribute of tensors. [source:dev]",
+        "prompt_tokens": 104,
+        "generated_tokens": 76,
+        "prompt_processing_seconds": 0.22111,
+        "decode_seconds": 2.8940010000000003,
+        "tokens_per_second": 25.915678674609993,
+        "truncated": false,
+        "reasoning_tags_generated": false,
+        "effective_sampling": {
+          "temperature": 0.699999988079071,
+          "top_p": 0.800000011920929,
+          "top_k": 20,
+          "min_p": 0.0,
+          "presence_penalty": 1.5,
+          "seed": 417,
+          "samplers": [
+            "penalties",
+            "top_k",
+            "top_p",
+            "min_p",
+            "temperature"
+          ]
+        },
+        "wall_seconds": 3.1642371000052663
+      },
+      {
+        "preset": "compact",
+        "case": "git-column",
+        "question": "For an ordinary tracked file, what do the two Git short-status columns mean?",
+        "source": "For paths with merge conflicts these fields have different meanings. Otherwise X shows the status of the index, and Y shows the status of the working tree.",
+        "output_budget": 192,
+        "configured_sampling_overrides": {},
+        "answer": "For an ordinary tracked file, the two Git short-status columns show the status of the index (X) and the status of the working tree (Y). [source:dev]  \nEvidence: Otherwise X shows the status of the index, and Y shows the status of the working tree.",
+        "prompt_tokens": 114,
+        "generated_tokens": 59,
+        "prompt_processing_seconds": 0.23366499999999998,
+        "decode_seconds": 2.213947,
+        "tokens_per_second": 26.19755576804684,
+        "truncated": false,
+        "reasoning_tags_generated": false,
+        "effective_sampling": {
+          "temperature": 0.699999988079071,
+          "top_p": 0.800000011920929,
+          "top_k": 20,
+          "min_p": 0.0,
+          "presence_penalty": 1.5,
+          "seed": 417,
+          "samplers": [
+            "penalties",
+            "top_k",
+            "top_p",
+            "min_p",
+            "temperature"
+          ]
+        },
+        "wall_seconds": 2.48738880000019
+      },
+      {
+        "preset": "compact",
+        "case": "python-isolated",
+        "question": "Does python -I load packages from my user site directory?",
+        "source": "Run Python in isolated mode. This also implies -E, -P and -s. In isolated mode sys.path contains neither the script’s directory nor the user’s site-packages directory.",
+        "output_budget": 192,
+        "configured_sampling_overrides": {},
+        "answer": "No, in isolated mode (python -I), the script does not load packages from the user's site directory. This is because isolated mode implies -E, -P, and -s, and in this mode, sys.path contains neither the script’s directory nor the user’s site-packages directory [source:dev].  \nEvidence: In isolated mode (python -I), sys.path contains neither the script’s directory nor the user’s site-packages directory.",
+        "prompt_tokens": 117,
+        "generated_tokens": 92,
+        "prompt_processing_seconds": 0.224344,
+        "decode_seconds": 3.544768,
+        "tokens_per_second": 25.671637748930255,
+        "truncated": false,
+        "reasoning_tags_generated": false,
+        "effective_sampling": {
+          "temperature": 0.699999988079071,
+          "top_p": 0.800000011920929,
+          "top_k": 20,
+          "min_p": 0.0,
+          "presence_penalty": 1.5,
+          "seed": 417,
+          "samplers": [
+            "penalties",
+            "top_k",
+            "top_p",
+            "min_p",
+            "temperature"
+          ]
+        },
+        "wall_seconds": 3.7886816000100225
+      },
+      {
+        "preset": "compact",
+        "case": "torch-grad",
+        "question": "Does model.eval() stop autograd from computing gradients?",
+        "source": "Evaluation mode is not a mechanism to locally disable gradient computation. It is completely orthogonal to no-grad mode and inference mode.",
+        "output_budget": 192,
+        "configured_sampling_overrides": {},
+        "answer": "No, model.eval() does not stop autograd from computing gradients. It is completely orthogonal to no-grad mode and inference mode [source:dev].  \nEvidence: Evaluation mode is not a mechanism to locally disable gradient computation.",
+        "prompt_tokens": 104,
+        "generated_tokens": 47,
+        "prompt_processing_seconds": 0.227977,
+        "decode_seconds": 1.6864849999999998,
+        "tokens_per_second": 27.27566506669197,
+        "truncated": false,
+        "reasoning_tags_generated": false,
+        "effective_sampling": {
+          "temperature": 0.699999988079071,
+          "top_p": 0.800000011920929,
+          "top_k": 20,
+          "min_p": 0.0,
+          "presence_penalty": 1.5,
+          "seed": 417,
+          "samplers": [
+            "penalties",
+            "top_k",
+            "top_p",
+            "min_p",
+            "temperature"
+          ]
+        },
+        "wall_seconds": 1.9519566999952076
+      },
+      {
+        "preset": "compact-low-temperature",
+        "case": "git-column",
+        "question": "For an ordinary tracked file, what do the two Git short-status columns mean?",
+        "source": "For paths with merge conflicts these fields have different meanings. Otherwise X shows the status of the index, and Y shows the status of the working tree.",
+        "output_budget": 192,
+        "configured_sampling_overrides": {
+          "temperature": 0.3,
+          "presence_penalty": 0.0
+        },
+        "answer": "For an ordinary tracked file, the two Git short-status columns show the status of the index (X) and the status of the working tree (Y). [source:dev]  \nEvidence: Otherwise X shows the status of the index, and Y shows the status of the working tree.",
+        "prompt_tokens": 114,
+        "generated_tokens": 59,
+        "prompt_processing_seconds": 0.200095,
+        "decode_seconds": 2.155219,
+        "tokens_per_second": 26.9114182827824,
+        "truncated": false,
+        "reasoning_tags_generated": false,
+        "effective_sampling": {
+          "temperature": 0.30000001192092896,
+          "top_p": 0.800000011920929,
+          "top_k": 20,
+          "min_p": 0.0,
+          "presence_penalty": 0.0,
+          "seed": 417,
+          "samplers": [
+            "penalties",
+            "top_k",
+            "top_p",
+            "min_p",
+            "temperature"
+          ]
+        },
+        "wall_seconds": 2.4155746000033105
+      },
+      {
+        "preset": "compact-low-temperature",
+        "case": "python-isolated",
+        "question": "Does python -I load packages from my user site directory?",
+        "source": "Run Python in isolated mode. This also implies -E, -P and -s. In isolated mode sys.path contains neither the script’s directory nor the user’s site-packages directory.",
+        "output_budget": 192,
+        "configured_sampling_overrides": {
+          "temperature": 0.3,
+          "presence_penalty": 0.0
+        },
+        "answer": "No, in isolated mode (python -I), the script does not load packages from the user's site directory. This is because isolated mode implies -E, -P, and -s, and in this mode, sys.path contains neither the script’s directory nor the user’s site-packages directory [source:dev].  \nEvidence: In isolated mode (python -I), sys.path contains neither the script’s directory nor the user’s site-packages directory.",
+        "prompt_tokens": 117,
+        "generated_tokens": 92,
+        "prompt_processing_seconds": 0.221554,
+        "decode_seconds": 3.5366750000000002,
+        "tokens_per_second": 25.730382350654217,
+        "truncated": false,
+        "reasoning_tags_generated": false,
+        "effective_sampling": {
+          "temperature": 0.30000001192092896,
+          "top_p": 0.800000011920929,
+          "top_k": 20,
+          "min_p": 0.0,
+          "presence_penalty": 0.0,
+          "seed": 417,
+          "samplers": [
+            "penalties",
+            "top_k",
+            "top_p",
+            "min_p",
+            "temperature"
+          ]
+        },
+        "wall_seconds": 3.8087378999916837
+      },
+      {
+        "preset": "compact-low-temperature",
+        "case": "torch-grad",
+        "question": "Does model.eval() stop autograd from computing gradients?",
+        "source": "Evaluation mode is not a mechanism to locally disable gradient computation. It is completely orthogonal to no-grad mode and inference mode.",
+        "output_budget": 192,
+        "configured_sampling_overrides": {
+          "temperature": 0.3,
+          "presence_penalty": 0.0
+        },
+        "answer": "No, model.eval() does not stop autograd from computing gradients. It is completely orthogonal to no-grad mode and inference mode [source:dev].  \nEvidence: Evaluation mode is not a mechanism to locally disable gradient computation.",
+        "prompt_tokens": 104,
+        "generated_tokens": 47,
+        "prompt_processing_seconds": 0.2318,
+        "decode_seconds": 1.708926,
+        "tokens_per_second": 26.917490868533804,
+        "truncated": false,
+        "reasoning_tags_generated": false,
+        "effective_sampling": {
+          "temperature": 0.30000001192092896,
+          "top_p": 0.800000011920929,
+          "top_k": 20,
+          "min_p": 0.0,
+          "presence_penalty": 0.0,
+          "seed": 417,
+          "samplers": [
+            "penalties",
+            "top_k",
+            "top_p",
+            "min_p",
+            "temperature"
+          ]
+        },
+        "wall_seconds": 1.9995664000016404
+      }
+    ],
+    "memory": {
+      "peak_process_plus_server_rss_mib": 3175.28,
+      "peak_server_rss_mib": 3132.26,
+      "device_used_at_start_mib": 1002,
+      "peak_device_used_mib": 2871,
+      "device_peak_delta_mib": 1869,
+      "backend_reported_buffers": [
+        {
+          "kind": "model",
+          "memory": "CPU_Mapped",
+          "mib": 1055.75
+        },
+        {
+          "kind": "model",
+          "memory": "Vulkan0",
+          "mib": 1624.44
+        },
+        {
+          "kind": "kv",
+          "memory": "CPU",
+          "mib": 104.0
+        },
+        {
+          "kind": "kv",
+          "memory": "Vulkan0",
+          "mib": 184.0
+        },
+        {
+          "kind": "compute",
+          "memory": "Vulkan0",
+          "mib": 29.23
+        },
+        {
+          "kind": "compute",
+          "memory": "Vulkan_Host",
+          "mib": 5.5
+        }
+      ],
+      "sampling_interval_seconds": 0.5
+    }
+  },
+  {
+    "context": 3072,
+    "runtime": {
+      "model": "Qwen/Qwen3-4B-GGUF",
+      "revision": "bc640142c66e1fdd12af0bd68f40445458f3869b",
+      "weight": "Qwen3-4B-Q4_K_M.gguf",
+      "sha256": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+      "release": "b12868",
+      "release_commit": "3e23348afe000eb584a1536f2ee07edb01b01a26",
+      "device": "Vulkan0",
+      "gpu_layers": 24,
+      "context": 3072,
+      "threads": 6,
+      "slots": 1,
+      "batch": 256,
+      "microbatch": 128,
+      "flash_attention": "on",
+      "kv_type_k": "f16",
+      "kv_type_v": "f16",
+      "cache_prompt": false,
+      "log_verbosity": 4,
+      "thinking": false,
+      "sampling": {
+        "temperature": 0.7,
+        "top_p": 0.8,
+        "top_k": 20,
+        "min_p": 0.0,
+        "presence_penalty": 1.5,
+        "seed": 417,
+        "samplers": [
+          "penalties",
+          "top_k",
+          "top_p",
+          "min_p",
+          "temperature"
+        ]
+      }
+    },
+    "readiness_seconds": 2.687421099995845,
+    "server_load_seconds": 2.5397866999992402,
+    "short": {
+      "answer": "For an ordinary tracked file, the two Git short-status columns represent the status of the index (X) and the status of the working tree (Y). [source:dev]",
+      "prompt_tokens": 114,
+      "generated_tokens": 37,
+      "prompt_processing_seconds": 0.228824,
+      "decode_seconds": 1.409514,
+      "tokens_per_second": 25.54071829013405,
+      "truncated": false,
+      "reasoning_tags_generated": false,
+      "effective_sampling": {
+        "temperature": 0.699999988079071,
+        "top_p": 0.800000011920929,
+        "top_k": 20,
+        "min_p": 0.0,
+        "presence_penalty": 1.5,
+        "seed": 417,
+        "samplers": [
+          "penalties",
+          "top_k",
+          "top_p",
+          "min_p",
+          "temperature"
+        ]
+      },
+      "wall_seconds": 1.6870774999988498
+    },
+    "shared_context": {
+      "answer": "For an ordinary tracked file, the first column shows the status of the index (staged changes) and the second column shows the status of the working tree (unstaged changes) [source:dev].",
+      "prompt_tokens": 1242,
+      "generated_tokens": 43,
+      "prompt_processing_seconds": 2.074747,
+      "decode_seconds": 1.88864,
+      "tokens_per_second": 22.238224330735342,
+      "truncated": false,
+      "reasoning_tags_generated": false,
+      "effective_sampling": {
+        "temperature": 0.699999988079071,
+        "top_p": 0.800000011920929,
+        "top_k": 20,
+        "min_p": 0.0,
+        "presence_penalty": 1.5,
+        "seed": 417,
+        "samplers": [
+          "penalties",
+          "top_k",
+          "top_p",
+          "min_p",
+          "temperature"
+        ]
+      },
+      "wall_seconds": 4.0071517000033055
+    },
+    "long_context": {
+      "answer": "For an ordinary tracked file, the first column shows the status of the index (whether the file is staged) and the second column shows the status of the working tree (whether the file is modified). [source:dev]",
+      "prompt_tokens": 2322,
+      "generated_tokens": 46,
+      "prompt_processing_seconds": 4.003242,
+      "decode_seconds": 2.646148,
+      "tokens_per_second": 17.00585152455569,
+      "truncated": false,
+      "reasoning_tags_generated": false,
+      "effective_sampling": {
+        "temperature": 0.699999988079071,
+        "top_p": 0.800000011920929,
+        "top_k": 20,
+        "min_p": 0.0,
+        "presence_penalty": 1.5,
+        "seed": 417,
+        "samplers": [
+          "penalties",
+          "top_k",
+          "top_p",
+          "min_p",
+          "temperature"
+        ]
+      },
+      "wall_seconds": 6.690705799992429
+    },
+    "memory": {
+      "peak_process_plus_server_rss_mib": 2793.22,
+      "peak_server_rss_mib": 2749.09,
+      "device_used_at_start_mib": 987,
+      "peak_device_used_mib": 2958,
+      "device_peak_delta_mib": 1971,
+      "backend_reported_buffers": [
+        {
+          "kind": "model",
+          "memory": "CPU_Mapped",
+          "mib": 1055.75
+        },
+        {
+          "kind": "model",
+          "memory": "Vulkan0",
+          "mib": 1624.44
+        },
+        {
+          "kind": "kv",
+          "memory": "CPU",
+          "mib": 156.0
+        },
+        {
+          "kind": "kv",
+          "memory": "Vulkan0",
+          "mib": 276.0
+        },
+        {
+          "kind": "compute",
+          "memory": "Vulkan0",
+          "mib": 29.23
+        },
+        {
+          "kind": "compute",
+          "memory": "Vulkan_Host",
+          "mib": 5.75
+        }
+      ],
+      "sampling_interval_seconds": 0.5
+    }
+  },
+  {
+    "context": 4096,
+    "runtime": {
+      "model": "Qwen/Qwen3-4B-GGUF",
+      "revision": "bc640142c66e1fdd12af0bd68f40445458f3869b",
+      "weight": "Qwen3-4B-Q4_K_M.gguf",
+      "sha256": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+      "release": "b12868",
+      "release_commit": "3e23348afe000eb584a1536f2ee07edb01b01a26",
+      "device": "Vulkan0",
+      "gpu_layers": 24,
+      "context": 4096,
+      "threads": 6,
+      "slots": 1,
+      "batch": 256,
+      "microbatch": 128,
+      "flash_attention": "on",
+      "kv_type_k": "f16",
+      "kv_type_v": "f16",
+      "cache_prompt": false,
+      "log_verbosity": 4,
+      "thinking": false,
+      "sampling": {
+        "temperature": 0.7,
+        "top_p": 0.8,
+        "top_k": 20,
+        "min_p": 0.0,
+        "presence_penalty": 1.5,
+        "seed": 417,
+        "samplers": [
+          "penalties",
+          "top_k",
+          "top_p",
+          "min_p",
+          "temperature"
+        ]
+      }
+    },
+    "readiness_seconds": 2.7099050999968313,
+    "server_load_seconds": 2.533993000004557,
+    "short": {
+      "answer": "For an ordinary tracked file, the two Git short-status columns represent the status of the index (X) and the status of the working tree (Y). [source:dev]",
+      "prompt_tokens": 114,
+      "generated_tokens": 37,
+      "prompt_processing_seconds": 0.224913,
+      "decode_seconds": 1.3689310000000001,
+      "tokens_per_second": 26.2978922969821,
+      "truncated": false,
+      "reasoning_tags_generated": false,
+      "effective_sampling": {
+        "temperature": 0.699999988079071,
+        "top_p": 0.800000011920929,
+        "top_k": 20,
+        "min_p": 0.0,
+        "presence_penalty": 1.5,
+        "seed": 417,
+        "samplers": [
+          "penalties",
+          "top_k",
+          "top_p",
+          "min_p",
+          "temperature"
+        ]
+      },
+      "wall_seconds": 1.625839200001792
+    },
+    "shared_context": {
+      "answer": "For an ordinary tracked file, the first column shows the status of the index (staged changes) and the second column shows the status of the working tree (unstaged changes) [source:dev].",
+      "prompt_tokens": 1242,
+      "generated_tokens": 43,
+      "prompt_processing_seconds": 2.049428,
+      "decode_seconds": 1.865096,
+      "tokens_per_second": 22.518948086318346,
+      "truncated": false,
+      "reasoning_tags_generated": false,
+      "effective_sampling": {
+        "temperature": 0.699999988079071,
+        "top_p": 0.800000011920929,
+        "top_k": 20,
+        "min_p": 0.0,
+        "presence_penalty": 1.5,
+        "seed": 417,
+        "samplers": [
+          "penalties",
+          "top_k",
+          "top_p",
+          "min_p",
+          "temperature"
+        ]
+      },
+      "wall_seconds": 3.9371443999989424
+    },
+    "long_context": {
+      "answer": "For an ordinary tracked file, the first column shows the status of the index (staged changes) and the second column shows the status of the working tree (unstaged changes) [source:dev].",
+      "prompt_tokens": 3177,
+      "generated_tokens": 43,
+      "prompt_processing_seconds": 5.274744,
+      "decode_seconds": 2.821151,
+      "tokens_per_second": 14.887540581840534,
+      "truncated": false,
+      "reasoning_tags_generated": false,
+      "effective_sampling": {
+        "temperature": 0.699999988079071,
+        "top_p": 0.800000011920929,
+        "top_k": 20,
+        "min_p": 0.0,
+        "presence_penalty": 1.5,
+        "seed": 417,
+        "samplers": [
+          "penalties",
+          "top_k",
+          "top_p",
+          "min_p",
+          "temperature"
+        ]
+      },
+      "wall_seconds": 8.140776499989443
+    },
+    "memory": {
+      "peak_process_plus_server_rss_mib": 2842.26,
+      "peak_server_rss_mib": 2797.68,
+      "device_used_at_start_mib": 1003,
+      "peak_device_used_mib": 3033,
+      "device_peak_delta_mib": 2030,
+      "backend_reported_buffers": [
+        {
+          "kind": "model",
+          "memory": "CPU_Mapped",
+          "mib": 1055.75
+        },
+        {
+          "kind": "model",
+          "memory": "Vulkan0",
+          "mib": 1624.44
+        },
+        {
+          "kind": "kv",
+          "memory": "CPU",
+          "mib": 208.0
+        },
+        {
+          "kind": "kv",
+          "memory": "Vulkan0",
+          "mib": 368.0
+        },
+        {
+          "kind": "compute",
+          "memory": "Vulkan0",
+          "mib": 29.23
+        },
+        {
+          "kind": "compute",
+          "memory": "Vulkan_Host",
+          "mib": 6.0
+        }
+      ],
+      "sampling_interval_seconds": 0.5
+    }
+  }
+]

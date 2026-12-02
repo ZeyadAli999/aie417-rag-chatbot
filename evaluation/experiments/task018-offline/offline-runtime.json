@@ -1,0 +1,15 @@
+{
+  "python_mib": 837.6,
+  "native_mib": 4609.1,
+  "native_established_tcp_remote": [
+    "127.0.0.1"
+  ],
+  "gpu_used_total_mib": "2730, 4096",
+  "python_external_dns_denied": true,
+  "startup_and_shutdown_checks": [
+    "First and restart served on loopback",
+    "Application shutdown complete on both runs",
+    "No llama-server process and no API listener after each run"
+  ],
+  "socket_observation_scope": "Established TCP snapshot during the real browser run"
+}

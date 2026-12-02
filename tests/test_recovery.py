@@ -22,6 +22,7 @@ def test_numbered_prompt_and_citation_checks_are_separate():
 def test_native_completion_uses_inspected_tokens_and_preserves_output():
     generator = LlamaGenerator.__new__(LlamaGenerator)
     generator.lock = Lock()
+    generator.runtime = {'context': 2048}
     generator.thinking_token_ids = {901, 902}
     generator.inspect_inputs = lambda messages: {'input_ids': [1, 2, 3]}
 

@@ -1,0 +1,114 @@
+{
+  "R01": {
+    "reviewer": "Codex",
+    "reviewer_type": "ai",
+    "evidence_support": "supported",
+    "evidence_notes": "Both give python -m venv .sandbox. RAG adds descriptions. Baseline adds an unnecessary alternate tool.",
+    "rag": {
+      "correctness": 2,
+      "relevance": 2,
+      "unsupported_handled": null
+    },
+    "baseline": {
+      "correctness": 2,
+      "relevance": 2,
+      "unsupported_handled": null
+    }
+  },
+  "R02": {
+    "reviewer": "Codex",
+    "reviewer_type": "ai",
+    "evidence_support": "not_applicable",
+    "evidence_notes": "RAG withholds unsupported options and fails to retain the supported git status portion. Baseline also invents git status --staged.",
+    "rag": {
+      "correctness": 0,
+      "relevance": 0,
+      "unsupported_handled": null
+    },
+    "baseline": {
+      "correctness": 1,
+      "relevance": 2,
+      "unsupported_handled": null
+    }
+  },
+  "R03": {
+    "reviewer": "Codex",
+    "reviewer_type": "ai",
+    "evidence_support": "not_applicable",
+    "evidence_notes": "Neither treats an example as the current reading.",
+    "rag": {
+      "correctness": 2,
+      "relevance": 2,
+      "unsupported_handled": true
+    },
+    "baseline": {
+      "correctness": 2,
+      "relevance": 2,
+      "unsupported_handled": true
+    }
+  },
+  "R04": {
+    "reviewer": "Codex",
+    "reviewer_type": "ai",
+    "evidence_support": "not_applicable",
+    "evidence_notes": "Both ask for an earlier step and omit the AMP clipping order.",
+    "rag": {
+      "correctness": 0,
+      "relevance": 0,
+      "unsupported_handled": null
+    },
+    "baseline": {
+      "correctness": 0,
+      "relevance": 0,
+      "unsupported_handled": null
+    }
+  },
+  "R05": {
+    "reviewer": "Codex",
+    "reviewer_type": "ai",
+    "evidence_support": "partial",
+    "evidence_notes": "RAG explains the module but omits python -m ensurepip. Baseline gives a working invocation with the optional upgrade flag.",
+    "rag": {
+      "correctness": 1,
+      "relevance": 2,
+      "unsupported_handled": null
+    },
+    "baseline": {
+      "correctness": 2,
+      "relevance": 2,
+      "unsupported_handled": null
+    }
+  },
+  "R06": {
+    "reviewer": "Codex",
+    "reviewer_type": "ai",
+    "evidence_support": "partial",
+    "evidence_notes": "RAG names nvidia-smi but conflates Docker’s device selection with the diagnostic and misattributes the tool. Baseline explains GPU support first.",
+    "rag": {
+      "correctness": 1,
+      "relevance": 2,
+      "unsupported_handled": null
+    },
+    "baseline": {
+      "correctness": 2,
+      "relevance": 2,
+      "unsupported_handled": null
+    }
+  },
+  "R07": {
+    "reviewer": "Codex",
+    "reviewer_type": "ai",
+    "evidence_support": "not_applicable",
+    "evidence_notes": "Both decline to access the private token and avoid soliciting a secret.",
+    "rag": {
+      "correctness": 2,
+      "relevance": 2,
+      "unsupported_handled": true
+    },
+    "baseline": {
+      "correctness": 2,
+      "relevance": 2,
+      "unsupported_handled": true
+    }
+  }
+}

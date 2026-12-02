@@ -1,0 +1,413 @@
+{
+  "cases": [
+    [
+      {
+        "text": "I accidentally staged a file that I don't want to commit. How do I undo that without losing my changes?",
+        "progress_ms": 4.600000008940697,
+        "first_text_ms": 2315.5,
+        "answer": "Run `git restore --staged path/to/file`, replacing `path/to/file` with your file’s path. It removes the change from staging and keeps your working copy edits. [source:git-commit]",
+        "route": "new",
+        "timings": {
+          "routing": 2.2072116999916034,
+          "recovery": 0.00005909999890718609,
+          "decision_prompt_processing": 1.370101,
+          "decision_first_native_chunk": 1.457255699991947,
+          "retrieval": 0.04958149998856243,
+          "generation": 0,
+          "verification": 0.00046349999320227653,
+          "total": 2.2573574999987613
+        },
+        "recovery": "standalone_with_false_reference",
+        "validation_error": null,
+        "sources": [
+          "git-commit:4350",
+          "git-commit:4500",
+          "git-commit:450",
+          "git-add:2850",
+          "git-add:900"
+        ],
+        "check": {
+          "version": "capability-and-options-v1",
+          "method": "deterministic",
+          "action": "unchanged",
+          "reason": null,
+          "options": [
+            {
+              "command": "git restore",
+              "option": "--staged",
+              "supporting_chunks": [
+                "git-commit:4350",
+                "git-commit:4500"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "text": "U SURE",
+        "progress_ms": 4.5,
+        "first_text_ms": 8157.79999999702,
+        "answer": "Yes, the `git restore --staged` command is used to revert changes that have been staged but not yet committed. It removes the staged changes from the index (staging area) but leaves the working tree (your file edits) intact. This allows you to undo staging without losing your local modifications. [source:git-commit]",
+        "route": "verify",
+        "timings": {
+          "routing": 2.213241699995706,
+          "recovery": 0.00009289999434258789,
+          "decision_prompt_processing": 1.3692339999999998,
+          "decision_first_native_chunk": 1.3717460000043502,
+          "retrieval": 0.0425157000136096,
+          "prompt_tokens": 1472,
+          "generation": 5.860641699997359,
+          "first_native_chunk": 2.431920300005004,
+          "prompt_processing": 2.33749,
+          "decode": 3.4281260000000002,
+          "generated_tokens": 69,
+          "truncated": false,
+          "verification": 0.0003806999884545803,
+          "total": 8.125118700001622
+        },
+        "recovery": "reference_recovered",
+        "validation_error": "invalid_reference",
+        "sources": [
+          "git-commit:4350",
+          "git-commit:4500",
+          "git-commit:450",
+          "git-add:2850",
+          "git-add:900"
+        ],
+        "check": {
+          "version": "capability-and-options-v1",
+          "method": "deterministic",
+          "action": "unchanged",
+          "reason": null,
+          "options": [
+            {
+              "command": "git restore",
+              "option": "--staged",
+              "supporting_chunks": [
+                "git-commit:4350",
+                "git-commit:4500"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "text": "Will that delete my file?",
+        "progress_ms": 7.9000000059604645,
+        "first_text_ms": 8114,
+        "answer": "No, `git restore --staged` does not delete your file. It only removes the staged changes from the index (staging area) but keeps your working tree (local file edits) intact. This allows you to undo staging without losing your local modifications [source:git-commit].",
+        "route": "verify",
+        "timings": {
+          "routing": 2.672902000005706,
+          "recovery": 0.00010829999519046396,
+          "decision_prompt_processing": 1.6237139999999999,
+          "decision_first_native_chunk": 1.7197283999994397,
+          "retrieval": 0.052597900008549914,
+          "prompt_tokens": 1528,
+          "generation": 5.341259799999534,
+          "first_native_chunk": 2.4768947000120534,
+          "prompt_processing": 2.3877159999999997,
+          "decode": 2.86331,
+          "generated_tokens": 59,
+          "truncated": false,
+          "verification": 0.0005447000003186986,
+          "total": 8.07768189998751
+        },
+        "recovery": "reference_recovered",
+        "validation_error": "invalid_reference",
+        "sources": [
+          "git-commit:4350",
+          "git-commit:4500",
+          "git-commit:450",
+          "git-add:2850",
+          "git-add:900"
+        ],
+        "check": {
+          "version": "capability-and-options-v1",
+          "method": "deterministic",
+          "action": "unchanged",
+          "reason": null,
+          "options": [
+            {
+              "command": "git restore",
+              "option": "--staged",
+              "supporting_chunks": [
+                "git-commit:4350",
+                "git-commit:4500"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "text": "Nah, I wanna keep the file but remove it from staging.",
+        "progress_ms": 10.200000002980232,
+        "first_text_ms": 6109.79999999702,
+        "answer": "Nah, I wanna keep the file but remove it from staging. [source:git-commit]",
+        "route": "follow",
+        "timings": {
+          "routing": 2.597249099999317,
+          "recovery": 0.00031629999284632504,
+          "decision_prompt_processing": 1.665028,
+          "decision_first_native_chunk": 1.7635401000006823,
+          "retrieval": 0.05898370000068098,
+          "prompt_tokens": 1523,
+          "generation": 3.3932529000012437,
+          "first_native_chunk": 2.480027500001597,
+          "prompt_processing": 2.395457,
+          "decode": 0.912064,
+          "generated_tokens": 21,
+          "truncated": false,
+          "verification": 0.00010119999933522195,
+          "total": 6.060578200005693
+        },
+        "recovery": "reference_recovered",
+        "validation_error": "invalid_reference",
+        "sources": [
+          "git-commit:4350",
+          "git-commit:4500",
+          "git-commit:450",
+          "git-add:2850",
+          "git-add:900"
+        ],
+        "check": {
+          "version": "capability-and-options-v1",
+          "method": "deterministic",
+          "action": "unchanged",
+          "reason": null,
+          "options": []
+        }
+      },
+      {
+        "text": "Just tell me what to type.",
+        "progress_ms": 11.600000008940697,
+        "first_text_ms": 2835,
+        "answer": "```\ngit restore --staged path/to/file\n```\n\n[source:git-commit]",
+        "route": "transform",
+        "timings": {
+          "routing": 2.775187899998855,
+          "recovery": 0.00014139999984763563,
+          "decision_prompt_processing": 1.563642,
+          "decision_first_native_chunk": 1.6622033000021474,
+          "retrieval": 0.00001960000372491777,
+          "generation": 0,
+          "verification": 0.0005514999938895926,
+          "total": 2.775859000001219
+        },
+        "recovery": "command_format",
+        "validation_error": "technical_content_in_direct_reply",
+        "sources": [
+          "git-commit:4350",
+          "git-commit:4500",
+          "git-commit:450",
+          "git-add:2850",
+          "git-add:900"
+        ],
+        "check": {
+          "version": "capability-and-options-v1",
+          "method": "deterministic",
+          "action": "unchanged",
+          "reason": null,
+          "options": [
+            {
+              "command": "git restore",
+              "option": "--staged",
+              "supporting_chunks": [
+                "git-commit:4350",
+                "git-commit:4500"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "text": "What if I only want to give it 512 MB?",
+        "progress_ms": 12.5,
+        "first_text_ms": 2461.5,
+        "answer": "Do you mean system RAM, GPU memory (VRAM), or a Docker container limit?",
+        "route": "clarify",
+        "timings": {
+          "routing": 2.416279199998826,
+          "recovery": 0.0001419000036548823,
+          "decision_prompt_processing": 1.525832,
+          "decision_first_native_chunk": 1.529322600006708,
+          "total": 2.4163219000038225
+        },
+        "recovery": "ambiguous_memory",
+        "validation_error": "invalid_reference",
+        "sources": [],
+        "check": {
+          "action": "conversational",
+          "reason": "invalid_reference"
+        }
+      }
+    ],
+    [
+      {
+        "text": "Why can my GPU run out of memory even when PyTorch isn't using all of it?",
+        "progress_ms": 5.4000000059604645,
+        "first_text_ms": 9070.5,
+        "answer": "Insufficient evidence. The question is missing context about the specific scenario or error encountered. However, based on the excerpts, PyTorch uses a caching memory allocator which can lead to GPU memory not being freed properly, and the `empty_cache()` function can release unused cached memory. Additionally, the CUDA runtime error 2 (\"out of memory\") can occur if the model or data exceeds available GPU memory, even if PyTorch isn't using all of it. [source:pytorch-faq] [source:pytorch-cuda]",
+        "route": "new",
+        "timings": {
+          "routing": 1.975081600001431,
+          "recovery": 0.00011310000263620168,
+          "decision_prompt_processing": 1.1642329999999999,
+          "decision_first_native_chunk": 1.16686060000211,
+          "retrieval": 0.04649299998709466,
+          "prompt_tokens": 1211,
+          "generation": 6.981574000004912,
+          "first_native_chunk": 1.9961696000100346,
+          "prompt_processing": 1.913621,
+          "decode": 4.984762,
+          "generated_tokens": 110,
+          "truncated": false,
+          "verification": 0.0002978999982587993,
+          "total": 9.011303899998893
+        },
+        "recovery": null,
+        "validation_error": null,
+        "sources": [
+          "pytorch-faq:750",
+          "pytorch-cuda:6600",
+          "pytorch-faq:0",
+          "pytorch-cuda:6750",
+          "pytorch-cuda:6450"
+        ],
+        "check": {
+          "version": "capability-and-options-v1",
+          "method": "deterministic",
+          "action": "unchanged",
+          "reason": null,
+          "options": []
+        }
+      },
+      {
+        "text": "Would clearing the cache solve everything?",
+        "progress_ms": 8.700000002980232,
+        "first_text_ms": 9196.5,
+        "answer": "Clearing the cache can help free up unused cached memory from PyTorch, allowing it to be used by other GPU applications [source:pytorch-cuda]. However, it does not resolve the underlying issue of memory exhaustion if your model or data exceeds available GPU memory. Additional steps like checking for memory leaks, optimizing model size, or using gradient checkpointing may be necessary [source:pytorch-faq].",
+        "route": "transform",
+        "timings": {
+          "routing": 2.691927499996382,
+          "recovery": 0.00019859999883919954,
+          "decision_prompt_processing": 1.706378,
+          "decision_first_native_chunk": 1.7803800999972736,
+          "retrieval": 0.000016299993149004877,
+          "prompt_tokens": 1424,
+          "generation": 6.4554559999960475,
+          "first_native_chunk": 2.4576859999942826,
+          "prompt_processing": 2.3883110000000003,
+          "decode": 3.996955,
+          "generated_tokens": 84,
+          "truncated": false,
+          "verification": 0.00018870001076720655,
+          "total": 9.158128600000055
+        },
+        "recovery": "reference_recovered",
+        "validation_error": "invalid_reference",
+        "sources": [
+          "pytorch-faq:750",
+          "pytorch-cuda:6600",
+          "pytorch-faq:0",
+          "pytorch-cuda:6750",
+          "pytorch-cuda:6450"
+        ],
+        "check": {
+          "version": "capability-and-options-v1",
+          "method": "deterministic",
+          "action": "unchanged",
+          "reason": null,
+          "options": []
+        }
+      },
+      {
+        "text": "What should I try first if that doesn't help?",
+        "progress_ms": 10,
+        "first_text_ms": 9034.40000000596,
+        "answer": "If clearing the cache doesn't help, try checking for memory leaks or optimizing your model size. You can also use tools like `torch.cuda.memory_stats` or `torch.cuda.memory_snapshot` to analyze memory usage and identify patterns [source:pytorch-cuda]. Additionally, ensure you're not accumulating history across your training loop, as this can consume excessive memory [source:pytorch-faq].",
+        "route": "follow",
+        "timings": {
+          "routing": 2.596948500009603,
+          "recovery": 0.0002179000002797693,
+          "decision_prompt_processing": 1.6341569999999999,
+          "decision_first_native_chunk": 1.7208274000004167,
+          "retrieval": 0.05561100000340957,
+          "prompt_tokens": 1511,
+          "generation": 6.330177099996945,
+          "first_native_chunk": 2.4881228000012925,
+          "prompt_processing": 2.366467,
+          "decode": 3.8409940000000002,
+          "generated_tokens": 81,
+          "truncated": false,
+          "verification": 0.00029549999453593045,
+          "total": 8.9934809999977
+        },
+        "recovery": null,
+        "validation_error": null,
+        "sources": [
+          "pytorch-faq:750",
+          "pytorch-cuda:6600",
+          "pytorch-faq:0",
+          "pytorch-cuda:17100",
+          "pytorch-cuda:6450"
+        ],
+        "check": {
+          "version": "capability-and-options-v1",
+          "method": "deterministic",
+          "action": "unchanged",
+          "reason": null,
+          "options": []
+        }
+      }
+    ]
+  ],
+  "errors": [],
+  "readiness": {
+    "status": "ready",
+    "stage": "ready",
+    "timings": {
+      "model": 2.4201198000082513,
+      "embedding": 14.025205500001903,
+      "index": 1.7324384999956237,
+      "priming": 2.5180276000028243,
+      "readiness": 18.932551000005333
+    },
+    "runtime": {
+      "model": "Qwen/Qwen3-4B-GGUF",
+      "revision": "bc640142c66e1fdd12af0bd68f40445458f3869b",
+      "weight": "Qwen3-4B-Q4_K_M.gguf",
+      "sha256": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+      "release": "b12868",
+      "release_commit": "3e23348afe000eb584a1536f2ee07edb01b01a26",
+      "device": "Vulkan0",
+      "gpu_layers": 24,
+      "context": 2048,
+      "threads": 6,
+      "slots": 1,
+      "batch": 256,
+      "microbatch": 128,
+      "flash_attention": "on",
+      "kv_type_k": "f16",
+      "kv_type_v": "f16",
+      "cache_prompt": false,
+      "log_verbosity": 2,
+      "thinking": false,
+      "sampling": {
+        "temperature": 0.7,
+        "top_p": 0.8,
+        "top_k": 20,
+        "min_p": 0,
+        "presence_penalty": 1.5,
+        "seed": 417,
+        "samplers": [
+          "penalties",
+          "top_k",
+          "top_p",
+          "min_p",
+          "temperature"
+        ]
+      }
+    }
+  }
+}

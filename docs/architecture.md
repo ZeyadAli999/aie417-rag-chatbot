@@ -10,14 +10,25 @@ Chunks target 180 embedding tokens with up to 30 tokens of overlap. Fast tokeniz
 
 NumPy calculates cosine similarity from the dot product and vector norms. Zero vectors score zero and ties retain index order. The fingerprint includes source hashes, embedding model revision, chunk parameters, normalization version and cache format. Cached vectors must pass fingerprint, shape, dtype, finiteness and SHA-256 checks. Damaged entries rebuild through atomic file replacement. Cosine measures vector similarity.
 
+## Final offline React and FastAPI application
+
+The React client sends turns over FastAPI and receives SSE progress, then displays the verified terminal answer. llama.cpp actually streams to the backend, which buffers the answer for checks. SQLite stores user and assistant messages with per-chat state including name, shell, preferred response style, pending question, reported failure, verified command and the last technical anchor. Token counts from the pinned native tokenizer bound both the structured decision and technical answer. Older rows can be dropped or compacted, with relevant commands preserved. Previous model statements can resolve references and are labeled untrusted when generating a sourced answer.
+
+On a retrieval turn, the app encodes the routed query and a distinct user perspective up to MiniLM’s token limit. It unions up to 20 cosine candidates from each query with the 10 best lexical candidates. Reranking uses `0.75 × max cosine + 0.25 × term coverage`. The lexical part combines inverse-frequency-weighted term coverage from the two perspectives at weights 0.55 and 0.45. Existing passage rules retain specific documentation sections for some queries. The selector prioritizes strong cosine candidates and exact flag definitions, reduces near-duplicates within a source, and retains up to five chunks. The release prompt can keep only the most relevant paragraphs and surrounding headings or conditions from each selected chunk. The source drawer retains the complete selected chunks. Top-5 benchmark metrics use the source IDs before the prompt budget and count cases routed away from search as misses.
+
+The web generator uses one Qwen3-4B Q4_K_M process through pinned llama.cpp b12868 with 24 layers offloaded to Vulkan0. Normal technical answers have a 192-token cap. Command-only answers use a smaller cap. The app validates cited document IDs and long command options and checks an optional exact support quote against the prompt excerpt. A failed check can withhold unsupported instructions or retain an individually cited part. A bounded citation retry is available on some high-similarity results. These checks do not determine whether the cited text entails each claim. Several existing narrow, documentation-dependent renderers bypass answer generation for matching operations. Their routing can misfire, as the release benchmark shows.
+
+The comparison without RAG uses the same structured routing, model, context and decoding budget. It skips embedding search, document-conditioned renderers, citation checks, and evidence-dependent command validation. The live-state boundary applies in both modes. See the [offline release report](task018-offline-release.md) for the runtime selection, factual review, and failures.
+
 ## Model and runtime
 
 | Role | Hugging Face model | Immutable revision |
 | --- | --- | --- |
 | Embedding | `sentence-transformers/all-MiniLM-L6-v2` | `1110a243fdf4706b3f48f1d95db1a4f5529b4d41` |
-| Generation candidate | `Qwen/Qwen2.5-1.5B-Instruct` | `989aa7980e4cf806f80c7fef2b1adb7bc71aa306` |
+| Historical TASK-007 generation | `Qwen/Qwen2.5-1.5B-Instruct` | `989aa7980e4cf806f80c7fef2b1adb7bc71aa306` |
+| Final local generation | `Qwen/Qwen3-4B-GGUF` | `bc640142c66e1fdd12af0bd68f40445458f3869b` |
 
-Both adapters load from the local cache. The embedding adapter checks for the pinned model’s published 384 dimensions and 256-token limit. The generation adapter uses Qwen’s chat template and passes input IDs and attention masks to Transformers. It uses greedy decoding within a 4,096-token application budget. The output budget is configurable up to 256 tokens, and the published comparison uses a 128-token cap. GPU and CPU runtime settings are configurable independently for embeddings and generation.
+The adapters load from local cache. The embedding adapter checks for the pinned model’s 384 dimensions and 256-token limit. The TASK-007 Transformers adapter used Qwen2.5 with greedy decoding, a 4,096-token budget, and a 128-token cap in its published comparison.
 
 The pinned environment was checked on Python 3.12.7 with torch `2.11.0+cu128`, Transformers `5.8.0`, Sentence Transformers `5.4.1`, tokenizers `0.22.2` and Streamlit `1.56.0`. Both checkpoints loaded successfully and generation was measured on CPU float32. See the [runtime report](runtime.md) for measurements, the GPU feasibility decision, and the answer quality observations.
 

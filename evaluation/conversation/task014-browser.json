@@ -1,0 +1,134 @@
+{
+  "turns": [
+    {
+      "question": "How can I bootstrap pip if it is missing?",
+      "progressMs": 5.299999997019768,
+      "textMs": 16354.70000000298
+    },
+    {
+      "question": "Are u sure tho?",
+      "progressMs": 4.600000008940697,
+      "textMs": 6698.800000011921
+    },
+    {
+      "question": "Just show the command I should run.",
+      "progressMs": 4.0999999940395355,
+      "textMs": 35.79999999701977
+    },
+    {
+      "question": "How do I make and activate a Python virtual environment?",
+      "progressMs": 2.5999999940395355,
+      "textMs": 9286.5
+    },
+    {
+      "question": "I’m on Windows by the way.",
+      "progressMs": 4.4000000059604645,
+      "textMs": 7155.9000000059605
+    },
+    {
+      "question": "How can I see my local Git branches?",
+      "progressMs": 5.5999999940395355,
+      "textMs": 4695.79999999702
+    },
+    {
+      "question": "Didn’t work.",
+      "progressMs": 5.5999999940395355,
+      "textMs": 25.099999994039536
+    }
+  ],
+  "motion": {
+    "evidence": {
+      "firstChange": 12.199999988079071,
+      "frameCount": 19,
+      "maxFrameMs": 16.700000000000728,
+      "framesAbove25ms": 0
+    },
+    "desktopSidebarClose": {
+      "firstChange": 13.900000005960464,
+      "frameCount": 18,
+      "maxFrameMs": 16.799999999999272,
+      "framesAbove25ms": 0
+    },
+    "mobileSidebar": {
+      "firstChange": 10.900000005960464,
+      "frameCount": 18,
+      "maxFrameMs": 16.799999999999955,
+      "framesAbove25ms": 0
+    }
+  },
+  "checks": [
+    "Cancel while reading older messages preserved the scroll position",
+    "390 px viewport has no horizontal overflow, reduced motion is honored, and no page errors were raised"
+  ],
+  "memory": [
+    {
+      "label": "before opening the browser",
+      "device": "NVIDIA GeForce RTX 3050 Laptop GPU, 4096, 954",
+      "processes": []
+    },
+    {
+      "label": "after browser workload",
+      "device": "NVIDIA GeForce RTX 3050 Laptop GPU, 4096, 2736",
+      "processes": [
+        {
+          "ProcessName": "llama-server",
+          "working_set_mib": 3634.21
+        },
+        {
+          "ProcessName": "python",
+          "working_set_mib": 830.09
+        }
+      ]
+    }
+  ],
+  "welcomeMs": 329.84930000000077,
+  "initialReadiness": "starting",
+  "runtime": {
+    "status": "ready",
+    "stage": "ready",
+    "timings": {
+      "model": 2.616740600002231,
+      "embedding": 10.631918400002178,
+      "index": 0.8757418000022881,
+      "intent_prototypes": 0.09822510000958573,
+      "priming": 0.5371658999938518,
+      "readiness": 12.3841037999955
+    },
+    "runtime": {
+      "model": "Qwen/Qwen3-4B-GGUF",
+      "revision": "bc640142c66e1fdd12af0bd68f40445458f3869b",
+      "weight": "Qwen3-4B-Q4_K_M.gguf",
+      "sha256": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+      "release": "b12868",
+      "release_commit": "3e23348afe000eb584a1536f2ee07edb01b01a26",
+      "device": "Vulkan0",
+      "gpu_layers": 24,
+      "context": 2048,
+      "threads": 6,
+      "slots": 1,
+      "batch": 256,
+      "microbatch": 128,
+      "flash_attention": "on",
+      "kv_type_k": "f16",
+      "kv_type_v": "f16",
+      "cache_prompt": false,
+      "log_verbosity": 2,
+      "thinking": false,
+      "sampling": {
+        "temperature": 0.7,
+        "top_p": 0.8,
+        "top_k": 20,
+        "min_p": 0,
+        "presence_penalty": 1.5,
+        "seed": 417,
+        "samplers": [
+          "penalties",
+          "top_k",
+          "top_p",
+          "min_p",
+          "temperature"
+        ]
+      }
+    }
+  }
+}

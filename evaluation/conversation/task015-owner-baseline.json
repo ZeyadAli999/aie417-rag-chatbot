@@ -1,0 +1,1417 @@
+{
+  "label": "task014-reviewed",
+  "cases": [
+    {
+      "id": "owner-transcript",
+      "turns": [
+        {
+          "text": "hi",
+          "expect": null,
+          "events": [
+            {
+              "event": "accepted",
+              "stage": null,
+              "native_stream": null,
+              "seconds": 0.03273779999290127
+            },
+            {
+              "event": "final",
+              "stage": null,
+              "native_stream": null,
+              "seconds": 0.033762999999453314
+            }
+          ],
+          "answer": "I’m here and ready to help. What are you working on?",
+          "metadata": {
+            "route": "casual",
+            "mode": "rag",
+            "query": "",
+            "sources": [],
+            "route_method": "fast",
+            "timings": {
+              "routing": 0.0006830999918747693,
+              "total": 0.0006843000010121614
+            }
+          }
+        },
+        {
+          "text": "Are u good",
+          "expect": null,
+          "events": [
+            {
+              "event": "accepted",
+              "stage": null,
+              "native_stream": null,
+              "seconds": 0.024236700002802536
+            },
+            {
+              "event": "status",
+              "stage": "routing",
+              "native_stream": null,
+              "seconds": 0.02634830000170041
+            },
+            {
+              "event": "status",
+              "stage": "retrieving",
+              "native_stream": null,
+              "seconds": 0.04374449999886565
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "native_stream": null,
+              "seconds": 0.08175830000254791
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "native_stream": true,
+              "seconds": 2.0945221000001766
+            },
+            {
+              "event": "status",
+              "stage": "verifying",
+              "native_stream": null,
+              "seconds": 4.184203400000115
+            },
+            {
+              "event": "final",
+              "stage": null,
+              "native_stream": null,
+              "seconds": 4.184622100001434
+            }
+          ],
+          "answer": "Insufficient evidence for a sourced answer. Open Sources to review the retrieved documentation.",
+          "metadata": {
+            "route": "technical",
+            "mode": "rag",
+            "query": "Are u good",
+            "sources": [
+              {
+                "id": "docker-gpu:450",
+                "text": "========+======================+======================|\n|   0  NVIDIA L4                      Off | 00000000:31:00.0 Off |                    0 |\n| N/A   40C    P0              27W /  72W |      0MiB / 23034MiB |      4%      Default |\n|                                         |                      |                  N/A |\n+-----------------------------------------+----------------------+--",
+                "metadata": {
+                  "id": "docker-gpu",
+                  "title": "GPU containers",
+                  "topic": "docker",
+                  "url": "https://github.com/docker/docs/blob/5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8/content/manuals/engine/containers/gpu.md",
+                  "revision": "5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8",
+                  "license": "Apache-2.0",
+                  "license_path": "knowledge/LICENSES/docker.txt",
+                  "path": "knowledge/documents/docker-gpu.md",
+                  "sha256": "859e393531966ef233f94b74b26250805f9d845b240ef53328697577426a50af"
+                },
+                "rank": 1,
+                "similarity": 0.14349584947591149
+              },
+              {
+                "id": "docker-restart:150",
+                "text": "| :------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------",
+                "metadata": {
+                  "id": "docker-restart",
+                  "title": "Start containers automatically",
+                  "topic": "docker",
+                  "url": "https://github.com/docker/docs/blob/5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8/content/manuals/engine/containers/start-containers-automatically.md",
+                  "revision": "5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8",
+                  "license": "Apache-2.0",
+                  "license_path": "knowledge/LICENSES/docker.txt",
+                  "path": "knowledge/documents/docker-restart.md",
+                  "sha256": "51c7adf0856eb5ecc91a9d9f9b9567c75fbefa02d02abdfd5c3ec50c535a1881"
+                },
+                "rank": 2,
+                "similarity": 0.1377930725080601
+              },
+              {
+                "id": "docker-resources:750",
+                "text": "------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------",
+                "metadata": {
+                  "id": "docker-resources",
+                  "title": "Resource constraints",
+                  "topic": "docker",
+                  "url": "https://github.com/docker/docs/blob/5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8/content/manuals/engine/containers/resource_constraints.md",
+                  "revision": "5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8",
+                  "license": "Apache-2.0",
+                  "license_path": "knowledge/LICENSES/docker.txt",
+                  "path": "knowledge/documents/docker-resources.md",
+                  "sha256": "9da4d895066037917254a089996e2e0de047187734ac922381d7f3b6f4aed53e"
+                },
+                "rank": 3,
+                "similarity": 0.13065682622852456
+              },
+              {
+                "id": "docker-resources:900",
+                "text": "------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------",
+                "metadata": {
+                  "id": "docker-resources",
+                  "title": "Resource constraints",
+                  "topic": "docker",
+                  "url": "https://github.com/docker/docs/blob/5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8/content/manuals/engine/containers/resource_constraints.md",
+                  "revision": "5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8",
+                  "license": "Apache-2.0",
+                  "license_path": "knowledge/LICENSES/docker.txt",
+                  "path": "knowledge/documents/docker-resources.md",
+                  "sha256": "9da4d895066037917254a089996e2e0de047187734ac922381d7f3b6f4aed53e"
+                },
+                "rank": 4,
+                "similarity": 0.13065682622852456
+              },
+              {
+                "id": "docker-resources:2400",
+                "text": "------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------",
+                "metadata": {
+                  "id": "docker-resources",
+                  "title": "Resource constraints",
+                  "topic": "docker",
+                  "url": "https://github.com/docker/docs/blob/5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8/content/manuals/engine/containers/resource_constraints.md",
+                  "revision": "5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8",
+                  "license": "Apache-2.0",
+                  "license_path": "knowledge/LICENSES/docker.txt",
+                  "path": "knowledge/documents/docker-resources.md",
+                  "sha256": "9da4d895066037917254a089996e2e0de047187734ac922381d7f3b6f4aed53e"
+                },
+                "rank": 5,
+                "similarity": 0.13065682622852456
+              }
+            ],
+            "route_method": "fallback",
+            "route_score": 0.491,
+            "response_format": null,
+            "timings": {
+              "routing": 0.02035579999210313,
+              "retrieval": 0.029037200001766905,
+              "prompt_tokens": 432,
+              "generation": 4.090795100011746,
+              "first_native_chunk": 2.0132783000008203,
+              "prompt_processing": 1.9990219999999999,
+              "decode": 2.0769789999999997,
+              "generated_tokens": 49,
+              "truncated": false,
+              "verification": 0.0004608000017469749,
+              "total": 4.151283799990779
+            },
+            "citations": {
+              "cited": [],
+              "invalid": [],
+              "malformed": 0,
+              "syntax_valid": false,
+              "ids_in_context": false,
+              "valid": false
+            },
+            "check": {
+              "version": "capability-and-options-v1",
+              "method": "deterministic",
+              "action": "withheld",
+              "reason": "missing_or_invalid_citations",
+              "options": []
+            }
+          }
+        },
+        {
+          "text": "can you help me",
+          "expect": null,
+          "events": [
+            {
+              "event": "accepted",
+              "stage": null,
+              "native_stream": null,
+              "seconds": 0.01645559999451507
+            },
+            {
+              "event": "status",
+              "stage": "routing",
+              "native_stream": null,
+              "seconds": 0.017242300003999844
+            },
+            {
+              "event": "final",
+              "stage": null,
+              "native_stream": null,
+              "seconds": 0.044805300000007264
+            }
+          ],
+          "answer": "Glad to help.",
+          "metadata": {
+            "route": "ack",
+            "mode": "rag",
+            "query": "",
+            "sources": [],
+            "route_method": "semantic",
+            "route_score": 0.569,
+            "response_format": null,
+            "timings": {
+              "routing": 0.019210900005418807,
+              "total": 0.01928819999739062
+            }
+          }
+        },
+        {
+          "text": "[personal introduction omitted]",
+          "expect": null,
+          "events": [
+            {
+              "event": "accepted",
+              "stage": null,
+              "native_stream": null,
+              "seconds": 0.017345499989460222
+            },
+            {
+              "event": "status",
+              "stage": "routing",
+              "native_stream": null,
+              "seconds": 0.017901200000778772
+            },
+            {
+              "event": "status",
+              "stage": "retrieving",
+              "native_stream": null,
+              "seconds": 0.0389461000013398
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "native_stream": null,
+              "seconds": 0.07056320000265259
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "native_stream": true,
+              "seconds": 1.8714119999931427
+            },
+            {
+              "event": "status",
+              "stage": "verifying",
+              "native_stream": null,
+              "seconds": 2.414960699999938
+            },
+            {
+              "event": "final",
+              "stage": null,
+              "native_stream": null,
+              "seconds": 2.4152223999990383
+            }
+          ],
+          "answer_review": {
+            "mentions_name": false,
+            "asks_for_details": false,
+            "used_retrieval": true
+          },
+          "metadata": {
+            "route": "technical",
+            "timings": {
+              "routing": 0.022676400010823272,
+              "retrieval": 0.024369999999180436,
+              "prompt_tokens": 928,
+              "generation": 2.332066200004192,
+              "first_native_chunk": 1.8013412000000244,
+              "prompt_processing": 1.763228,
+              "decode": 0.530105,
+              "generated_tokens": 13,
+              "truncated": false,
+              "verification": 9.619999036658555e-05,
+              "total": 2.3860352999909082
+            }
+          }
+        },
+        {
+          "text": "I accidentally staged a file that I don’t want to commit. How do I undo that without losing my changes?",
+          "expect": null,
+          "events": [
+            {
+              "event": "accepted",
+              "stage": null,
+              "native_stream": null,
+              "seconds": 0.016202099999645725
+            },
+            {
+              "event": "status",
+              "stage": "routing",
+              "native_stream": null,
+              "seconds": 0.016415399994002655
+            },
+            {
+              "event": "status",
+              "stage": "retrieving",
+              "native_stream": null,
+              "seconds": 0.03287559999444056
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "native_stream": null,
+              "seconds": 0.06604400000651367
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "native_stream": true,
+              "seconds": 2.23039240000071
+            },
+            {
+              "event": "status",
+              "stage": "verifying",
+              "native_stream": null,
+              "seconds": 8.388381800003117
+            },
+            {
+              "event": "final",
+              "stage": null,
+              "native_stream": null,
+              "seconds": 8.388542600005167
+            }
+          ],
+          "answer": "I can confirm that you can use `git restore --staged <file>` to revert changes in the index but not in the working tree [source:git-commit]. This will undo the staging of the file without losing your changes. To fully undo the commit, you would need to use `git reset` after unstaging the file [source:git-commit]. The exact steps are: 1) Use `git restore --staged <file>` to unstage the file. 2) Use `git reset` to undo the commit. The missing steps are the specific file name and the command to reset the commit.",
+          "metadata": {
+            "route": "technical",
+            "mode": "rag",
+            "query": "I accidentally staged a file that I don’t want to commit. How do I undo that without losing my changes?",
+            "sources": [
+              {
+                "id": "git-commit:600",
+                "text": "the `--interactive` or `--patch` switches with the `commit` command\n   to decide one by one which files or hunks should be part of the commit\n   in addition to contents in the index,\n   before finalizing the operation. See the ``Interactive Mode'' section of\n   git-add(1) to learn how to operate these modes.\n\nThe `--dry-run` option can be used to obtain a\nsummary of what is included by any of the above for the next\ncommit by giving the same set of parameters (options and paths).\n\nIf you make a commit and then find a mistake immediately after\nthat, you can recover from it with `git reset`.\n\n\nOPTIONS\n-------\n`-a`::\n`--all`::\n\tAutomatically stage files that have\n\tbeen modified and deleted, but new files you have not",
+                "metadata": {
+                  "id": "git-commit",
+                  "title": "Git commit",
+                  "topic": "git",
+                  "url": "https://github.com/git/git/blob/566b6997dd4710b625c0882cf10a7443bf52d183/Documentation/git-commit.adoc",
+                  "revision": "566b6997dd4710b625c0882cf10a7443bf52d183",
+                  "license": "GPL-2.0-only",
+                  "license_path": "knowledge/LICENSES/git.txt",
+                  "path": "knowledge/documents/git-commit.adoc",
+                  "sha256": "ec670cfacaf3df8745e9cfe2fa68b74247cb111e4208e1a0095036732cb5e717"
+                },
+                "rank": 1,
+                "similarity": 0.5565809165288329
+              },
+              {
+                "id": "git-commit:4500",
+                "text": "but not in the working tree,\nto that of the last commit with `git restore --staged <file>`,\nwhich effectively reverts `git add` and prevents the changes to\nthis file from participating in the next commit.  After building\nthe state to be committed incrementally with these commands,\n`git commit` (without any pathname parameter) is used to record what\nhas been staged so far.  This is the most basic form of the\ncommand.  An example:\n\n------------\n$ edit hello.c\n$ git rm goodbye.c\n$ git add hello.c\n$ git commit\n------------\n\nInstead of staging files after each individual change, you can\ntell `git commit` to notice the changes to the files whose\ncontents are tracked in\nyour working tree",
+                "metadata": {
+                  "id": "git-commit",
+                  "title": "Git commit",
+                  "topic": "git",
+                  "url": "https://github.com/git/git/blob/566b6997dd4710b625c0882cf10a7443bf52d183/Documentation/git-commit.adoc",
+                  "revision": "566b6997dd4710b625c0882cf10a7443bf52d183",
+                  "license": "GPL-2.0-only",
+                  "license_path": "knowledge/LICENSES/git.txt",
+                  "path": "knowledge/documents/git-commit.adoc",
+                  "sha256": "ec670cfacaf3df8745e9cfe2fa68b74247cb111e4208e1a0095036732cb5e717"
+                },
+                "rank": 2,
+                "similarity": 0.5355742430055185
+              },
+              {
+                "id": "git-add:300",
+                "text": "staged changes. For example, if you've edited `file.c` and want\nto commit your changes to that file, you can run:\n\n   git add file.c\n   git commit\n\nYou can also add only part of your changes to a file with `git add -p`.\n\nThis command can be performed multiple times before a commit.  It only\nadds the content of the specified file(s) at the time the add command is\nrun; if you want subsequent changes included in the next commit, then\nyou must run `git add` again to add the new content to the index.\n\nThe `git status` command can be used to obtain a summary of which\nfiles have changes that are staged for the next commit.\n\nThe `git add` command will not add ignored files by default. You can\nuse the `--force` option to add ignored files. If",
+                "metadata": {
+                  "id": "git-add",
+                  "title": "Git add",
+                  "topic": "git",
+                  "url": "https://github.com/git/git/blob/566b6997dd4710b625c0882cf10a7443bf52d183/Documentation/git-add.adoc",
+                  "revision": "566b6997dd4710b625c0882cf10a7443bf52d183",
+                  "license": "GPL-2.0-only",
+                  "license_path": "knowledge/LICENSES/git.txt",
+                  "path": "knowledge/documents/git-add.adoc",
+                  "sha256": "bc6e6f123f2f9f78974a78880f06dea5f3287460bf6f0478ed0c7470dc55409d"
+                },
+                "rank": 3,
+                "similarity": 0.5292283900622858
+              },
+              {
+                "id": "git-commit:4800",
+                "text": "add` and `git rm` for you.\n\nAfter staging changes to many files, you can alter the order the\nchanges are recorded in, by giving pathnames to `git commit`.\nWhen pathnames are given, the command makes a commit that\nonly records the changes made to the named paths:\n\n------------\n$ edit hello.c hello.h\n$ git add hello.c hello.h\n$ edit Makefile\n$ git commit Makefile\n------------\n\nThis makes a commit that records the modification to `Makefile`.\nThe changes staged for `hello.c` and `hello.h` are not included\nin the resulting commit.  However, their changes are not lost --\nthey are still staged and merely held back.  After the above\nsequence, if",
+                "metadata": {
+                  "id": "git-commit",
+                  "title": "Git commit",
+                  "topic": "git",
+                  "url": "https://github.com/git/git/blob/566b6997dd4710b625c0882cf10a7443bf52d183/Documentation/git-commit.adoc",
+                  "revision": "566b6997dd4710b625c0882cf10a7443bf52d183",
+                  "license": "GPL-2.0-only",
+                  "license_path": "knowledge/LICENSES/git.txt",
+                  "path": "knowledge/documents/git-commit.adoc",
+                  "sha256": "ec670cfacaf3df8745e9cfe2fa68b74247cb111e4208e1a0095036732cb5e717"
+                },
+                "rank": 4,
+                "similarity": 0.5084970003047393
+              },
+              {
+                "id": "git-commit:4350",
+                "text": "arguments as options.\n\n`<pathspec>...`::\n\tWhen _<pathspec>_ is given on the command line, commit the contents of\n\tthe files that match the pathspec without recording the changes\n\talready added to the index. The contents of these files are also\n\tstaged for the next commit on top of what have been staged before.\nFor more details, see the 'pathspec' entry in gitglossary(7).\n\nEXAMPLES\n--------\nWhen recording your own work, the contents of modified files in\nyour working tree are temporarily stored to a staging area\ncalled the \"index\" with `git add`.  A file can be\nreverted back, only in the index but not in the working tree,\nto that of the last commit with `git restore --staged <file>`,\nwhich effectively revert",
+                "metadata": {
+                  "id": "git-commit",
+                  "title": "Git commit",
+                  "topic": "git",
+                  "url": "https://github.com/git/git/blob/566b6997dd4710b625c0882cf10a7443bf52d183/Documentation/git-commit.adoc",
+                  "revision": "566b6997dd4710b625c0882cf10a7443bf52d183",
+                  "license": "GPL-2.0-only",
+                  "license_path": "knowledge/LICENSES/git.txt",
+                  "path": "knowledge/documents/git-commit.adoc",
+                  "sha256": "ec670cfacaf3df8745e9cfe2fa68b74247cb111e4208e1a0095036732cb5e717"
+                },
+                "rank": 5,
+                "similarity": 0.5050505790289952
+              }
+            ],
+            "route_method": "fallback",
+            "route_score": 0.267,
+            "response_format": null,
+            "timings": {
+              "routing": 0.01730239999596961,
+              "retrieval": 0.025374199991347268,
+              "prompt_tokens": 1166,
+              "generation": 8.31117680000898,
+              "first_native_chunk": 2.1650323000067146,
+              "prompt_processing": 2.085067,
+              "decode": 6.14537,
+              "generated_tokens": 127,
+              "truncated": false,
+              "verification": 0.0009402000141562894,
+              "total": 8.362842899994575
+            },
+            "citations": {
+              "cited": [
+                "git-commit",
+                "git-commit"
+              ],
+              "invalid": [],
+              "malformed": 0,
+              "syntax_valid": true,
+              "ids_in_context": true,
+              "valid": true
+            },
+            "check": {
+              "version": "capability-and-options-v1",
+              "method": "deterministic",
+              "action": "unchanged",
+              "reason": null,
+              "options": [
+                {
+                  "command": "git restore",
+                  "option": "--staged",
+                  "supporting_chunks": [
+                    "git-commit:4500",
+                    "git-commit:4350"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "text": "Can a Docker container use too much of my laptop's RAM???",
+          "expect": null,
+          "events": [
+            {
+              "event": "accepted",
+              "stage": null,
+              "native_stream": null,
+              "seconds": 0.013443500007269904
+            },
+            {
+              "event": "status",
+              "stage": "retrieving",
+              "native_stream": null,
+              "seconds": 0.013481200003298
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "native_stream": null,
+              "seconds": 0.03894840000430122
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "native_stream": true,
+              "seconds": 2.163129699998535
+            },
+            {
+              "event": "status",
+              "stage": "verifying",
+              "native_stream": null,
+              "seconds": 5.500982900004601
+            },
+            {
+              "event": "final",
+              "stage": null,
+              "native_stream": null,
+              "seconds": 5.501152400000137
+            }
+          ],
+          "answer": "Yes, a Docker container can use too much of your laptop's RAM. If not properly constrained, a container might consume excessive memory, leading to system instability or crashes. Use `--memory` to set hard limits and `--memory-reservation` for soft limits. Insufficient evidence to determine specific settings or configurations. [source:docker-resources]",
+          "metadata": {
+            "route": "technical",
+            "mode": "rag",
+            "query": "Can a Docker container use too much of my laptop's RAM???",
+            "sources": [
+              {
+                "id": "docker-resources:1200",
+                "text": "|\n| `--memory-swappiness`  | By default, the host kernel can swap out a percentage of anonymous pages used by a container. You can set `--memory-swappiness` to a value between 0 and 100, to tune this percentage. See `--memory-swappiness` details.                                                                                                                                       |\n| `--memory-reservation` | Allows you to specify a soft limit smaller than `--memory` which is activated when Docker detects contention or low memory on the host machine. If you use `--memory-reservation`, it must be set lower than `--memory` for it to take precedence. Because it is a soft limit, it doesn't guarantee that the container doesn't exceed the limit.                                                |\n| `--oom-kill-disable`   | By default, if an out-",
+                "metadata": {
+                  "id": "docker-resources",
+                  "title": "Resource constraints",
+                  "topic": "docker",
+                  "url": "https://github.com/docker/docs/blob/5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8/content/manuals/engine/containers/resource_constraints.md",
+                  "revision": "5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8",
+                  "license": "Apache-2.0",
+                  "license_path": "knowledge/LICENSES/docker.txt",
+                  "path": "knowledge/documents/docker-resources.md",
+                  "sha256": "9da4d895066037917254a089996e2e0de047187734ac922381d7f3b6f4aed53e"
+                },
+                "rank": 1,
+                "similarity": 0.6555704269099577
+              },
+              {
+                "id": "docker-resources:0",
+                "text": "By default, a container has no resource constraints and can use as much of a\ngiven resource as the host's kernel scheduler allows. Docker provides ways\nto control how much memory, or CPU a container can use, setting runtime\nconfiguration flags of the `docker run` command. This section provides details\non when you should set such limits and the possible implications of setting them.\n\nMany of these features require your kernel to support Linux capabilities. To\ncheck for support, you can use the\n`docker info` command. If a capability\nis disabled in your kernel, you may see a warning at the end of the output like\nthe following:\n\n```console\nWARNING: No swap limit support\n```\n\nConsult your operating system's documentation for enabling them. See also the\nDocker Engine troubleshooting guide\nfor more information.\n\n## Memory\n\n## Understand the risks of running out of",
+                "metadata": {
+                  "id": "docker-resources",
+                  "title": "Resource constraints",
+                  "topic": "docker",
+                  "url": "https://github.com/docker/docs/blob/5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8/content/manuals/engine/containers/resource_constraints.md",
+                  "revision": "5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8",
+                  "license": "Apache-2.0",
+                  "license_path": "knowledge/LICENSES/docker.txt",
+                  "path": "knowledge/documents/docker-resources.md",
+                  "sha256": "9da4d895066037917254a089996e2e0de047187734ac922381d7f3b6f4aed53e"
+                },
+                "rank": 2,
+                "similarity": 0.6452661737457739
+              },
+              {
+                "id": "docker-resources:450",
+                "text": "memory requirements of your application\n  before placing it into production.\n- Ensure that your application runs only on hosts with adequate resources.\n- Limit the amount of memory your container can use, as described below.\n- Be mindful when configuring swap on your Docker hosts. Swap is slower than\n  memory but can provide a buffer against running out of system memory.\n- Consider converting your container to a\n  service, and using service-level constraints\n  and node labels to ensure that the application runs only on hosts with enough\n  memory\n\n### Limit a container's access to memory\n\nDocker can enforce hard or soft memory limits.\n\n- Hard limits let the container use no more than a fixed amount of memory.\n- Soft limits let the container use as much memory as it needs unless certain\n  conditions are met, such as when the kernel detects low memory or contention on\n  the host machine.\n\nSome of these options have different",
+                "metadata": {
+                  "id": "docker-resources",
+                  "title": "Resource constraints",
+                  "topic": "docker",
+                  "url": "https://github.com/docker/docs/blob/5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8/content/manuals/engine/containers/resource_constraints.md",
+                  "revision": "5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8",
+                  "license": "Apache-2.0",
+                  "license_path": "knowledge/LICENSES/docker.txt",
+                  "path": "knowledge/documents/docker-resources.md",
+                  "sha256": "9da4d895066037917254a089996e2e0de047187734ac922381d7f3b6f4aed53e"
+                },
+                "rank": 3,
+                "similarity": 0.6221193150130826
+              },
+              {
+                "id": "docker-resources:150",
+                "text": "for enabling them. See also the\nDocker Engine troubleshooting guide\nfor more information.\n\n## Memory\n\n## Understand the risks of running out of memory\n\nIt's important not to allow a running container to consume too much of the\nhost machine's memory. On Linux hosts, if the kernel detects that there isn't\nenough memory to perform important system functions, it throws an `OOME`, or\n`Out Of Memory Exception`, and starts killing processes to free up\nmemory. Any process is subject to killing, including Docker and other important\napplications. This can effectively bring the entire system down if the wrong\nprocess is killed.\n\nDocker attempts to mitigate these risks by adjusting the OOM priority on the\nDocker daemon so that it's less likely to be killed than other processes\non the system. The OOM priority on containers isn't adjusted. This makes it",
+                "metadata": {
+                  "id": "docker-resources",
+                  "title": "Resource constraints",
+                  "topic": "docker",
+                  "url": "https://github.com/docker/docs/blob/5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8/content/manuals/engine/containers/resource_constraints.md",
+                  "revision": "5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8",
+                  "license": "Apache-2.0",
+                  "license_path": "knowledge/LICENSES/docker.txt",
+                  "path": "knowledge/documents/docker-resources.md",
+                  "sha256": "9da4d895066037917254a089996e2e0de047187734ac922381d7f3b6f4aed53e"
+                },
+                "rank": 4,
+                "similarity": 0.6131920878516837
+              },
+              {
+                "id": "docker-resources:1050",
+                "text": "----------------------------------------------------- |\n| `-m` or `--memory=`    | The maximum amount of memory the container can use. If you set this option, the minimum allowed value is `6m` (6 megabytes). That is, you must set the value to at least 6 megabytes.                                                                                                                                                                                                           |\n| `--memory-swap`\\*      | The amount of memory this container is allowed to swap to disk. See `--memory-swap` details.                                                                                                                                                                                                                                                                          |\n| `--memory-swappiness`  | By default, the host kernel can swap out a percentage of anonymous pages used by a container",
+                "metadata": {
+                  "id": "docker-resources",
+                  "title": "Resource constraints",
+                  "topic": "docker",
+                  "url": "https://github.com/docker/docs/blob/5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8/content/manuals/engine/containers/resource_constraints.md",
+                  "revision": "5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8",
+                  "license": "Apache-2.0",
+                  "license_path": "knowledge/LICENSES/docker.txt",
+                  "path": "knowledge/documents/docker-resources.md",
+                  "sha256": "9da4d895066037917254a089996e2e0de047187734ac922381d7f3b6f4aed53e"
+                },
+                "rank": 5,
+                "similarity": 0.5778453018335012
+              }
+            ],
+            "route_method": "fast",
+            "route_score": null,
+            "response_format": null,
+            "timings": {
+              "routing": 0.0007914000016171485,
+              "retrieval": 0.017670200002612546,
+              "prompt_tokens": 1157,
+              "generation": 5.455593700011377,
+              "first_native_chunk": 2.1246991000080016,
+              "prompt_processing": 1.999374,
+              "decode": 3.330336,
+              "generated_tokens": 71,
+              "truncated": false,
+              "verification": 0.0004212000058032572,
+              "total": 5.48167619999731
+            },
+            "citations": {
+              "cited": [
+                "docker-resources"
+              ],
+              "invalid": [],
+              "malformed": 0,
+              "syntax_valid": true,
+              "ids_in_context": true,
+              "valid": true
+            },
+            "check": {
+              "version": "capability-and-options-v1",
+              "method": "deterministic",
+              "action": "unchanged",
+              "reason": null,
+              "options": [
+                {
+                  "command": null,
+                  "option": "--memory",
+                  "supporting_chunks": [
+                    "docker-resources:1200",
+                    "docker-resources:1050"
+                  ]
+                },
+                {
+                  "command": null,
+                  "option": "--memory-reservation",
+                  "supporting_chunks": [
+                    "docker-resources:1200"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "text": "you sure",
+          "expect": null,
+          "events": [
+            {
+              "event": "accepted",
+              "stage": null,
+              "native_stream": null,
+              "seconds": 0.011815999998361804
+            },
+            {
+              "event": "status",
+              "stage": "routing",
+              "native_stream": null,
+              "seconds": 0.012042900008964352
+            },
+            {
+              "event": "status",
+              "stage": "retrieving",
+              "native_stream": null,
+              "seconds": 0.021513100000447594
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "native_stream": null,
+              "seconds": 0.04160540000884794
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "native_stream": true,
+              "seconds": 1.760716600008891
+            },
+            {
+              "event": "status",
+              "stage": "verifying",
+              "native_stream": null,
+              "seconds": 3.029362700006459
+            },
+            {
+              "event": "final",
+              "stage": null,
+              "native_stream": null,
+              "seconds": 3.0295149000012316
+            }
+          ],
+          "answer": "Insufficient evidence for a sourced answer. Open Sources to review the retrieved documentation.",
+          "metadata": {
+            "route": "technical",
+            "mode": "rag",
+            "query": "you sure",
+            "sources": [
+              {
+                "id": "python-cmdline:1650",
+                "text": "the build, like:\n\n\n\n       Python 3.8.0b2+ (3.8:0c076caaa8, Apr 20 2019, 21:55:00)\n       [GCC 6.2.0 20161005]\n\n   versionadded: 3.6\n      The ``-VV`` option.\n\n\nMiscellaneous options\n~~~~~~~~~~~~~~~~~~~~~\n\n-b\n\n   Issue a warning when converting `bytes` or `bytearray` to\n   `str` without specifying encoding or comparing `!bytes` or\n   `!bytearray` with `!str` or `!bytes` with `int`.\n   Issue an error when the option is given twice (`!-bb`).\n\n   versionchanged: 3.5\n      Affects also comparisons of `bytes` with `int`.",
+                "metadata": {
+                  "id": "python-cmdline",
+                  "title": "Python command line and environment",
+                  "topic": "python",
+                  "url": "https://github.com/python/cpython/blob/40533a46d2dcef742cd56d6e4098da23c813a518/Doc/using/cmdline.rst",
+                  "revision": "40533a46d2dcef742cd56d6e4098da23c813a518",
+                  "license": "PSF-2.0",
+                  "license_path": "knowledge/LICENSES/python.txt",
+                  "path": "knowledge/documents/python-cmdline.rst",
+                  "sha256": "d13736a61946be39fa8f7bab1c1a6206815912890b3a5ab017ca8971c192e8fa"
+                },
+                "rank": 1,
+                "similarity": 0.1742289091392844
+              },
+              {
+                "id": "git-add:3450",
+                "text": "do not stage this hunk\n       q - quit; do not stage this hunk or any of the remaining ones\n       a - stage this hunk and all later hunks in the file\n       d - do not stage this hunk or any of the later hunks in the file\n       g - select a hunk to go to\n       / - search for a hunk matching the given regex\n       j - go to the next undecided hunk, roll over at the bottom\n       J - go to the next hunk, roll over at the bottom\n       k - go to the previous undecided hunk, roll over at the top\n       K - go to the previous hunk, roll over at the top\n       s - split the current hunk into smaller hunks\n       e - manually edit the current hunk\n       p - print the current hunk\n       P - print the current hunk using the pager\n       ? - print",
+                "metadata": {
+                  "id": "git-add",
+                  "title": "Git add",
+                  "topic": "git",
+                  "url": "https://github.com/git/git/blob/566b6997dd4710b625c0882cf10a7443bf52d183/Documentation/git-add.adoc",
+                  "revision": "566b6997dd4710b625c0882cf10a7443bf52d183",
+                  "license": "GPL-2.0-only",
+                  "license_path": "knowledge/LICENSES/git.txt",
+                  "path": "knowledge/documents/git-add.adoc",
+                  "sha256": "bc6e6f123f2f9f78974a78880f06dea5f3287460bf6f0478ed0c7470dc55409d"
+                },
+                "rank": 2,
+                "similarity": 0.16631207643936297
+              },
+              {
+                "id": "python-windows:1500",
+                "text": "+\n| /simple             | to prevent user customization                          |\n+---------------------+--------------------------------------------------------+\n| /uninstall          | to remove Python (without confirmation)                |\n+---------------------+---------------------------------------------------",
+                "metadata": {
+                  "id": "python-windows",
+                  "title": "Using Python on Windows",
+                  "topic": "python",
+                  "url": "https://github.com/python/cpython/blob/40533a46d2dcef742cd56d6e4098da23c813a518/Doc/using/windows.rst",
+                  "revision": "40533a46d2dcef742cd56d6e4098da23c813a518",
+                  "license": "PSF-2.0",
+                  "license_path": "knowledge/LICENSES/python.txt",
+                  "path": "knowledge/documents/python-windows.rst",
+                  "sha256": "29bbec469fccccf6171e61d6fc4a4e6deb6810b40791ec547dddc4c550381469"
+                },
+                "rank": 3,
+                "similarity": 0.14882161500022353
+              },
+              {
+                "id": "python-windows:2550",
+                "text": "|                           | just-for-me installs                 | Programs\\\\Python\\\\\\      |\n|                           |                                      | PythonXY` or             |\n|                           |                                      | :file:`%LocalAppData%\\\\\\ |\n|                           |                                      | Programs\\\\Python\\\\\\      |\n|                           |                                      | PythonXY-32` or          |\n|                           |                                      | :file:`%LocalAppData%\\\\\\ |\n|                           |                                      | Programs\\\\Python\\\\\\      |\n|                           |                                      | PythonXY-64`             |\n+---------------------------+--------------------------------------+-----------",
+                "metadata": {
+                  "id": "python-windows",
+                  "title": "Using Python on Windows",
+                  "topic": "python",
+                  "url": "https://github.com/python/cpython/blob/40533a46d2dcef742cd56d6e4098da23c813a518/Doc/using/windows.rst",
+                  "revision": "40533a46d2dcef742cd56d6e4098da23c813a518",
+                  "license": "PSF-2.0",
+                  "license_path": "knowledge/LICENSES/python.txt",
+                  "path": "knowledge/documents/python-windows.rst",
+                  "sha256": "29bbec469fccccf6171e61d6fc4a4e6deb6810b40791ec547dddc4c550381469"
+                },
+                "rank": 4,
+                "similarity": 0.14059608265048826
+              },
+              {
+                "id": "pytorch-cuda:24150",
+                "text": "target)\n    # module2's or module3's (whichever was chosen) backward ops,\n    # as well as module1's backward ops, run as graphs\n    loss.backward()\n    optimizer.step()\n```\n\n(graphs-with-amp)=\n\n### Usage with torch.cuda.amp\n\nFor typical optimizers, {meth}`GradScaler.step<torch.cuda.amp.GradScaler.step>` syncs\nthe CPU with the GPU, which is prohibited during capture. To avoid errors, either use\n{ref}`partial-network capture<partial-network-capture>`, or (if forward, loss,\nand backward are capture-safe) capture forward, loss, and backward but not the\noptimizer step:\n\n```python\n# warmup\n# In a real setting",
+                "metadata": {
+                  "id": "pytorch-cuda",
+                  "title": "CUDA semantics",
+                  "topic": "pytorch",
+                  "url": "https://github.com/pytorch/pytorch/blob/6093194fa16ba5299080b3c32492b22392c02d8c/docs/source/notes/cuda.md",
+                  "revision": "6093194fa16ba5299080b3c32492b22392c02d8c",
+                  "license": "BSD-3-Clause",
+                  "license_path": "knowledge/LICENSES/pytorch.txt",
+                  "path": "knowledge/documents/pytorch-cuda.md",
+                  "sha256": "4d518973ec79b149a31c821762717d949785a0a519eba8c41600681c03b48a0d"
+                },
+                "rank": 5,
+                "similarity": 0.14005398081897208
+              }
+            ],
+            "route_method": "fallback",
+            "route_score": 0.487,
+            "response_format": null,
+            "timings": {
+              "routing": 0.01035799999954179,
+              "retrieval": 0.014109100011410192,
+              "prompt_tokens": 1001,
+              "generation": 2.9811455000017304,
+              "first_native_chunk": 1.7194943000067724,
+              "prompt_processing": 1.663278,
+              "decode": 1.261067,
+              "generated_tokens": 28,
+              "truncated": false,
+              "verification": 8.749999688006938e-05,
+              "total": 3.011306500004139
+            },
+            "citations": {
+              "cited": [],
+              "invalid": [],
+              "malformed": 0,
+              "syntax_valid": false,
+              "ids_in_context": false,
+              "valid": false
+            },
+            "check": {
+              "version": "capability-and-options-v1",
+              "method": "deterministic",
+              "action": "withheld",
+              "reason": "missing_or_invalid_citations",
+              "options": []
+            }
+          }
+        },
+        {
+          "text": "u sure buddy??",
+          "expect": null,
+          "events": [
+            {
+              "event": "accepted",
+              "stage": null,
+              "native_stream": null,
+              "seconds": 0.011153200000990182
+            },
+            {
+              "event": "status",
+              "stage": "routing",
+              "native_stream": null,
+              "seconds": 0.011486699993838556
+            },
+            {
+              "event": "status",
+              "stage": "retrieving",
+              "native_stream": null,
+              "seconds": 0.02180899999802932
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "native_stream": null,
+              "seconds": 0.047278199999709614
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "native_stream": true,
+              "seconds": 1.9462260000000242
+            },
+            {
+              "event": "status",
+              "stage": "verifying",
+              "native_stream": null,
+              "seconds": 3.8923972000047797
+            },
+            {
+              "event": "final",
+              "stage": null,
+              "native_stream": null,
+              "seconds": 3.8928350000060163
+            }
+          ],
+          "answer": "Insufficient evidence for a sourced answer. Open Sources to review the retrieved documentation.",
+          "metadata": {
+            "route": "technical",
+            "mode": "rag",
+            "query": "u sure buddy??",
+            "sources": [
+              {
+                "id": "pytorch-cuda:6000",
+                "text": "):\n    loss.backward()\nuse grads\n\n# Safe, with synchronization\nwith torch.cuda.stream(s):\n    loss.backward()\ntorch.cuda.current_stream().wait_stream(s)\nuse grads\n\n# Safe, populating initial grad and invoking backward are in the same stream context\nwith torch.cuda.stream(s):\n    loss.backward(gradient=torch.ones_like(loss))\n\n# Unsafe, populating initial_grad and invoking backward are in different stream contexts,\n# without synchronization\ninitial_grad = torch.ones_like(loss)\nwith torch.cuda.stream(s):\n    loss.backward(gradient=initial_grad)\n\n# Safe, with synchronization\ninitial_grad = torch.ones_like(loss)\ns",
+                "metadata": {
+                  "id": "pytorch-cuda",
+                  "title": "CUDA semantics",
+                  "topic": "pytorch",
+                  "url": "https://github.com/pytorch/pytorch/blob/6093194fa16ba5299080b3c32492b22392c02d8c/docs/source/notes/cuda.md",
+                  "revision": "6093194fa16ba5299080b3c32492b22392c02d8c",
+                  "license": "BSD-3-Clause",
+                  "license_path": "knowledge/LICENSES/pytorch.txt",
+                  "path": "knowledge/documents/pytorch-cuda.md",
+                  "sha256": "4d518973ec79b149a31c821762717d949785a0a519eba8c41600681c03b48a0d"
+                },
+                "rank": 1,
+                "similarity": 0.18599222389484477
+              },
+              {
+                "id": "pytorch-autograd:5100",
+                "text": "grad_b):\n        # Accumulate here however you need, e.g. in float32.\n        return grad_a + grad_b\n\na = torch.randn(3, requires_grad=True)\nx = a.sin()\nx1, x2 = Split.apply(x)\nloss = (x1 * 2 + x2 * 3).sum()\nloss.backward(disallow_implicit_grad_accumulation=True)  # no error\n```\n\nAutograd returns each input that ``forward`` returns as a new view of it, so\n``x1`` and ``x2`` are separate tensors, each used once: backward does not accumulate\ninto either, and ``Split.backward`` combines their gradients. Because they are views\nof ``x``, do",
+                "metadata": {
+                  "id": "pytorch-autograd",
+                  "title": "Autograd mechanics",
+                  "topic": "pytorch",
+                  "url": "https://github.com/pytorch/pytorch/blob/6093194fa16ba5299080b3c32492b22392c02d8c/docs/source/notes/autograd.md",
+                  "revision": "6093194fa16ba5299080b3c32492b22392c02d8c",
+                  "license": "BSD-3-Clause",
+                  "license_path": "knowledge/LICENSES/pytorch.txt",
+                  "path": "knowledge/documents/pytorch-autograd.md",
+                  "sha256": "144573ec7d6a764efc1b9bd7ce9a90a24009230d46710eb9380a265b6c0007d3"
+                },
+                "rank": 2,
+                "similarity": 0.1778140200376485
+              },
+              {
+                "id": "python-cmdline:1650",
+                "text": "the build, like:\n\n\n\n       Python 3.8.0b2+ (3.8:0c076caaa8, Apr 20 2019, 21:55:00)\n       [GCC 6.2.0 20161005]\n\n   versionadded: 3.6\n      The ``-VV`` option.\n\n\nMiscellaneous options\n~~~~~~~~~~~~~~~~~~~~~\n\n-b\n\n   Issue a warning when converting `bytes` or `bytearray` to\n   `str` without specifying encoding or comparing `!bytes` or\n   `!bytearray` with `!str` or `!bytes` with `int`.\n   Issue an error when the option is given twice (`!-bb`).\n\n   versionchanged: 3.5\n      Affects also comparisons of `bytes` with `int`.",
+                "metadata": {
+                  "id": "python-cmdline",
+                  "title": "Python command line and environment",
+                  "topic": "python",
+                  "url": "https://github.com/python/cpython/blob/40533a46d2dcef742cd56d6e4098da23c813a518/Doc/using/cmdline.rst",
+                  "revision": "40533a46d2dcef742cd56d6e4098da23c813a518",
+                  "license": "PSF-2.0",
+                  "license_path": "knowledge/LICENSES/python.txt",
+                  "path": "knowledge/documents/python-cmdline.rst",
+                  "sha256": "d13736a61946be39fa8f7bab1c1a6206815912890b3a5ab017ca8971c192e8fa"
+                },
+                "rank": 3,
+                "similarity": 0.177130152637512
+              },
+              {
+                "id": "pytorch-cuda:24000",
+                "text": "_like(x) for _ in range(10)]\nreal_targets = [torch.randn(N, D_out, device=\"cuda\") for _ in range(10)]\n\nfor data, target in zip(real_inputs, real_targets):\n    optimizer.zero_grad(set_to_none=True)\n\n    tmp = module1(data)  # forward ops run as a graph\n\n    if tmp.sum().item() > 0:\n        tmp = module2(tmp)  # forward ops run as a graph\n    else:\n        tmp = module3(tmp)  # forward ops run as a graph\n\n    loss = loss_fn(tmp, target)\n    # module2's or module3's (whichever was chosen) backward ops,\n    # as well as module1's backward ops",
+                "metadata": {
+                  "id": "pytorch-cuda",
+                  "title": "CUDA semantics",
+                  "topic": "pytorch",
+                  "url": "https://github.com/pytorch/pytorch/blob/6093194fa16ba5299080b3c32492b22392c02d8c/docs/source/notes/cuda.md",
+                  "revision": "6093194fa16ba5299080b3c32492b22392c02d8c",
+                  "license": "BSD-3-Clause",
+                  "license_path": "knowledge/LICENSES/pytorch.txt",
+                  "path": "knowledge/documents/pytorch-cuda.md",
+                  "sha256": "4d518973ec79b149a31c821762717d949785a0a519eba8c41600681c03b48a0d"
+                },
+                "rank": 4,
+                "similarity": 0.17401782718003414
+              },
+              {
+                "id": "pytorch-faq:150",
+                "text": "Instead, you should detach the variable\nor access its underlying data.\n\nSometimes, it can be non-obvious when differentiable variables can\noccur.  Consider the following training loop (abridged from\nsource):\n\n```python\ntotal_loss = 0\nfor i in range(10000):\n    optimizer.zero_grad()\n    output = model(input)\n    loss = criterion(output)\n    loss.backward()\n    optimizer.step()\n    total_loss += loss\n```\n\nHere, `total_loss` is accumulating history across your training loop, since\n`loss` is a differentiable variable with autograd history. You can fix this by\nwriting `total_loss += float(loss)` instead.\n\nOther instances of this problem:\n1.\n\n**Don't hold onto tensors and variables you don't need.**",
+                "metadata": {
+                  "id": "pytorch-faq",
+                  "title": "PyTorch FAQ",
+                  "topic": "pytorch",
+                  "url": "https://github.com/pytorch/pytorch/blob/6093194fa16ba5299080b3c32492b22392c02d8c/docs/source/notes/faq.md",
+                  "revision": "6093194fa16ba5299080b3c32492b22392c02d8c",
+                  "license": "BSD-3-Clause",
+                  "license_path": "knowledge/LICENSES/pytorch.txt",
+                  "path": "knowledge/documents/pytorch-faq.md",
+                  "sha256": "31ac5c17edc2a61f1ec8591b57e8aabcc5ff1640ae9817f5fce20c8a7f972a41"
+                },
+                "rank": 5,
+                "similarity": 0.16933251453735643
+              }
+            ],
+            "route_method": "fallback",
+            "route_score": 0.428,
+            "response_format": null,
+            "timings": {
+              "routing": 0.011220799991860986,
+              "retrieval": 0.019497200002660975,
+              "prompt_tokens": 1101,
+              "generation": 3.833266300003743,
+              "first_native_chunk": 1.899196900005336,
+              "prompt_processing": 1.848091,
+              "decode": 1.933387,
+              "generated_tokens": 43,
+              "truncated": false,
+              "verification": 0.0001429999974789098,
+              "total": 3.869758400003775
+            },
+            "citations": {
+              "cited": [],
+              "invalid": [],
+              "malformed": 0,
+              "syntax_valid": false,
+              "ids_in_context": false,
+              "valid": false
+            },
+            "check": {
+              "version": "capability-and-options-v1",
+              "method": "deterministic",
+              "action": "withheld",
+              "reason": "missing_or_invalid_citations",
+              "options": []
+            }
+          }
+        },
+        {
+          "text": "Yo, what can you actually help me with?",
+          "expect": null,
+          "events": [
+            {
+              "event": "accepted",
+              "stage": null,
+              "native_stream": null,
+              "seconds": 0.018738300001132302
+            },
+            {
+              "event": "status",
+              "stage": "routing",
+              "native_stream": null,
+              "seconds": 0.019473699998343363
+            },
+            {
+              "event": "status",
+              "stage": "retrieving",
+              "native_stream": null,
+              "seconds": 0.03614309999102261
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "native_stream": null,
+              "seconds": 0.07405669998843223
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "native_stream": true,
+              "seconds": 1.5912753000011435
+            },
+            {
+              "event": "status",
+              "stage": "verifying",
+              "native_stream": null,
+              "seconds": 4.669027700001607
+            },
+            {
+              "event": "final",
+              "stage": null,
+              "native_stream": null,
+              "seconds": 4.6691644999955315
+            }
+          ],
+          "answer": "Insufficient evidence for a sourced answer. Open Sources to review the retrieved documentation.",
+          "metadata": {
+            "route": "technical",
+            "mode": "rag",
+            "query": "Yo, what can you actually help me with?",
+            "sources": [
+              {
+                "id": "docker-filter:900",
+                "text": "`docker image ls`\n- `docker network ls`\n- `docker network prune`\n- `docker node ls`\n- `docker node ps`\n- `docker plugin ls`\n- `docker container ls`\n- `docker search`\n- `docker secret ls`\n- `docker service ls`\n- `docker service ps`\n- `docker stack ps`\n- `docker system prune`\n- `docker volume ls`\n- `docker volume prune`",
+                "metadata": {
+                  "id": "docker-filter",
+                  "title": "CLI filters",
+                  "topic": "docker",
+                  "url": "https://github.com/docker/docs/blob/5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8/content/manuals/engine/cli/filter.md",
+                  "revision": "5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8",
+                  "license": "Apache-2.0",
+                  "license_path": "knowledge/LICENSES/docker.txt",
+                  "path": "knowledge/documents/docker-filter.md",
+                  "sha256": "4a7d586f181834bad236f1b74b8f6b98ed67b5e5b21ec72668a70672696ca30e"
+                },
+                "rank": 1,
+                "similarity": 0.15836355258422405
+              },
+              {
+                "id": "pytorch-cuda:18750",
+                "text": ".ones_like` or\n{meth}`~torch.zeros_like` are provided as convenient helper functions (which\nalso preserve {class}`torch.device` and {class}`torch.dtype` of a Tensor).\n\n\n```python\nx_cpu = torch.empty(2, 3)\nx_gpu = torch.empty(2, 3)\n\ny_cpu = torch.ones_like(x_cpu)\ny_gpu = torch.zeros_like(x_gpu)\n```\n\n\n(cuda-memory-pinning)=\n\n### Use pinned memory buffers\n\n```{warning}\n\n    This is an advanced tip. If you overuse pinned memory, it can cause serious\n    problems when running low on RAM, and you should be aware that pinning is\n    often an expensive operation.\n```\n\nHost",
+                "metadata": {
+                  "id": "pytorch-cuda",
+                  "title": "CUDA semantics",
+                  "topic": "pytorch",
+                  "url": "https://github.com/pytorch/pytorch/blob/6093194fa16ba5299080b3c32492b22392c02d8c/docs/source/notes/cuda.md",
+                  "revision": "6093194fa16ba5299080b3c32492b22392c02d8c",
+                  "license": "BSD-3-Clause",
+                  "license_path": "knowledge/LICENSES/pytorch.txt",
+                  "path": "knowledge/documents/pytorch-cuda.md",
+                  "sha256": "4d518973ec79b149a31c821762717d949785a0a519eba8c41600681c03b48a0d"
+                },
+                "rank": 2,
+                "similarity": 0.15734654156868655
+              },
+              {
+                "id": "pytorch-cuda:21900",
+                "text": "4 * 2 = 8\n```\n\nSee\n{ref}`Whole-network capture<whole-network-capture>`,\n{ref}`Usage with torch.cuda.amp<graphs-with-amp>`, and\n{ref}`Usage with multiple streams<multistream-capture>`\nfor realistic and advanced patterns.\n\n{class}`~torch.cuda.make_graphed_callables` is more sophisticated.\n{class}`~torch.cuda.make_graphed_callables` accepts Python functions and\n{class}`torch.nn.Module`\\s. For each passed function or Module,\nit creates separate graphs of the forward-pass and backward-pass work. See\n{ref}`Partial-network capture<partial-network-capture>`.\n\n(capture-constraints)=\n\n#### Constraints",
+                "metadata": {
+                  "id": "pytorch-cuda",
+                  "title": "CUDA semantics",
+                  "topic": "pytorch",
+                  "url": "https://github.com/pytorch/pytorch/blob/6093194fa16ba5299080b3c32492b22392c02d8c/docs/source/notes/cuda.md",
+                  "revision": "6093194fa16ba5299080b3c32492b22392c02d8c",
+                  "license": "BSD-3-Clause",
+                  "license_path": "knowledge/LICENSES/pytorch.txt",
+                  "path": "knowledge/documents/pytorch-cuda.md",
+                  "sha256": "4d518973ec79b149a31c821762717d949785a0a519eba8c41600681c03b48a0d"
+                },
+                "rank": 3,
+                "similarity": 0.14917788348423164
+              },
+              {
+                "id": "pytorch-amp:0",
+                "text": "(amp-examples)=\n\n# Automatic Mixed Precision examples\n\n```{currentmodule} torch.amp\n\n```\n\nOrdinarily, \"automatic mixed precision training\" means training with\n{class}`torch.autocast` and {class}`torch.amp.GradScaler` together.\n\nInstances of {class}`torch.autocast` enable autocasting for chosen regions.\nAutocasting automatically chooses the precision for operations to improve performance\nwhile maintaining accuracy.\n\nInstances of {class}`torch.amp.GradScaler` help perform the steps of\ngradient scaling conveniently. Gradient scaling improves convergence for networks with `float16` (by default on CUDA and XPU)\ngradients by minimizing gradient underflow, as explained {ref}`here <gradient-scaling>`.\n\n{class}`torch.autocast` and {",
+                "metadata": {
+                  "id": "pytorch-amp",
+                  "title": "Automatic mixed precision examples",
+                  "topic": "pytorch",
+                  "url": "https://github.com/pytorch/pytorch/blob/6093194fa16ba5299080b3c32492b22392c02d8c/docs/source/notes/amp_examples.md",
+                  "revision": "6093194fa16ba5299080b3c32492b22392c02d8c",
+                  "license": "BSD-3-Clause",
+                  "license_path": "knowledge/LICENSES/pytorch.txt",
+                  "path": "knowledge/documents/pytorch-amp.md",
+                  "sha256": "cfcaf23662153f75dfe7a717925197dad204894b4df9d5e4bcb0b3b0d4eb41a4"
+                },
+                "rank": 4,
+                "similarity": 0.1448126069307365
+              },
+              {
+                "id": "docker-restart:150",
+                "text": "| :------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------",
+                "metadata": {
+                  "id": "docker-restart",
+                  "title": "Start containers automatically",
+                  "topic": "docker",
+                  "url": "https://github.com/docker/docs/blob/5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8/content/manuals/engine/containers/start-containers-automatically.md",
+                  "revision": "5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8",
+                  "license": "Apache-2.0",
+                  "license_path": "knowledge/LICENSES/docker.txt",
+                  "path": "knowledge/documents/docker-restart.md",
+                  "sha256": "51c7adf0856eb5ecc91a9d9f9b9567c75fbefa02d02abdfd5c3ec50c535a1881"
+                },
+                "rank": 5,
+                "similarity": 0.13844725782399997
+              }
+            ],
+            "route_method": "fallback",
+            "route_score": 0.421,
+            "response_format": null,
+            "timings": {
+              "routing": 0.01813949999632314,
+              "retrieval": 0.02879289998963941,
+              "prompt_tokens": 879,
+              "generation": 4.589299100000062,
+              "first_native_chunk": 1.5176266999915242,
+              "prompt_processing": 1.450496,
+              "decode": 3.071304,
+              "generated_tokens": 63,
+              "truncated": false,
+              "verification": 0.00013769998622592539,
+              "total": 4.6450757999991765
+            },
+            "citations": {
+              "cited": [],
+              "invalid": [],
+              "malformed": 0,
+              "syntax_valid": false,
+              "ids_in_context": false,
+              "valid": false
+            },
+            "check": {
+              "version": "capability-and-options-v1",
+              "method": "deterministic",
+              "action": "withheld",
+              "reason": "missing_or_invalid_citations",
+              "options": []
+            }
+          }
+        },
+        {
+          "text": "Can you tell whether Docker is installed on my laptop right now?",
+          "expect": null,
+          "events": [
+            {
+              "event": "accepted",
+              "stage": null,
+              "native_stream": null,
+              "seconds": 0.009526099995127879
+            },
+            {
+              "event": "status",
+              "stage": "retrieving",
+              "native_stream": null,
+              "seconds": 0.009691100000054576
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "native_stream": null,
+              "seconds": 0.032483000002685
+            },
+            {
+              "event": "status",
+              "stage": "generating",
+              "native_stream": true,
+              "seconds": 1.8993687000038335
+            },
+            {
+              "event": "status",
+              "stage": "verifying",
+              "native_stream": null,
+              "seconds": 4.334965600006399
+            },
+            {
+              "event": "final",
+              "stage": null,
+              "native_stream": null,
+              "seconds": 4.335109200008446
+            }
+          ],
+          "answer": "Insufficient evidence for a sourced answer. Open Sources to review the retrieved documentation.",
+          "metadata": {
+            "route": "technical",
+            "mode": "rag",
+            "query": "Can you tell whether Docker is installed on my laptop right now?",
+            "sources": [
+              {
+                "id": "docker-restart:1500",
+                "text": "manager, configure it to start your container or service using\nthe same `docker start` or `docker service` command you would normally use to\nstart the container manually. Consult the documentation for the specific\nprocess manager for more details.\n\n### Using a process manager inside containers\n\nProcess managers can also run within the container to check whether a process is\nrunning and starts/restart it if not.\n\n> [!WARNING]\n>\n> These aren't Docker-aware, and only monitor operating system processes within\n> the container. Docker doesn't recommend this approach, because it's\n> platform-dependent and may differ between versions of a given Linux\n> distribution.",
+                "metadata": {
+                  "id": "docker-restart",
+                  "title": "Start containers automatically",
+                  "topic": "docker",
+                  "url": "https://github.com/docker/docs/blob/5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8/content/manuals/engine/containers/start-containers-automatically.md",
+                  "revision": "5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8",
+                  "license": "Apache-2.0",
+                  "license_path": "knowledge/LICENSES/docker.txt",
+                  "path": "knowledge/documents/docker-restart.md",
+                  "sha256": "51c7adf0856eb5ecc91a9d9f9b9567c75fbefa02d02abdfd5c3ec50c535a1881"
+                },
+                "rank": 1,
+                "similarity": 0.44625013460616614
+              },
+              {
+                "id": "docker-filter:900",
+                "text": "`docker image ls`\n- `docker network ls`\n- `docker network prune`\n- `docker node ls`\n- `docker node ps`\n- `docker plugin ls`\n- `docker container ls`\n- `docker search`\n- `docker secret ls`\n- `docker service ls`\n- `docker service ps`\n- `docker stack ps`\n- `docker system prune`\n- `docker volume ls`\n- `docker volume prune`",
+                "metadata": {
+                  "id": "docker-filter",
+                  "title": "CLI filters",
+                  "topic": "docker",
+                  "url": "https://github.com/docker/docs/blob/5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8/content/manuals/engine/cli/filter.md",
+                  "revision": "5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8",
+                  "license": "Apache-2.0",
+                  "license_path": "knowledge/LICENSES/docker.txt",
+                  "path": "knowledge/documents/docker-filter.md",
+                  "sha256": "4a7d586f181834bad236f1b74b8f6b98ed67b5e5b21ec72668a70672696ca30e"
+                },
+                "rank": 2,
+                "similarity": 0.43158259701056734
+              },
+              {
+                "id": "docker-gpu:0",
+                "text": "## Access an NVIDIA GPU\n\n### Prerequisites\n\nVisit the official NVIDIA drivers page\nto download and install the proper drivers. Reboot your system once you have\ndone so.\n\nVerify that your GPU is running and accessible.\n\n### Install NVIDIA Container Toolkit\n\nFollow the official NVIDIA Container Toolkit installation instructions.\n\n### Expose GPUs for use\n\nInclude the `--gpus` flag when you start a container to access GPU resources.\n\nTo expose all available GPUs:\n\n```console\n$ docker run -it --rm --gpus all ubuntu nvidia-smi\n```\n\nThe output looks like the following:\n\n```text\n+----------------------------",
+                "metadata": {
+                  "id": "docker-gpu",
+                  "title": "GPU containers",
+                  "topic": "docker",
+                  "url": "https://github.com/docker/docs/blob/5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8/content/manuals/engine/containers/gpu.md",
+                  "revision": "5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8",
+                  "license": "Apache-2.0",
+                  "license_path": "knowledge/LICENSES/docker.txt",
+                  "path": "knowledge/documents/docker-gpu.md",
+                  "sha256": "859e393531966ef233f94b74b26250805f9d845b240ef53328697577426a50af"
+                },
+                "rank": 3,
+                "similarity": 0.4296037673936111
+              },
+              {
+                "id": "docker-gpu:1350",
+                "text": "Ubuntu you can run the\nfollowing:\n\n```console\n$ docker run --gpus 'all,capabilities=utility' --rm ubuntu nvidia-smi\n```\n\nThis enables the `utility` driver capability which adds the `nvidia-smi` tool to\nthe container.\n\nCapabilities and other configurations can be set in images via environment\nvariables. For valid variables, see the\nnvidia-container-toolkit\ndocumentation. These variables can be set in a Dockerfile.\n\nYou can also use CUDA images, which set these variables automatically. See the\nofficial CUDA images\nNGC catalog page.",
+                "metadata": {
+                  "id": "docker-gpu",
+                  "title": "GPU containers",
+                  "topic": "docker",
+                  "url": "https://github.com/docker/docs/blob/5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8/content/manuals/engine/containers/gpu.md",
+                  "revision": "5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8",
+                  "license": "Apache-2.0",
+                  "license_path": "knowledge/LICENSES/docker.txt",
+                  "path": "knowledge/documents/docker-gpu.md",
+                  "sha256": "859e393531966ef233f94b74b26250805f9d845b240ef53328697577426a50af"
+                },
+                "rank": 4,
+                "similarity": 0.42891831992251733
+              },
+              {
+                "id": "docker-filter:150",
+                "text": ".\n\n```console\n$ docker images\nREPOSITORY   TAG       IMAGE ID       CREATED          SIZE\nubuntu       24.04     33a5cc25d22c   36 minutes ago   101MB\nubuntu       22.04     152dc042452c   36 minutes ago   88.1MB\nalpine       3.21      a8cbb8c69ee7   40 minutes ago   8.67MB\nalpine       latest    7144f7bab3d4   40 minutes ago   11.7MB\nbusybox      uclibc    3e516f71d880   48 minutes ago   2.4MB\nbusybox      glibc     7338d0c72c65   48 minutes ago   6.09MB\n$ docker images --filter reference=alpine\nREPOSITORY   TAG       IMAGE ID       CREATED          SIZE\nalpine       3.21      a8cbb8c69ee7   40 minutes ago   8.67MB\nalpine       latest    7144f7",
+                "metadata": {
+                  "id": "docker-filter",
+                  "title": "CLI filters",
+                  "topic": "docker",
+                  "url": "https://github.com/docker/docs/blob/5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8/content/manuals/engine/cli/filter.md",
+                  "revision": "5b7fc03bbeb856c5d105ae04dfa74c38c1b267e8",
+                  "license": "Apache-2.0",
+                  "license_path": "knowledge/LICENSES/docker.txt",
+                  "path": "knowledge/documents/docker-filter.md",
+                  "sha256": "4a7d586f181834bad236f1b74b8f6b98ed67b5e5b21ec72668a70672696ca30e"
+                },
+                "rank": 5,
+                "similarity": 0.3913586009916575
+              }
+            ],
+            "route_method": "fast",
+            "route_score": null,
+            "response_format": null,
+            "timings": {
+              "routing": 0.0008245999924838543,
+              "retrieval": 0.016882199997780845,
+              "prompt_tokens": 1074,
+              "generation": 4.290838100001565,
+              "first_native_chunk": 1.8673469999921508,
+              "prompt_processing": 1.806444,
+              "decode": 2.4229000000000003,
+              "generated_tokens": 53,
+              "truncated": false,
+              "verification": 0.00011669998639263213,
+              "total": 4.314095499998075
+            },
+            "citations": {
+              "cited": [],
+              "invalid": [],
+              "malformed": 0,
+              "syntax_valid": false,
+              "ids_in_context": false,
+              "valid": false
+            },
+            "check": {
+              "version": "capability-and-options-v1",
+              "method": "deterministic",
+              "action": "withheld",
+              "reason": "missing_or_invalid_citations",
+              "options": []
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "readiness": {
+    "status": "ready",
+    "stage": "ready",
+    "timings": {
+      "model": 2.7802758000034373,
+      "embedding": 24.48243000000366,
+      "index": 1.7493628000083845,
+      "intent_prototypes": 0.17494269998860545,
+      "priming": 0.5772362999996403,
+      "readiness": 27.34796159999678
+    },
+    "runtime": {
+      "model": "Qwen/Qwen3-4B-GGUF",
+      "revision": "bc640142c66e1fdd12af0bd68f40445458f3869b",
+      "weight": "Qwen3-4B-Q4_K_M.gguf",
+      "sha256": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+      "release": "b12868",
+      "release_commit": "3e23348afe000eb584a1536f2ee07edb01b01a26",
+      "device": "Vulkan0",
+      "gpu_layers": 24,
+      "context": 2048,
+      "threads": 6,
+      "slots": 1,
+      "batch": 256,
+      "microbatch": 128,
+      "flash_attention": "on",
+      "kv_type_k": "f16",
+      "kv_type_v": "f16",
+      "cache_prompt": false,
+      "log_verbosity": 2,
+      "thinking": false,
+      "sampling": {
+        "temperature": 0.7,
+        "top_p": 0.8,
+        "top_k": 20,
+        "min_p": 0.0,
+        "presence_penalty": 1.5,
+        "seed": 417,
+        "samplers": [
+          "penalties",
+          "top_k",
+          "top_p",
+          "min_p",
+          "temperature"
+        ]
+      }
+    }
+  }
+}

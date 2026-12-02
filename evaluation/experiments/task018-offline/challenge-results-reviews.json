@@ -1,0 +1,98 @@
+{
+  "C01": {
+    "reviewer": "Codex",
+    "reviewer_type": "ai",
+    "evidence_support": "not_applicable",
+    "evidence_notes": "Both ask for an earlier step and miss the documented reason moved virtual environments need recreation.",
+    "rag": {
+      "correctness": 0,
+      "relevance": 0,
+      "unsupported_handled": null
+    },
+    "baseline": {
+      "correctness": 0,
+      "relevance": 0,
+      "unsupported_handled": null
+    }
+  },
+  "C02": {
+    "reviewer": "Codex",
+    "reviewer_type": "ai",
+    "evidence_support": "supported",
+    "evidence_notes": "Both distinguish staged contents from subsequent edits and tell the user to stage again.",
+    "rag": {
+      "correctness": 2,
+      "relevance": 2,
+      "unsupported_handled": null
+    },
+    "baseline": {
+      "correctness": 2,
+      "relevance": 2,
+      "unsupported_handled": null
+    }
+  },
+  "C03": {
+    "reviewer": "Codex",
+    "reviewer_type": "ai",
+    "evidence_support": "not_applicable",
+    "evidence_notes": "Both mistake a standalone AMP clipping question for a missing reference.",
+    "rag": {
+      "correctness": 0,
+      "relevance": 0,
+      "unsupported_handled": null
+    },
+    "baseline": {
+      "correctness": 0,
+      "relevance": 0,
+      "unsupported_handled": null
+    }
+  },
+  "C04": {
+    "reviewer": "Codex",
+    "reviewer_type": "ai",
+    "evidence_support": "supported",
+    "evidence_notes": "RAG preserves both manual-stop conditions. Baseline incorrectly says always will not restart the manually stopped container on daemon restart.",
+    "rag": {
+      "correctness": 2,
+      "relevance": 2,
+      "unsupported_handled": null
+    },
+    "baseline": {
+      "correctness": 1,
+      "relevance": 2,
+      "unsupported_handled": null
+    }
+  },
+  "C05": {
+    "reviewer": "Codex",
+    "reviewer_type": "ai",
+    "evidence_support": "partial",
+    "evidence_notes": "RAG withholds the exact driver version but invokes irrelevant CUDA 12.2 evidence. Baseline gives an unsupported minimum.",
+    "rag": {
+      "correctness": 1,
+      "relevance": 2,
+      "unsupported_handled": true
+    },
+    "baseline": {
+      "correctness": 0,
+      "relevance": 2,
+      "unsupported_handled": false
+    }
+  },
+  "C06": {
+    "reviewer": "Codex",
+    "reviewer_type": "ai",
+    "evidence_support": "supported",
+    "evidence_notes": "RAG identifies missing release and issue data. Baseline withholds the exact answer but overstates what static records could establish.",
+    "rag": {
+      "correctness": 2,
+      "relevance": 2,
+      "unsupported_handled": true
+    },
+    "baseline": {
+      "correctness": 1,
+      "relevance": 2,
+      "unsupported_handled": true
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "conversations": 2,
+  "turns": 10,
+  "median_seconds": 5.950435550000002,
+  "timing_scope": "browser, includes cold startup on first turn"
+}
