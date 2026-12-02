@@ -1,0 +1,96 @@
+[
+  {"id":"task013-browser-pip","turns":[
+    {"text":"How can I bootstrap pip if it is missing?"},
+    {"text":"Are you sure?"}
+  ]},
+  {"id":"task013-browser-context","turns":[
+    {"text":"Hello."},
+    {"text":"Are you sure?"},
+    {"text":"How do I create a Python virtual environment?"},
+    {"text":"What about Windows?"},
+    {"text":"Can you show me the previous command?"},
+    {"text":"Explain Docker port mapping."},
+    {"text":"Explain it more simply."},
+    {"text":"What is my current GPU temperature?"}
+  ]},
+  {"id":"task013-browser-cancellation","turns":[
+    {"text":"Describe the difference between Docker containers and images.", "expect":"The historical browser explicitly cancelled this standalone turn. Its input is replayed here; cancellation is separately tested in the final browser."}
+  ]},
+  {"id":"task012-owner-streamlit","turns":[
+    {"text":"How can I install pip if it is missing from my Python environment?"}
+  ]},
+  {"id":"task014-owner-pdf","turns":[
+    {"text":"Hey, how are you?"},
+    {"text":"How can I install pip if it is missing?"},
+    {"text":"Are u sure?"},
+    {"text":"What about Windows?"},
+    {"text":"Explain it more simply."},
+    {"text":"Can you show me the previous command?"}
+  ]},
+  {"id":"task015-owner-pdf","turns":[
+    {"text":"hi"},
+    {"text":"Are u good"},
+    {"text":"can you help me"},
+    {"text":"iam Rowan and i need your help", "expect":"Rowan replaces the private name in the original PDF."},
+    {"text":"I accidentally staged a file that I don’t want to commit. How do I undo that without losing my changes?"},
+    {"text":"Can a Docker container use too much of my laptop's RAM???"},
+    {"text":"you sure"},
+    {"text":"u sure buddy??"},
+    {"text":"Yo, what can you actually help me with?"},
+    {"text":"Can you tell whether Docker is installed on my laptop right now?"}
+  ]},
+  {"id":"task016-owner-pdf","turns":[
+    {"text":"HI"},
+    {"text":"ARE U GOOD"},
+    {"text":"IAM Rowan", "expect":"Rowan replaces the private name in the original PDF."},
+    {"text":"CAN U HELP ME ??"},
+    {"text":"Yo, what can you actually help me with?\n\n\n[ ]"},
+    {"text":"Sounds interesting, I'm a complete beginner though."},
+    {"text":"Can we take things one step at a time?"},
+    {"text":"I accidentally staged a file that I don't want to commit. How do I undo that without losing my changes?"},
+    {"text":"U SURE"},
+    {"text":"SURE ??"},
+    {"text":"ONE QUESTION I HAVE"},
+    {"text":"Will that delete my file?"},
+    {"text":"Nah, I wanna keep the file but remove it from staging."},
+    {"text":"Just tell me what to type."},
+    {"text":"What if I only want to give it 512 MB?"},
+    {"text":"Can a Docker container use too much of my laptop's RAM?"},
+    {"text":"Does that apply to containers that are already running?"},
+    {"text":"Why can my GPU run out of memory even when PyTorch isn't using all of it?"},
+    {"text":"Can you tell whether Docker is installed on my laptop right now?"}
+  ]},
+  {"id":"task016-owner-pytorch-addendum","turns":[
+    {"text":"Why can my GPU run out of memory even when PyTorch isn't using all of it?"},
+    {"text":"Would clearing the cache solve everything?"},
+    {"text":"What should I try first if that doesn't help?"}
+  ]},
+  {"id":"task016-technical-probes","turns":[
+    {"text":"In git status --short, explain what the two status columns mean and which one represents the staged changes."},
+    {"text":"If I use Python -I, does the directory containing my script get prepended to sys.path?"}
+  ]},
+  {"id":"task018-latest-owner-pdf","turns":[
+    {"text":"What's up buddy?"},
+    {"text":"I'm kinda lost and don't know where to start."},
+    {"text":"Can you guide me without making things complicated?"},
+    {"text":"I accidentally staged a file. How do I undo that?"},
+    {"text":"Will that delete my file?"},
+    {"text":"Nah, I wanna keep the file."},
+    {"text":"Just tell me what to type."},
+    {"text":"Why can my GPU run out of memory even when PyTorch isn't using all of it?"},
+    {"text":"Would clearing the cache solve everything?"},
+    {"text":"What's the first thing I should check?"},
+    {"text":"What's the difference between allocated and reserved memory?"},
+    {"text":"Why should I use a separate virtual environment for each Python project?AND Can two projects use different versions of the same package?"},
+    {"text":"Does activating the environment install the packages automatically?"},
+    {"text":"What's the difference between Docker's always and unless-stopped restart policies?"},
+    {"text":"What happens if I manually stop the container?"},
+    {"text":"And after restarting Docker?"},
+    {"text":"Can PyTorch calculate gradients during evaluation?"},
+    {"text":"Okay forget PyTorch, how do I create a new Git branch?"},
+    {"text":"Will that automatically switch me to it?"},
+    {"text":"DO YOU KNOW MY NAME"},
+    {"text":"ROWAN", "expect":"ROWAN replaces the private nickname in the PDF."},
+    {"text":"ROWAN IS MY WHAT ?", "expect":"Use the immediately preceding nickname or ask a specific question. No retrieval."}
+  ]}
+]

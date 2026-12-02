@@ -71,7 +71,8 @@ function DocumentPreview({data, onClose}: {data: SourceMeta & {text: string}; on
 }
 
 interface Entry {id: string; label: string; sets: string[]}
-interface SavedAnswer {answer: string; generation_seconds: number; insufficient: boolean}
+interface SavedAnswer {answer: string; generation_seconds: number; total_seconds?: number; insufficient: boolean}
+interface ConversationRun {label: string; conversations: number; turns: number; median_seconds: number | null; technical_median_seconds?: number | null}
 interface SavedEvaluation {
   metrics: {
     cases: number; answerable_cases: number; k: number; hit_at_k: number | null; recall_at_k: number | null;
@@ -98,10 +99,15 @@ export function Evaluation() {
   const [setName, setSetName] = useState('original')
   const [result, setResult] = useState<SavedEvaluation>()
   const [comparison, setComparison] = useState<[Entry, SavedEvaluation][]>([])
+  const [conversationRuns, setConversationRuns] = useState<ConversationRun[]>([])
   const [problem, setProblem] = useState('')
   const chosen = entries.find(item => item.id === experiment)
   useEffect(() => {
-    request<Entry[]>('/api/evaluations').then(setEntries).catch(error => setProblem(error.message))
+    request<Entry[]>('/api/evaluations').then(items => {
+      setEntries(items)
+      if (items.some(item => item.id === 'task018-offline' && item.sets.includes('original'))) setExperiment('task018-offline')
+    }).catch(error => setProblem(error.message))
+    request<ConversationRun[]>('/api/evaluation-conversations').then(setConversationRuns).catch(() => {})
   }, [])
   useEffect(() => {
     if (!entries.length) return
@@ -124,7 +130,7 @@ export function Evaluation() {
   const metrics = result?.metrics
 
   return <section className="data-page evaluation">
-    <h1>Evaluation</h1><p className="page-intro">Compare saved single-turn benchmarks and inspect the original responses.</p>
+    <h1>Evaluation</h1><p className="page-intro">Compare saved benchmarks, reviewed answers, and conversation replays.</p>
     <div className="data-filters">
       <label className="select-label">Experiment<select value={experiment} onChange={event => {
         setExperiment(event.target.value)
@@ -147,10 +153,11 @@ export function Evaluation() {
             caption={metrics.valid_rag_citation_ids + ' / ' + metrics.rag_citation_eligible_cases} />
           <p className="metric-note">A nonempty answer can still be wrong. Citation validity checks source IDs.</p>
         </section>
-        <section className="data-card"><h2>Latency and memory</h2><p>Median generation latency</p>
+        <section className="data-card"><h2>Latency and memory</h2><p>Median {metrics.modes.rag.median_total_seconds === undefined ? 'generation' : 'total'} latency</p>
           {(['rag','baseline'] as const).map(mode => <Bar key={mode} label={mode === 'rag' ? 'RAG' : 'Baseline'} muted={mode === 'baseline'}
-            max={Math.max(1, metrics.modes.rag.median_generation_seconds, metrics.modes.baseline.median_generation_seconds)}
-            value={metrics.modes[mode].median_generation_seconds} caption={metrics.modes[mode].median_generation_seconds.toFixed(2) + ' s'} />)}
+            max={Math.max(1, ...Object.values(metrics.modes).map(value => value.median_total_seconds ?? value.median_generation_seconds))}
+            value={metrics.modes[mode].median_total_seconds ?? metrics.modes[mode].median_generation_seconds}
+            caption={(metrics.modes[mode].median_total_seconds ?? metrics.modes[mode].median_generation_seconds).toFixed(2) + ' s'} />)}
           <dl className="facts">
             {Object.entries(result.memory).filter(([key, value]) => key.includes('peak') && typeof value === 'number').map(([key, value]) =>
               <div key={key}><dt>{key.replace(/_mib$/, '').replaceAll('_', ' ')}</dt><dd>{value.toFixed(0)} MiB</dd></div>)}
@@ -171,11 +178,19 @@ export function Evaluation() {
             caption={percent(snapshot.metrics.hit_at_k)} muted={item.id !== experiment} />)}
         </section>
       </div>
+      {conversationRuns.length > 0 && <section className="data-card"><h2>Multi-turn conversations</h2>
+        <p className="metric-note">Automatic replay counts and timings. Answer correctness is reviewed separately.</p>
+        <dl className="facts">{conversationRuns.map(run => <div key={run.label}>
+          <dt>{run.label}</dt><dd>{run.conversations} chats · {run.turns} turns
+            {run.median_seconds !== null && ' · ' + run.median_seconds.toFixed(2) + ' s median'}
+            {run.technical_median_seconds != null && ' · ' + run.technical_median_seconds.toFixed(2) + ' s technical median'}</dd>
+        </div>)}</dl>
+      </section>}
       <section className="data-card question-cases"><h2>Question responses</h2>
         {result.cases.map(row => <details key={row.question.id}><summary>{row.question.question}</summary>
           <div className="eval-answer-grid">{(['rag','baseline'] as const).map(mode => <article key={mode}>
             <h3>{mode === 'rag' ? 'RAG' : 'Baseline'}</h3><div className="answer-content"><Markdown>{row[mode].answer || 'No answer recorded.'}</Markdown></div>
-            <small>{row[mode].generation_seconds.toFixed(2)} s generation</small>
+            <small>{(row[mode].total_seconds ?? row[mode].generation_seconds).toFixed(2)} s {row[mode].total_seconds === undefined ? 'generation' : 'total'}</small>
           </article>)}</div>
         </details>)}
       </section>

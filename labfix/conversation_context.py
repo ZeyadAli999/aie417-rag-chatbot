@@ -14,8 +14,18 @@ VERIFY = re.compile(r'^\s*(?:are\s+(?:you|u)\s+)?(?:you\s+|u\s+)?sure\b|^\s*(?:w
 FAILURE = re.compile(r"\b(?:failed|failure|blew up|didn['’]?t work|doesn['’]?t work|hasn['’]?t restarted|still broken|error)\b", re.I)
 SHELL = re.compile(r'\b(powershell|pwsh|cmd\.exe|command prompt|bash|zsh)\b', re.I)
 SYSTEM = re.compile(r'\b(windows|macos|linux|ubuntu)\b', re.I)
-PREFERENCE = re.compile(r'\b(beginner|new to this|one step at a time|step by step|short answer|brief answer)\b', re.I)
+PREFERENCE = re.compile(r'\b(beginner|new to this|one step at a time|step by step|short answers?|short repl(?:y|ies)|brief answers?)\b', re.I)
 OBJECT = re.compile(r'\b(?:stag(?:e|ed|ing)|branch(?:es)?|file|folder|directory|environment|port|image|policy|script)\b', re.I)
+NAME_QUESTION = re.compile(
+    r"\b(?:what(?:'s| is) your (?:preferred )?(?:name|nickname)|what (?:should|can) I call you|"
+    r"may I (?:know|ask) your name|what would you like (?:me to call you|to call yourself))\b|"
+    r"(?:اسمك إيه|ما اسمك|أناديك بإيه)", re.I,
+)
+NAME_INTRO = re.compile(r"^\s*(?:my name is|you can call me|call me|اسمي|ناديني|ممكن تناديني)\s+([^.!؟\r\n]+)", re.I)
+NAME_WORDS = re.compile(r"[^\W\d_]+(?:['’\-][^\W\d_]+)*(?: [^\W\d_]+(?:['’\-][^\W\d_]+)*){0,2}", re.UNICODE)
+NON_NAMES = frozenset('yes no why sure thanks okay ok nope actually please that this it one lol تمام أيوه لا شكرا ليه'.split())
+NAME_RECALL = re.compile(r"\b(?:what(?:'s| is) my (?:name|nickname)|do you (?:know|remember) my (?:name|nickname)|"
+                         r"what (?:should|do|did) (?:you|I say you should) call me)\b|اسمي إيه", re.I)
 
 
 def shell_from(text):
@@ -45,6 +55,7 @@ class ContextState:
     preference: str = ''
     failure: str = ''
     command: str = ''
+    preferred_name: str = ''
 
     def caption(self):
         fields = (
@@ -52,9 +63,24 @@ class ContextState:
             ('Shell', '' if self.shell == 'any' else self.shell), ('Folder', self.folder),
             ('Operating system', self.operating_system), ('User preference', self.preference),
             ('Reported result', self.failure), ('Open question', self.pending),
-            ('Previously suggested command', self.command),
+            ('Previously suggested command', self.command), ('Preferred name', self.preferred_name),
         )
         return '\n'.join(f'{name}: {value}' for name, value in fields if value)
+
+
+def offered_name(text, pending=''):
+    introduction = NAME_INTRO.match(text)
+    if introduction:
+        value = introduction[1].strip()
+    elif NAME_QUESTION.search(pending):
+        value = text.strip().rstrip('.!')
+    else:
+        return ''
+    if len(value) <= 40 and NAME_WORDS.fullmatch(value) and not (
+        set(value.casefold().split()) & NON_NAMES or TOOL.search(value) or SHELL.search(value)
+    ):
+        return value
+    return ''
 
 
 def user_constraints(state, text):
@@ -105,6 +131,7 @@ def context_rows(history, state):
 def continuation(text, state):
     return bool(state.topic and same_domain(text, state.topic) and (
         COMMAND_ONLY.search(text) or VERIFY.search(text) or CONSULT.search(text)
+        or re.fullmatch(r'\s*(?:why|how so|which one|what happened)\s*[?.!]*', text, re.I)
         or shell_from(text) != 'any' or (OBJECT.search(text) and OBJECT.search(state.topic + ' ' + state.goal))
         or (MEMORY.search(text) and MEMORY.search(state.topic))
     ))

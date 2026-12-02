@@ -63,7 +63,7 @@ def resolve_action(decision, error, question, state, window):
                            format='simple' if SIMPLE.search(question) else decision.format), 'reference_recovered' if reference and not relevant else None
         return decision, None
     if focus and (error or VERIFY.search(question) or OBJECT.search(question) or SIMPLE.search(question)
-                  or shell_from(question) != 'any'):
+                  or shell_from(question) != 'any' or re.fullmatch(r'\s*(?:why|how so)\s*[?.!]*', question, re.I)):
         purpose = 'verify' if VERIFY.search(question) else 'follow'
         return Decision('search', state.topic, purpose, reference, state.shell,
                         'simple' if SIMPLE.search(question) else 'normal', state.folder), 'recover_context'

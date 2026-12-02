@@ -1,0 +1,34 @@
+{
+  "standalone": {
+    "original": "evaluation/questions.json",
+    "challenge": "evaluation/challenge.json",
+    "regression": "evaluation/regression.json"
+  },
+  "historical_replay": [
+    "evaluation/conversation/task018-owner-replays.json",
+    "evaluation/conversation/task014-cases.json",
+    "evaluation/conversation/task015-fixed.json",
+    "evaluation/conversation/task016-fixed.json"
+  ],
+  "fresh": "evaluation/conversation/task018-fresh.json",
+  "development": "evaluation/experiments/task018-offline/capacity.json",
+  "historical_results": [
+    {"task":"007", "path":"evaluation", "artifacts":["results.json","challenge-results.json","automatic-metrics.json"]},
+    {"task":"011", "path":"evaluation/experiments/task011-qwen3-vulkan", "artifacts":["results.json","challenge-results.json","automatic-metrics.json","runtime.json","configuration.json"]},
+    {"task":"012", "path":"evaluation/experiments/task012-final", "artifacts":["results.json","challenge-results.json","regression-results.json","automatic-metrics.json","runtime.json","review-worksheet.md"]},
+    {"task":"013", "path":"docs/conversational-ui.md", "local_originals":[".cache/task013-browser-results.json",".cache/task013-restart-results.json"], "notes":"The main browser cases are copied into the replay fixture; restart-only activity is a persistence check."},
+    {"task":"014", "path":"evaluation/conversation", "artifacts":["task014-cases.json","task014-live.json","task014-baseline-live.json","task014-browser.json"]},
+    {"task":"015", "path":"evaluation/conversation", "artifacts":["task015-fixed.json","task015-live.json","task015-owner-baseline.json","task015-owner-regression.json","task015-browser.json"]},
+    {"task":"016", "path":"evaluation/conversation", "artifacts":["task016-fixed.json","task016-live.json","task016-owner-before.json","task016-owner-after.json","task016-browser.json"]}
+  ],
+  "owner_pdf_provenance": [
+    {"export":"1edcbafa-316b-458a-ad53-ca511035e7ea.pdf","pages":3,"replay":"task012-owner-streamlit","notes":"One visible Streamlit input, followed by open evidence panels."},
+    {"export":"LabFix_Conversation_Test.pdf","pages":1,"replay":"task014-owner-pdf"},
+    {"export":"869c4741-39ac-4470-b2a7-b37ed2fd592e.pdf","pages":1,"replay":"task014-owner-pdf","notes":"Rendered page matches LabFix_Conversation_Test.pdf."},
+    {"export":"40ba8c4c-ce25-4cab-8202-69009cc4a567.pdf","pages":2,"replay":"task015-owner-pdf"},
+    {"export":"3d751005-8f78-4aea-b673-e06bac599183.pdf","pages":3,"replay":"task016-owner-pdf"},
+    {"export":"5b0ddcdf-0d51-45d9-93df-237f454a2265.pdf","pages":3,"replay":"task018-latest-owner-pdf","notes":"All visible turns in the open conversation. Other chats listed in the sidebar have no turns visible in the export."}
+  ],
+  "normalization": "Names replaced with a fictional name before replay. Keep ordered sequences and matched originals. Identical sequences are counted once. PDFs are private, and the PNGs and OCR text remain local.",
+  "unavailable": ["Message or timing data outside the printed screenshot boundaries", "Internal model outputs for PDF-only turns", "Complete bodies of other conversations listed only in PDF sidebars"]
+}

@@ -87,7 +87,7 @@ def test_reranking_keeps_exact_option_case_and_prefers_the_complementary_text():
 def test_answer_prompt_preserves_source_order_and_negation_generally():
     messages = build_prompt('Explain what this option means.', Route('verify'), [], [])
     assert 'negation' in messages[0]['content'] and 'order of columns' in messages[0]['content']
-    assert 'explain why from the documented effect' in messages[0]['content']
+    assert 'documented effect' in messages[0]['content'] and 'explain the reason' in messages[0]['content']
 
 
 def test_git_status_inquiry_keeps_the_requested_command():

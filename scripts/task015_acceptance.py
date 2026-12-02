@@ -9,13 +9,13 @@ from time import perf_counter, sleep
 import httpx
 
 
-def run_turn(client, endpoint, item):
+def run_turn(client, endpoint, item, mode='rag'):
     text = item['text'] + item.get('repeat', '') * item.get('count', 0)
     started = perf_counter()
     events = []
     final = {}
     event = ''
-    with client.stream('POST', endpoint, json={'text': text}) as response:
+    with client.stream('POST', endpoint, json={'text': text, 'mode': mode}) as response:
         response.raise_for_status()
         for line in response.iter_lines():
             if line.startswith('event: '):

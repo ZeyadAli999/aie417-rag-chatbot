@@ -5,7 +5,7 @@ from functools import lru_cache
 import json
 import os
 from pathlib import Path
-from statistics import mean
+from statistics import mean, median
 from typing import Literal
 from urllib.parse import urlsplit
 
@@ -52,13 +52,14 @@ def read_json(path):
 
 def experiments():
     entries = [{'id': 'task007', 'label': 'TASK-007 · Initial run', 'sets': ['original', 'challenge']}]
-    for path in sorted((ROOT / 'evaluation' / 'experiments').glob('*/results.json')):
-        if path.parent.name not in {'task011-qwen3-vulkan', 'task012-final'}:
-            continue
-        task = path.parent.name
+    labels = {'task011-qwen3-vulkan': 'TASK-011 · Qwen3 recovery',
+              'task012-final': 'TASK-012 · Reliability',
+              'task018-offline': 'TASK-018 · Offline release'}
+    for task, label in labels.items():
         sets = [key for key in ('original', 'challenge', 'regression') if result_path(key, task).exists()]
-        entries.append({'id': task, 'label': 'TASK-012 · Reliability' if task.startswith('task012') else 'TASK-011 · Recovery',
-                        'sets': sets})
+        if not sets:
+            continue
+        entries.append({'id': task, 'label': label, 'sets': sets})
     return entries
 
 
@@ -208,6 +209,27 @@ def create_app(db_path=None, engine_factory=WebEngine, serve_frontend=True):
     def evaluation_catalog():
         return experiments()
 
+    @app.get('/api/evaluation-conversations')
+    def evaluation_conversations():
+        root = ROOT / 'evaluation'
+        release = root / 'experiments' / 'task018-offline'
+        entries = []
+        for task in ('014', '015', '016'):
+            trace = read_json(root / 'conversation' / f'task{task}-live.json')
+            if not isinstance(trace, dict) or not trace.get('cases'):
+                continue
+            cases = trace['cases']
+            timings = [turn.get('metadata', {}).get('timings', {}).get('total')
+                       for case in cases for turn in case['turns']]
+            totals = [t for t in timings if isinstance(t, (int, float))]
+            entries.append({'label': f'TASK-{task} historical live run', 'conversations': len(cases),
+                            'turns': len(timings), 'median_seconds': median(totals) if totals else None})
+        for dataset in ('historical', 'fresh'):
+            path = release / f'{dataset}-summary.json'
+            if path.exists():
+                entries.append({'label': f'TASK-018 {dataset} replay', **read_json(path)})
+        return entries
+
     @app.get('/api/evaluations/{experiment}/{set_name}')
     def evaluation(experiment: str, set_name: Literal['original', 'challenge', 'regression']):
         entry = next((item for item in experiments() if item['id'] == experiment), None)
@@ -232,8 +254,21 @@ def create_app(db_path=None, engine_factory=WebEngine, serve_frontend=True):
         memory = read_json(runtime) if runtime.exists() else (
             read_json(initial_runtime).get('memory', {}) if initial_runtime.exists() else {}
         )
+        if experiment == 'task018-offline':
+            capacity = path.parent / 'capacity.json'
+            if capacity.exists():
+                memory = next((row.get('memory', {}) for row in read_json(capacity)
+                               if row['context'] == result['settings']['context_budget']), {})
+            cases = [
+                {'question': row['question'], **{mode: {
+                    key: row[mode][key] for key in ('answer', 'generation_seconds', 'total_seconds', 'insufficient')
+                } for mode in ('rag', 'baseline')}}
+                for row in result['results']
+            ]
+        else:
+            cases = result['results']
         return {'experiment': entry, 'metrics': summarize(result), 'settings': result['settings'], 'memory': memory,
-                'scores': scores, 'reviews': review_map, 'cases': result['results']}
+                'scores': scores, 'reviews': review_map, 'cases': cases}
 
     dist = Path(ROOT / 'web' / 'dist')
     if serve_frontend and dist.is_dir():

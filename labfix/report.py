@@ -61,7 +61,7 @@ def summarize(result):
         'answerable_nonabstaining_nonempty': sum(row['question']['answerable'] for row in substantive_proxy),
         'nonabstaining_nonempty_rag_cases': len(substantive_proxy),
         'valid_id_nonabstaining_nonempty_rag_cases': sum(
-            row['rag']['citations']['valid'] for row in substantive_proxy
+            bool((row['rag'].get('citations') or {}).get('valid')) for row in substantive_proxy
         ),
         'modes': modes,
         'independent_reviewed_cases': sum(

@@ -49,8 +49,11 @@ def model_file():
 
 
 class LlamaGenerator:
-    def __init__(self, log_verbosity=None):
+    def __init__(self, log_verbosity=None, *, context=CONTEXT):
         self.runtime = settings()
+        if context not in (2048, 3072, 4096):
+            raise ValueError('Unsupported diagnostic context size.')
+        self.runtime['context'] = context
         if log_verbosity is not None:
             self.runtime['log_verbosity'] = log_verbosity
         self.lock = Lock()
@@ -79,7 +82,7 @@ class LlamaGenerator:
         command = [
             str(executable), '--model', str(model), '--host', '127.0.0.1', '--port', str(port),
             '--jinja', '--reasoning', 'off', '--reasoning-budget', '0', '--chat-template-kwargs',
-            '{"enable_thinking":false}', '--ctx-size', str(CONTEXT), '--threads', str(THREADS),
+            '{"enable_thinking":false}', '--ctx-size', str(context), '--threads', str(THREADS),
             '--parallel', '1', '--batch-size', '256', '--ubatch-size', '128', '--flash-attn', 'on',
             '--cache-type-k', 'f16', '--cache-type-v', 'f16', '--device', config['device'],
             '--gpu-layers', str(config['gpu_layers']), '--fit', 'off', '--no-context-shift', '--no-cache-prompt',
@@ -133,15 +136,16 @@ class LlamaGenerator:
         tokens = self._request('/tokenize', {'content': rendered, 'add_special': False, 'parse_special': True})['tokens']
         return {'serialized_prompt': rendered, 'input_ids': tokens, 'thinking_block_prefilled_empty': True}
 
-    def generate_result(self, messages, max_new_tokens):
+    def generate_result(self, messages, max_new_tokens, *, sampling=None):
         with self.lock:
             inputs = self.inspect_inputs(messages)
             tokens = inputs['input_ids']
-            if max_new_tokens <= 0 or len(tokens) + max_new_tokens > CONTEXT:
-                raise ValueError(f'Prompt and output exceed the {CONTEXT}-token context. Reduce evidence chunks or question length.')
+            context = self.runtime['context']
+            if max_new_tokens <= 0 or len(tokens) + max_new_tokens > context:
+                raise ValueError(f'Prompt and output exceed the {context}-token context. Reduce evidence chunks or question length.')
             result = self._request('/completion', {
                 'prompt': tokens, 'n_predict': max_new_tokens, 'cache_prompt': False,
-                'stream': False, 'return_tokens': True, **SAMPLING,
+                'stream': False, 'return_tokens': True, **SAMPLING, **(sampling or {}),
             })
         timing = result['timings']
         output = result['content']
